@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Makeathon 9.0
 
-## Getting Started
+MLSC TIET's Makeathon website, built with Next.js, React, Tailwind CSS and PostgreSQL. Pre-registration uses the `pg` driver with parameterized SQL. School search runs in a Next.js route handler.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Requires Node.js 22+ (for the Next.js server), Bun 1.3.11+ (package manager), PostgreSQL and the `psql` CLI.
+
+```sh
+bun install --frozen-lockfile
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `DATABASE_URL` in `.env.local` to your PostgreSQL connection string. This is a server-only secret; do not commit it. Next.js loads `.env.local` automatically. Use the database provider's TLS configuration for remote connections, for example `?sslmode=verify-full` with a trusted server certificate. For a private certificate authority, supply its CA using the driver's `sslrootcert` connection option.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Initialize the database once, using the same connection string with `psql`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+psql "postgresql://USER:PASSWORD@HOST:PORT/DATABASE" -v ON_ERROR_STOP=1 -f db/001_preregistrations.sql
+bun run dev
+```
 
-## Learn More
+The SQL creates only the `makeathon9` schema and its `preregistrations` table. It is safe to rerun and does not modify other applications' tables. Open <http://localhost:3000>.
 
-To learn more about Next.js, take a look at the following resources:
+## Production handoff
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set these environment variables in the hosting platform:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | When needed | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | Runtime, server only | PostgreSQL connection string, including provider TLS options |
+| `NEXT_PUBLIC_SITE_URL` | Build time | Final public HTTPS URL for metadata and share previews |
+| `NEXT_PUBLIC_DEVFOLIO_SLUG` | Build time | Devfolio hackathon slug; defaults to `makeathon-9` |
 
-## Deploy on Vercel
+Run the SQL setup against the production database before accepting registrations. Then:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+bun install --frozen-lockfile
+bun run build
+bun run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`next start` runs on port 3000 by default; set `PORT` to override it. The build does not require a database connection. Each server process uses a pool of at most five connections, so size the database connection limit for the number of application instances.
+
+This repository contains the standard Next.js server application and no Cloudflare SDK, D1, Hyperdrive, bindings or deployment configuration. The hosting team owns the platform integration. Uploading static files to Pages alone will not run the pre-registration Server Action or school-search API; a deployment on a different runtime needs its compatible Next.js adapter and PostgreSQL networking configured by the team.
+
+## Registration behavior
+
+- Required fields and MLH consent are validated on the server.
+- Submissions save to `makeathon9.preregistrations`; submitting the same normalized email updates the existing entry, preserving `created_at` and refreshing `updated_at`.
+- Missing database configuration or failed writes show an error instead of reporting success. There is no local-file or webhook fallback.
+- This app stores pre-registrations; it does not send notification emails itself.
+
+Event details live in `src/config/event.ts`. Devfolio must enable the button for the final website URL in the hackathon settings.
+
+## Checks
+
+```sh
+bun run lint
+bun run build
+```
