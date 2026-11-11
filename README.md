@@ -59,3 +59,9 @@ Event details live in `src/config/event.ts`. Devfolio must enable the button for
 bun run lint
 bun run build
 ```
+
+## Sponsorship proposal
+
+The original nine-page marketing proposal is served at `/documents/MLSC_TIET.pdf`. The sponsors page opens it in a new tab and offers a direct download; the footer links to it throughout the site. Tier pricing, deliverables, audience figures, past speakers and contacts are maintained in `src/config/sponsors.ts` from this document. Deliverables remain negotiable by mutual agreement.
+
+`railway.json` contains the current Railway build and start settings; `.railwayignore` excludes local credentials and build artifacts from uploads.

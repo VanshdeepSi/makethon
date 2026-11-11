@@ -1,0 +1,10 @@
+# Keep uploads small and keep local secrets on this machine.
+node_modules
+.next
+.open-next
+.wrangler
+.data
+.env*
+!.env.example
+.dev.vars*
+*.pem

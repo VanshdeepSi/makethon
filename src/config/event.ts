@@ -12,6 +12,7 @@ export const event = {
   city: "Patiala, Punjab",
   startISO: "2027-01-30T09:00:00+05:30",
   endISO: "2027-01-31T18:00:00+05:30",
+  durationLabel: "24 hours",
   dateLabel: "30 and 31 January 2027",
   // MLH: tell visitors when to check back for more information.
   // Confirmed by Ishjaap Singh (EB, MLSC) on 7 Nov 2026.

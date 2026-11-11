@@ -177,10 +177,74 @@ input::placeholder { color: #75858f; }
 
 /* Sponsors page */
 .sp-hero { padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
-.sp-title { margin: 0; font-weight: 700; font-size: clamp(48px, 9vw, 128px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; max-width: 12ch; }
-.sp-title span { color: var(--blue); }
 .lede { margin: 24px 0 0; font-size: 19px; color: var(--muted); max-width: 52ch; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn-outline { border-color: var(--rule); color: var(--ink); gap: 8px; }
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.proposal-meta { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.tier-name .tier-price { font-size: clamp(28px, 3vw, 38px); font-weight: 600; color: var(--tier); margin: 16px 0 12px; letter-spacing: -0.03em; }
+.audience-section { background: var(--surface); border-block: 1px solid var(--rule); }
+.audience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 36px 0 24px; }
+.audience-grid div { display: flex; flex-direction: column; border-top: 2px solid var(--cyan); padding-top: 16px; }
+.audience-grid dt { color: var(--muted); font-size: 15px; }
+.audience-grid dd { order: -1; margin: 0 0 8px; font-size: clamp(34px, 4.5vw, 58px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
+.audience-note { max-width: 80ch; }
+.contact-grid { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.contact-grid li { display: grid; align-content: start; gap: 4px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.contact-grid span { color: var(--muted); font-size: 14px; }
+.contact-grid a { width: fit-content; padding-block: 8px; }
+@media (max-width: 700px) { .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* Wordmark: MAKEATHON 9.0 at one cap height (--h). The word gap is 0.28 of it. */
+.wordmark { display: flex; align-items: flex-end; gap: calc(var(--h) * 0.28); height: var(--h); }
+.wordmark svg { display: block; height: 100%; width: auto; overflow: visible; }
+.wordmark text { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-size: 1000px; }
+
+/* Sponsors poster headline. The wordmark spans the column (width = 9.49 x cap
+   height); the PRESENTED BY row shares its cap height, gap and both edges. */
+.sp-poster { container-type: inline-size; --h: 10.53cqi; margin: 0 0 clamp(28px, 4vw, 40px); }
+.sp-presented { display: flex; align-items: flex-end; gap: calc(var(--h) * 0.28); margin-top: calc(var(--h) * 0.24); }
+.word-presented { display: block; flex: none; height: calc(var(--h) * 0.38); width: auto; overflow: visible; }
+.word-presented text { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-size: 1000px; fill: var(--muted); }
+.sp-brand { flex: 1; display: flex; align-items: center; justify-content: center; height: var(--h); min-height: 48px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; font-size: max(19px, calc(var(--h) * 0.4)); letter-spacing: -0.03em; text-transform: uppercase; transition: background-color .15s ease, color .15s ease; }
+a.sp-brand:hover { background: var(--cyan); color: var(--cyan-ink); }
+.sp-brand-filled { background: var(--surface); border: 2px solid var(--blue); }
+.sp-brand-filled img { max-height: 70%; max-width: 80%; width: auto; height: auto; object-fit: contain; }
+
+/* Sponsor tiers. Each tier carries one colour on its top rule and rank. */
+.tiers-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: clamp(16px, 3vw, 32px); }
+.tiers-head h2 { margin: 0; }
+.tiers-head p { margin: 0; color: var(--muted); }
+.tier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 20px clamp(24px, 4vw, 56px); padding-block: clamp(24px, 3.5vw, 40px); border-top: 2px solid var(--tier); }
+.tier-title { --tier: var(--cyan); --cols: 1; --slot-h: clamp(150px, 16vw, 210px); }
+.tier-power { --tier: var(--blue); --cols: 3; --slot-h: 140px; }
+.tier-associate { --tier: var(--ink); --cols: 3; --slot-h: 104px; }
+.tier-rank { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--tier); }
+.tier-name h3 { margin: 6px 0 10px; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase; }
+.tier-name p { margin: 0; max-width: 30ch; font-size: 15px; color: var(--muted); }
+.tier-gets { display: grid; gap: 20px; align-content: start; }
+.tier-gets-label { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tier-perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 3vw, 40px); }
+.tier-perks li { position: relative; padding: 10px 0 10px 20px; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.tier-perks li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; background: var(--tier); }
+@media (max-width: 640px) { .tier-perks { grid-template-columns: 1fr; } }
+.tier-slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+/* A lone tile (an empty tier's invite) spans the row. */
+.tier-slots li:only-child { grid-column: 1 / -1; }
+@media (max-width: 900px) { .tier { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tier-power { --cols: 1; --slot-h: 112px; } .tier-associate { --cols: 2; --slot-h: 88px; } }
+
+/* Slots. Open slots are outlined invitations; filled slots hold a logo. */
+.slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: var(--slot-h); padding: 16px; text-align: center; text-decoration: none; border: 1px solid var(--rule); transition: border-color .15s ease, background-color .15s ease; }
+.slot-open { color: var(--muted); }
+.slot-open:hover { border-color: var(--tier); background: var(--surface); }
+.slot-open:hover .slot-cta { color: var(--tier); }
+.slot-cta { font-weight: 700; font-size: clamp(15px, 1.5vw, 19px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); transition: color .15s ease; }
+.slot-sub { font-size: 13px; }
+.slot-filled { background: var(--surface); }
+a.slot-filled:hover { border-color: var(--tier); }
+.slot img { max-width: 80%; max-height: calc(var(--slot-h) * 0.45); width: auto; height: auto; object-fit: contain; }
 
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
 @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }

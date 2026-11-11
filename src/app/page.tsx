@@ -129,7 +129,7 @@ export default function Home() {
             Makeathon is the annual hackathon of the {event.host} at {event.institute}.
           </p>
           <p className="prose">
-            Students build software and hardware projects from scratch over two days, with mentors
+            Students build software and hardware projects from scratch during a 24-hour hackathon, with mentors
             on the floor and workshops for first-timers. This is the ninth edition. Tracks, prizes
             and the full schedule will be announced on {event.releaseLabel}.
           </p>
@@ -140,7 +140,7 @@ export default function Home() {
             </div>
             <div>
               <dt>Duration</dt>
-              <dd>2 days</dd>
+              <dd>{event.durationLabel}</dd>
             </div>
             <div>
               <dt>Team size</dt>
@@ -176,7 +176,7 @@ export default function Home() {
       <a href="/sponsors" className="band band-blue">
         <span className="wrap band-inner">
           <span>Sponsor Makeathon 9.0</span>
-          <span className="band-meta">Workshops, challenge tracks, judging and hiring</span>
+          <span className="band-meta">Workshops, brand visibility and sponsor-led challenges</span>
           <span aria-hidden="true">→</span>
         </span>
       </a>
