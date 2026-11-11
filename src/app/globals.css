@@ -272,17 +272,17 @@ a.slot-filled:hover { border-color: var(--tier); }
 
 .audience-socials { margin-top: 28px; }
 .audience-socials h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.social-reach { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.social-reach a { display: flex; align-items: center; gap: 10px; padding: 18px; color: var(--social-ink); background: color-mix(in srgb, var(--social-brand) 12%, var(--bg)); border: 1px solid color-mix(in srgb, var(--social-brand) 60%, var(--rule)); border-top: 3px solid var(--social-brand); text-decoration: none; transition: background-color .15s ease; }
-.social-reach a:hover { background: color-mix(in srgb, var(--social-brand) 25%, var(--bg)); }
-.social-reach b { margin-left: auto; font-size: 25px; line-height: 1; }
+.social-reach { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 4px; }
+.social-reach a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--social-ink); font-size: 16px; text-decoration: none; }
+.social-reach a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.social-reach img { flex: none; width: 20px; height: 20px; }
+.social-reach b { margin-left: 2px; font-size: 15px; font-weight: 500; opacity: .85; }
 .social-reach span { font-weight: 600; }
 .social-facebook { --social-brand: #1877f2; --social-ink: #7cb5ff; }
 .social-linkedin { --social-brand: #0a66c2; --social-ink: #80c2ff; }
 .social-instagram { --social-brand: #e44085; --social-ink: #ff8eb7; }
 .social-discord { --social-brand: #5865f2; --social-ink: #b1b8ff; }
-@media (max-width: 1000px) { .social-reach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 440px) { .social-reach a { padding: 14px 10px; gap: 6px; } .social-reach span { font-size: 14px; } .social-reach b { font-size: 21px; } }
+@media (max-width: 440px) { .social-reach { column-gap: 20px; } .social-reach a { gap: 6px; font-size: 14px; } .social-reach b { font-size: 14px; } }
 
 /* Footer */
 .footer { border-top: 1px solid var(--rule); padding: 48px 0 56px; font-size: 15px; }

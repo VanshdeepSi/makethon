@@ -203,6 +203,7 @@ export default function Sponsors() {
               {socialReach.map((social) => (
                 <li key={social.id} className={`social-${social.id}`}>
                   <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`MLSC on ${social.name}, ${social.reach} community (opens in a new tab)`}>
+                    <Image src={`/brand/social-${social.id}.svg`} alt="" width={20} height={20} />
                     <span>{social.name}</span><b>{social.reach}</b>
                   </a>
                 </li>
