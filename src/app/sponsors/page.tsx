@@ -1,7 +1,8 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/Wordmark";
 import { event } from "@/config/event";
-import { audience, contacts, pastSpeakers, proposal, tiers, type Sponsor, type Tier } from "@/config/sponsors";
+import { audience, contacts, pastSpeakers, proposal, socialReach, tiers, type Sponsor, type Tier } from "@/config/sponsors";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -20,22 +21,22 @@ const ways = [
 
 // Past sponsors of MLSC events, as listed on mlsctiet.com.
 const pastSponsors = [
-  ["GitHub", "github.svg"],
-  ["Postman", "postman.svg"],
-  ["JetBrains", "jetbrains.svg"],
-  ["MLH", "mlh.svg"],
-  ["Polygon", "polygon.png"],
-  ["Juspay", "juspay.svg"],
-  ["Paytm", "paytm.svg"],
-  ["Jio", "jio.svg"],
-  ["GeeksforGeeks", "geeksforgeeks.svg"],
-  ["CodeChef", "codechef.svg"],
-  ["Coding Ninjas", "coding-ninjas.svg"],
-  ["Coding Blocks", "coding-blocks.png"],
-  ["Physics Wallah", "physics-wallah.svg"],
-  ["Unstop", "unstop.svg"],
-  ["Coca-Cola", "coca-cola.svg"],
-  ["Tim Hortons", "tim-hortons.svg"],
+  ["GitHub", "github.svg", "https://github.com"],
+  ["Postman", "postman.svg", "https://www.postman.com"],
+  ["JetBrains", "jetbrains.svg", "https://www.jetbrains.com"],
+  ["MLH", "mlh.svg", "https://mlh.io"],
+  ["Polygon", "polygon.png", "https://polygon.technology"],
+  ["Juspay", "juspay.svg", "https://juspay.in"],
+  ["Paytm", "paytm.svg", "https://paytm.com"],
+  ["Jio", "jio.svg", "https://www.jio.com"],
+  ["GeeksforGeeks", "geeksforgeeks.svg", "https://www.geeksforgeeks.org"],
+  ["CodeChef", "codechef.svg", "https://www.codechef.com"],
+  ["Coding Ninjas", "coding-ninjas.svg", "https://www.codingninjas.com"],
+  ["Coding Blocks", "coding-blocks.png", "https://www.codingblocks.com"],
+  ["Physics Wallah", "physics-wallah.svg", "https://www.pw.live"],
+  ["Unstop", "unstop.svg", "https://unstop.com"],
+  ["Coca-Cola", "coca-cola.svg", "https://www.coca-cola.com"],
+  ["Tim Hortons", "tim-hortons.svg", "https://www.timhortons.com"],
 ] as const;
 
 function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
@@ -194,9 +195,20 @@ export default function Sponsors() {
             ))}
           </dl>
           <p className="prose audience-note">
-            Across engineering, management and science at TIET. Social media community:
-            Facebook 5.3k · LinkedIn 6.0k · Instagram 5.3k · Discord 4.3k.
+            Across engineering, management and science at TIET.
           </p>
+          <div className="audience-socials">
+            <h3>Our social media community</h3>
+            <ul className="social-reach">
+              {socialReach.map((social) => (
+                <li key={social.id} className={`social-${social.id}`}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`MLSC on ${social.name}, ${social.reach} community (opens in a new tab)`}>
+                    <span>{social.name}</span><b>{social.reach}</b>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -251,10 +263,12 @@ export default function Sponsors() {
             <p>Companies that have supported MLSC events before.</p>
           </header>
           <ul className="logos">
-            {pastSponsors.map(([name, file]) => (
+            {pastSponsors.map(([name, file, href]) => (
               <li key={name}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG logos at natural ratio */}
-                <img src={`/sponsors/${file}`} alt={name} loading="lazy" />
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} website (opens in a new tab)`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG logos at natural ratio */}
+                  <img src={`/sponsors/${file}`} alt={name} loading="lazy" />
+                </a>
               </li>
             ))}
           </ul>
@@ -267,9 +281,12 @@ export default function Sponsors() {
             <h2>Past speakers</h2>
             <p>Previous speakers featured in the proposal, with their listed affiliations.</p>
           </header>
-          <ul className="tiles">
-            {pastSpeakers.map(([name, affiliation]) => (
-              <li key={name}><b>{name}</b><span>{affiliation}</span></li>
+          <ul className="speaker-grid">
+            {pastSpeakers.map(([name, affiliation, photo]) => (
+              <li key={name} className="speaker-card">
+                <Image src={`/speakers/${photo}`} alt={`Portrait of ${name}`} width={112} height={112} sizes="112px" />
+                <div><b>{name}</b><span>{affiliation}</span></div>
+              </li>
             ))}
           </ul>
         </div>
