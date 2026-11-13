@@ -62,6 +62,6 @@ bun run build
 
 ## Sponsorship content
 
-Sponsor tiers, deliverables, audience figures, past speakers and contacts are maintained in `src/config/sponsors.ts`. Deliverables remain negotiable by mutual agreement.
+The sponsors page invites enquiries at `msc@thapar.edu`. Audience figures, community links and past speakers are maintained in `src/config/sponsors.ts`.
 
 `railway.json` contains the current Railway build and start settings; `.railwayignore` excludes local credentials and build artifacts from uploads.

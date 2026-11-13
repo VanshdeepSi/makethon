@@ -1,67 +1,4 @@
-// Makeathon 9.0 sponsors, by tier. Add a sponsor by putting its logo in
-// public/sponsors/ and listing it under its tier. Each tier shows every sponsor
-// listed, followed by one open "your logo here" tile. The title tier closes once
-// it has a sponsor.
-//
-// Example:
-//   sponsors: [{ name: "Acme", logo: "acme.svg", href: "https://acme.com" }],
-
-export type Sponsor = {
-  name: string;
-  /** File name inside public/sponsors/. */
-  logo: string;
-  href?: string;
-};
-
-export type Tier = {
-  id: "title" | "power" | "associate";
-  name: string;
-  blurb: string;
-  /** What the sponsor gets. Each tier also gets everything in the tiers below it. */
-  deliverables: string[];
-  sponsors: Sponsor[];
-};
-
-// Packages and deliverables from MLSC_TIET.pdf, page 6.
-// Each tier lists the benefits added to those of the tiers below it.
-export const tiers: Tier[] = [
-  {
-    id: "title",
-    name: "Title",
-    blurb: "Brand-led challenges, expert sessions and CSR engagement.",
-    deliverables: [
-      "Opportunity for CSR engagement at the event",
-      "Sponsor-driven problem statements tailored to your brand vision and use cases",
-      "Host an expert-led workshop or talk, online or on campus",
-    ],
-    sponsors: [],
-  },
-  {
-    id: "power",
-    name: "Power",
-    blurb: "Event advertising and promotion across all event media channels.",
-    deliverables: [
-      "Run advertising material during the main event",
-      "Comprehensive brand promotion across all media channels for the event",
-      "Access to the student contact database",
-    ],
-    sponsors: [],
-  },
-  {
-    id: "associate",
-    name: "Associate",
-    blurb: "Event-wide brand visibility and social media collaboration.",
-    deliverables: [
-      "Brand logo and name on all event collaterals and the website",
-      "Spotlight mentions during opening and closing ceremonies",
-      "Brand visibility through organic social reach",
-      "Cross-platform social media collaboration across all event handles",
-    ],
-    sponsors: [],
-  },
-];
-
-// Figures and contacts supplied in the marketing proposal, pages 3–5 and 9.
+// Audience figures supplied in the marketing proposal.
 export const audience = [
   ["400+", "Hackathon participants"],
   ["16,000+", "Students at TIET"],
@@ -77,15 +14,6 @@ export const socialReach = [
   { id: "instagram", name: "Instagram", reach: "5.3k", href: "https://www.instagram.com/mlsc_tiet/" },
   { id: "discord", name: "Discord", reach: "4.3k", href: "https://discord.gg/hbNeZtS62D" },
 ] as const;
-
-export const contacts = [
-  { name: "Ojasvi Jain", role: "General Secretary", phone: "+91 62845 01914" },
-  { name: "Vatsal Gupta", role: "Finance Secretary", phone: "+91 98712 30192" },
-  { name: "Rudra Yadav", role: "Joint Secretary", phone: "+91 70234 58736" },
-  { name: "Anshika Mangal", role: "Joint Secretary", phone: "+91 73022 73085" },
-  { name: "Manya Sabherwal", role: "Marketing & Outreach Secretary", phone: "+91 99881 14455" },
-  { name: "Rashi Nagar", role: "Marketing & Outreach Secretary", phone: "+91 73035 97474" },
-];
 
 // Portraits extracted from the labeled speaker profiles on proposal page 8.
 export const pastSpeakers = [
