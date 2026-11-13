@@ -61,33 +61,88 @@ nav a:not(.btn):hover { color: var(--ink); }
 
 /* Poster hero. MAKEATHON spans the column edge to edge; 9.0 sits under it with
    the facts beside it, top and bottom of the facts on the 9.0 cap line and baseline. */
-.poster { border-bottom: 1px solid var(--rule); padding-block: clamp(40px, 7vw, 96px) clamp(40px, 6vw, 80px); }
-.poster-host { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 clamp(20px, 3vw, 32px); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.poster { border-bottom: 1px solid var(--rule); padding-block: clamp(24px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px); }
+.poster-host { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 clamp(14px, 1.8vw, 22px); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .poster-title { margin: 0; font-weight: 700; }
-.poster-title svg { display: block; width: 100%; height: auto; overflow: visible; }
+.poster-title > svg, .poster-row > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .poster-title text { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-size: 1000px; }
 .word-make text { fill: var(--ink); }
 .word-nine text { fill: var(--blue); }
 
 /* Gap under MAKEATHON = 0.18 of its cap height; it scales with the word. */
-.poster-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); margin-top: 2.4cqi; align-items: stretch; }
+.poster-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: clamp(24px, 4vw, 56px); margin-top: 2.4cqi; align-items: start; }
+.poster-side { display: grid; gap: clamp(16px, 2.2vw, 28px); align-content: start; }
 .poster-title { container-type: inline-size; }
 
-.poster-facts { margin: 0; display: grid; grid-template-rows: repeat(3, auto); align-content: space-between; font-weight: 500; }
+.poster-facts { margin: 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px clamp(16px, 2vw, 28px); font-weight: 500; }
 .poster-facts div { border-top: 2px solid var(--ink); padding-top: 10px; }
 .poster-facts dt { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.poster-facts dd { margin: 4px 0 0; font-size: clamp(18px, 2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; }
+.poster-facts dd { margin: 4px 0 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
 
 /* Thapar's colours, red and white, carried by the type. */
 .fact-venue { border-top-color: var(--thapar) !important; }
 .fact-venue dd { color: #fff; }
 .fact-venue b { color: var(--thapar); font-weight: 700; }
 
+@media (max-width: 900px) {
+  .poster-row { grid-template-columns: 1fr; row-gap: 20px; align-items: start; }
+  .poster-row > svg { width: min(72%, 420px); }
+}
+@media (max-width: 560px) {
+  .poster-facts { grid-template-columns: 1fr; }
+  .bigcd-sub { margin-left: 0; flex-basis: 100%; }
+}
 @media (max-width: 760px) {
   .poster-host span:last-child { display: none; }
   .poster-row { grid-template-columns: 1fr; row-gap: 28px; }
   .poster-facts { gap: 18px; }
 }
+
+/* Hero actions: primary pre-register, then the Devfolio button. */
+.poster-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.poster-actions .btn { min-height: 48px; padding: 0 24px; font-size: 16px; }
+.poster-actions .apply-button { max-width: 100%; }
+
+/* Big countdown to registrations opening. Digits roll up as they change. */
+.bigcd { padding-top: 12px; border-top: 2px solid var(--cyan); }
+.bigcd-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+.bigcd-pulse { position: relative; width: 8px; height: 8px; background: var(--cyan); }
+.bigcd-pulse::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--cyan); animation: bigcd-ping 1.6s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes bigcd-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+.bigcd-units { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px); }
+.bigcd-unit { display: grid; gap: 6px; padding: clamp(10px, 1.4vw, 16px) clamp(10px, 1.2vw, 14px); background: var(--surface); border: 1px solid var(--rule); }
+.bigcd-num { display: flex; font-weight: 700; font-size: clamp(34px, min(4.2vw, 7.4svh), 66px); line-height: .9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.bigcd-days .bigcd-num { color: var(--blue); }
+.bigcd-sub { margin-left: auto; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.bigcd-unit-label { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.cd-digit { display: inline-block; overflow: hidden; height: 1.08em; line-height: 1.08; margin-block: -.04em; }
+.cd-digit-roll { display: inline-block; animation: cd-roll .5s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes cd-roll { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+.bigcd-done .bigcd-label { font-size: clamp(22px, 3vw, 32px); }
+@media (max-width: 560px) { .bigcd-units { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .cd-digit-roll, .bigcd-pulse::after { animation: none; } }
+
+/* Links to the "how to reach Patiala" guide, on every mention of the institute.
+   At rest a faint underline; on hover it fills in from the left and an arrow slides out. */
+.thapar-link { position: relative; display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; text-decoration: none; background-image: linear-gradient(var(--thapar), var(--thapar)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 0% 2px, 100% 1px; background-position: 0 100%, 0 100%; transition: background-size .35s cubic-bezier(.2, .9, .25, 1), color .2s ease; }
+.thapar-link:hover, .thapar-link:focus-visible { color: var(--thapar); background-size: 100% 2px, 100% 1px; }
+.thapar-link b { color: var(--thapar); }
+.thapar-link-arrow { display: inline-block; width: .6em; height: .6em; margin-left: .14em; margin-right: -.74em; vertical-align: .12em; opacity: 0; transform: translate(-4px, 4px); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .9, .25, 1); }
+.thapar-link:hover .thapar-link-arrow, .thapar-link:focus-visible .thapar-link-arrow { opacity: 1; transform: none; }
+.fact-venue .thapar-link { background-size: 0% 2px, 0% 0px; }
+.fact-venue .thapar-link:hover, .fact-venue .thapar-link:focus-visible { color: #fff; background-size: 100% 2px, 0% 0px; }
+@media (prefers-reduced-motion: reduce) { .thapar-link, .thapar-link-arrow { transition: none; } }
+
+/* "How to reach": a red text link with a pin and an arrow. No box, so it reads as
+   part of the venue line; the words and arrow make it obviously clickable. */
+.reach-btn, .poster-facts .reach-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; margin-block: -6px; color: var(--thapar); text-decoration: none; font-size: 15px; font-weight: 600; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 0% 1px; background-position: 0 calc(100% - 6px); transition: background-size .3s cubic-bezier(.2, .9, .25, 1), color .2s ease; }
+.reach-btn-pin { width: 16px; height: 16px; flex: none; }
+.reach-btn-arrow { width: 11px; height: 11px; flex: none; transition: transform .25s cubic-bezier(.2, .9, .25, 1); }
+.reach-btn:hover, .reach-btn:focus-visible { background-size: 100% 1px; }
+.reach-btn:hover .reach-btn-arrow, .reach-btn:focus-visible .reach-btn-arrow { transform: translateX(4px); }
+.fact-venue-cta { margin-top: 8px !important; }
+.reach-btn-light { margin: 0 0 24px; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .reach-btn, .reach-btn-arrow { transition: none; } }
 
 /* Full-width colour bands: the poster's call to action. */
 .band { display: block; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
@@ -122,10 +177,10 @@ h2 { font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; let
 .about-copy { padding: clamp(32px, 6vw, 80px); align-self: center; max-width: 640px; }
 .about .eyebrow, .about .prose { color: #e6f2fc; }
 .about a { color: inherit; }
-.numbers { margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.numbers { margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 16px clamp(16px, 3vw, 40px); }
 .numbers div { border-top: 2px solid var(--blue-ink); padding-top: 8px; }
 .numbers dt { font-size: 13px; color: #e6f2fc; }
-.numbers dd { margin: 2px 0 0; font-weight: 700; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+.numbers dd { margin: 2px 0 0; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.02em; white-space: nowrap; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about-photo { min-height: 300px; } }
 @media (max-width: 520px) { .numbers { grid-template-columns: 1fr 1fr; } }
 
@@ -283,6 +338,103 @@ a.slot-filled:hover { border-color: var(--tier); }
 .social-instagram { --social-brand: #e44085; --social-ink: #ff8eb7; }
 .social-discord { --social-brand: #5865f2; --social-ink: #b1b8ff; }
 @media (max-width: 440px) { .social-reach { column-gap: 20px; } .social-reach a { gap: 6px; font-size: 14px; } .social-reach b { font-size: 14px; } }
+
+/* Reach page. Thapar red is this page's accent. */
+.reach-hero { padding: clamp(40px, 6vw, 80px) 0 clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--rule); }
+.reach-title { margin: 0; font-weight: 700; font-size: clamp(56px, 11vw, 160px); line-height: .86; letter-spacing: -0.05em; text-transform: uppercase; }
+.reach-title span { color: var(--thapar); }
+.reach-top { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+@media (max-width: 900px) { .reach-top { grid-template-columns: 1fr; } }
+
+.reach-map { margin: 0; padding: clamp(12px, 2vw, 24px); background: var(--surface); border: 1px solid var(--rule); display: grid; gap: 8px; }
+.reach-map svg { width: 100%; height: auto; display: block; }
+.reach-map figcaption { font-size: 13px; color: var(--muted); }
+.reach-route line { stroke: var(--rule); stroke-width: 3; stroke-dasharray: 600; stroke-dashoffset: 600; animation: reach-draw 1.1s cubic-bezier(.2, .9, .25, 1) forwards; animation-delay: calc(var(--i) * .18s + .2s); }
+.reach-route circle { fill: var(--bg); stroke: var(--ink); stroke-width: 3; opacity: 0; animation: reach-fade .4s ease forwards; animation-delay: calc(var(--i) * .18s + .9s); }
+.reach-route text { opacity: 0; animation: reach-fade .4s ease forwards; animation-delay: calc(var(--i) * .18s + 1s); }
+.reach-route:hover line { stroke: var(--thapar); }
+.reach-route:hover circle { stroke: var(--thapar); }
+.reach-map-label { font-family: var(--font-sans), system-ui, sans-serif; }
+.reach-map-city { fill: var(--ink); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; font-family: var(--font-sans), system-ui, sans-serif; }
+.reach-map-km { fill: var(--muted); font-size: 20px; font-family: var(--font-sans), system-ui, sans-serif; }
+.reach-map-here { fill: var(--thapar); font-size: 30px; font-weight: 700; letter-spacing: .04em; font-family: var(--font-sans), system-ui, sans-serif; }
+.reach-pin-dot { fill: var(--thapar); }
+.reach-pin-ring { fill: none; stroke: var(--thapar); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: reach-ring 2.2s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes reach-draw { to { stroke-dashoffset: 0; } }
+@keyframes reach-fade { to { opacity: 1; } }
+@keyframes reach-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+.reach-card { padding: clamp(20px, 3vw, 32px); border: 2px solid var(--thapar); display: grid; gap: 14px; align-content: start; }
+.reach-card-label { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.reach-card-name { margin: 0; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -0.02em; }
+.reach-card-name b { color: var(--thapar); }
+.reach-card-addr { margin: 0; color: var(--muted); }
+.reach-stops { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.reach-stops li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.4; color: var(--muted); }
+.reach-stops b { color: var(--ink); }
+.reach-stop-km { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.reach-maps { justify-self: start; margin-top: 4px; }
+
+/* Trip planner: pick an origin, then a way to travel. One choice at a time. */
+.reach-plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: clamp(20px, 3vw, 32px); padding-top: 16px; border-top: 2px solid var(--thapar); }
+.reach-plan-head h2 { margin: 0; }
+.reach-plan-head p { margin: 0; color: var(--muted); }
+.planner > *, .planner-body > * { min-width: 0; }
+.planner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(16px, 3vw, 40px); align-items: start; }
+@media (max-width: 900px) { .planner { grid-template-columns: 1fr; } }
+.planner-label { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.planner-origins { display: grid; gap: 6px; }
+@media (max-width: 900px) { .planner-origins { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; } .planner-origin { flex: none; scroll-snap-align: start; min-height: 44px; padding: 10px 14px; } .planner-origin-name { font-size: 15px; } }
+.planner-origin { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; min-height: 52px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+.planner-origin:hover { border-color: var(--muted); }
+.planner-origin[aria-checked="true"] { background: var(--thapar); border-color: var(--thapar); color: #fff; }
+.planner-origin-name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.planner-origin-km { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.planner-origin[aria-checked="true"] .planner-origin-km { color: #ffe3e6; }
+
+.planner-body { display: grid; gap: 12px; }
+.planner-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; padding-top: 9px; }
+@media (max-width: 560px) { .planner-modes { grid-template-columns: 1fr; } }
+.planner-mode { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "icon name" "icon time" "icon cost"; column-gap: 12px; align-items: center; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s ease, transform .2s cubic-bezier(.2, .9, .25, 1); }
+.planner-mode:hover { border-color: var(--muted); transform: translateY(-2px); }
+.planner-mode[aria-selected="true"] { border: 2px solid var(--thapar); padding: 13px 15px; }
+.planner-mode-icon { grid-area: icon; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.planner-mode[aria-selected="true"] .planner-mode-icon { color: var(--thapar); }
+.planner-mode-name { grid-area: name; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.02em; }
+.planner-mode-time { grid-area: time; font-size: 15px; }
+.planner-mode-cost { grid-area: cost; font-size: 13px; color: var(--muted); }
+.planner-best { position: absolute; top: -9px; right: 10px; padding: 2px 7px; background: var(--cyan); color: var(--cyan-ink); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.planner-panel { padding: clamp(18px, 2.6vw, 28px); background: var(--surface); border: 1px solid var(--rule); animation: planner-in .35s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes planner-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.planner-panel-head { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.planner-panel-icon { width: 40px; height: 40px; flex: none; color: var(--thapar); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.planner-panel-title { margin: 0; font-weight: 700; font-size: clamp(19px, 2vw, 24px); letter-spacing: -0.02em; }
+.planner-panel-meta { margin: 2px 0 0; color: var(--muted); }
+/* Steps read as a route: dots on a line, ending at the campus. */
+.planner-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.planner-steps li { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding-bottom: 18px; line-height: 1.5; opacity: 0; animation: planner-step .35s ease forwards; animation-delay: calc(var(--i) * 90ms + 80ms); }
+.planner-steps li:last-child { padding-bottom: 0; }
+.planner-steps li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 16px; bottom: 0; width: 2px; background: var(--rule); }
+.planner-step-dot { position: relative; z-index: 1; width: 22px; height: 22px; margin-top: 1px; border: 2px solid var(--muted); background: var(--surface); border-radius: 50%; }
+.planner-arrive .planner-step-dot { border-color: var(--thapar); background: var(--thapar); box-shadow: inset 0 0 0 4px var(--surface); }
+.planner-arrive b { color: var(--thapar); }
+@keyframes planner-step { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.planner-tip { margin: 18px 0 0; padding: 10px 12px; border-left: 3px solid var(--cyan); background: var(--bg); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .planner-panel, .planner-steps li { animation: none; opacity: 1; } .planner-mode:hover { transform: none; } }
+
+.reach-note p { margin: 0 0 8px; max-width: 70ch; color: var(--muted); }
+/* Phones: the map shrinks to ~40% scale, so its labels need larger SVG units. */
+@media (max-width: 640px) {
+  .reach-map-city { font-size: 44px; }
+  .reach-map-km { font-size: 32px; }
+  .reach-map-here { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reach-route line { animation: none; stroke-dashoffset: 0; }
+  .reach-route circle, .reach-route text { animation: none; opacity: 1; }
+  .reach-pin-ring { animation: none; }
+}
 
 /* Footer */
 .footer { border-top: 1px solid var(--rule); padding: 48px 0 56px; font-size: 15px; }

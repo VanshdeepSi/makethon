@@ -1,0 +1,187 @@
+// How to reach Thapar Institute of Engineering and Technology, Patiala.
+// Fares and times are approximate and change with season and time of day;
+// recheck them before each edition.
+
+export const campus = {
+  name: "Thapar Institute of Engineering and Technology",
+  address: "Bhadson Road, Prem Nagar, Patiala, Punjab 147004",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Thapar+Institute+of+Engineering+and+Technology+Patiala",
+  /** Distances from the campus gate to the local arrival points. */
+  stops: [
+    { name: "Patiala Junction (railway)", km: 5.7, last: "Auto or rickshaw, ₹50–100" },
+    { name: "Patiala Bus Stand", km: 11, last: "Shared auto ₹50, or ₹200 alone" },
+  ],
+} as const;
+
+export type Mode = "train" | "bus" | "cab" | "air";
+
+export type Option = {
+  mode: Mode;
+  time: string;
+  cost: string;
+  steps: string[];
+  tip?: string;
+  /** The option most people should take from this origin. */
+  best?: boolean;
+};
+
+export type Origin = {
+  id: string;
+  name: string;
+  /** Road distance to Patiala. */
+  km: number;
+  /** Position on the 1000×560 schematic map (not to scale). */
+  x: number;
+  y: number;
+  /** Leave off the map when it shares a city with another origin. */
+  hideOnMap?: boolean;
+  options: Option[];
+};
+
+export const origins: Origin[] = [
+  {
+    id: "delhi",
+    name: "New Delhi",
+    km: 250,
+    x: 690,
+    y: 500,
+    options: [
+      {
+        mode: "train",
+        time: "About 5 h",
+        cost: "Varies by class",
+        best: true,
+        steps: [
+          "Take any train towards Patiala. If timings do not suit, go to Ambala instead.",
+          "From Patiala Junction, take an auto or rickshaw (₹50–100), 5.7 km.",
+        ],
+      },
+      {
+        mode: "bus",
+        time: "About 6 h",
+        cost: "₹340–450, ₹720 AC Volvo",
+        steps: [
+          "Direct buses leave ISBT Kashmere Gate from 5:30 AM, at regular intervals.",
+          "Get down at Patiala Bus Stand, 11 km from campus.",
+          "Take a shared auto (₹50) or one alone (₹200).",
+        ],
+      },
+      {
+        mode: "cab",
+        time: "4.5–5 h",
+        cost: "₹3,000–4,000",
+        steps: ["Book a cab straight to campus. The drive goes via NH44 and NH7."],
+      },
+    ],
+  },
+  {
+    id: "chandigarh",
+    name: "Chandigarh",
+    km: 70,
+    x: 520,
+    y: 70,
+    options: [
+      {
+        mode: "bus",
+        time: "About 2 h",
+        cost: "₹120–150",
+        best: true,
+        steps: [
+          "Buses leave ISBT Sector 43 at regular intervals, ordinary or AC Volvo.",
+          "Get down at Patiala Bus Stand, 11 km from campus.",
+          "Take a shared auto (₹50) or one alone (₹200).",
+        ],
+      },
+      {
+        mode: "train",
+        time: "About 2 h",
+        cost: "Varies by class",
+        steps: [
+          "Take a direct or connecting train to Patiala Junction.",
+          "Take an auto or rickshaw (₹50–100), 5.7 km.",
+        ],
+      },
+      {
+        mode: "cab",
+        time: "About 1.5 h",
+        cost: "₹1,000–1,400",
+        steps: ["Book a cab straight to campus."],
+      },
+    ],
+  },
+  {
+    id: "airport",
+    name: "Chandigarh Airport",
+    km: 70,
+    // Shares Chandigarh's pin on the map; listed separately in the planner.
+    x: 0,
+    y: 0,
+    hideOnMap: true,
+    options: [
+      {
+        mode: "cab",
+        time: "About 1.5 h",
+        cost: "Prepaid taxi or cab",
+        best: true,
+        steps: ["Take a prepaid taxi or a booked cab from the airport straight to campus."],
+      },
+      {
+        mode: "bus",
+        time: "About 2.5 h",
+        cost: "₹120–150 plus local travel",
+        steps: [
+          "Get to ISBT Sector 43 in Chandigarh.",
+          "Take a bus to Patiala Bus Stand, then a shared auto (₹50) to campus.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "ambala",
+    name: "Ambala",
+    km: 70,
+    x: 660,
+    y: 260,
+    options: [
+      {
+        mode: "bus",
+        time: "About 2 h",
+        cost: "About ₹80",
+        best: true,
+        steps: [
+          "Buses run all day, from as early as 5:00 AM.",
+          "Get down at Patiala Bus Stand, then a shared auto (₹50) to campus.",
+        ],
+        tip: "Ambala has the best train connectivity in the region. If there is no train straight to Patiala, aim for Ambala.",
+      },
+      {
+        mode: "cab",
+        time: "About 1.5 h",
+        cost: "₹1,100–1,500",
+        steps: ["Book a cab from Ambala straight to campus."],
+      },
+    ],
+  },
+  {
+    id: "rajpura",
+    name: "Rajpura",
+    km: 30,
+    x: 430,
+    y: 390,
+    options: [
+      {
+        mode: "cab",
+        time: "About 45 min",
+        cost: "₹700–1,000",
+        best: true,
+        steps: [
+          "Rajpura Junction is close to Patiala but has fewer trains.",
+          "Book a cab from Rajpura straight to campus.",
+        ],
+      },
+    ],
+  },
+];
+
+export const patialaPin = { x: 280, y: 300 } as const;

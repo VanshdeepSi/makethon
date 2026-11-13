@@ -15,8 +15,11 @@ export const event = {
   durationLabel: "24 hours",
   dateLabel: "30 and 31 January 2027",
   // MLH: tell visitors when to check back for more information.
-  // Confirmed by Ishjaap Singh (EB, MLSC) on 7 Nov 2026.
-  releaseLabel: "15 December 2026",
+  // Registrations open on Devfolio. The home page timer counts down to releaseISO.
+  releaseLabel: "1 December 2026",
+  releaseISO: "2026-12-01T00:00:00+05:30",
+  // Our travel guide to the campus. Every mention of the institute links here.
+  reachUrl: "/reach",
   // Chapter inbox from mlsctiet.com. MLH asks for a shared inbox for hacker questions.
   email: "msc@thapar.edu",
   sponsorEmail: "msc@thapar.edu",

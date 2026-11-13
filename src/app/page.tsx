@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { Countdown } from "@/components/Countdown";
+import { BigCountdown, Countdown } from "@/components/Countdown";
 import { DevfolioButton } from "@/components/DevfolioButton";
 import { PreregisterForm } from "@/components/PreregisterForm";
 import { SocialLinks } from "@/components/SocialLinks";
+import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
 
 const jsonLd = {
@@ -22,6 +23,13 @@ const jsonLd = {
   isAccessibleForFree: true,
 };
 
+// Turns each mention of the institute inside a plain string into a ThaparLink.
+function withThaparLinks(text: string) {
+  return text.split(event.institute).flatMap((part, i) =>
+    i === 0 ? [part] : [<ThaparLink key={i} />, part],
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -30,7 +38,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Poster: the edition number is the image. */}
+      {/* Poster. MAKEATHON spans the page; 9.0 sits under it on the left, and the
+          right column stacks the facts, the countdown and the actions, so all of
+          it reads in the first screen. */}
       <section className="poster" aria-labelledby="hero-title">
         <div className="wrap">
           <p className="poster-host">
@@ -42,8 +52,7 @@ export default function Home() {
             Makeathon 9.0
           </h1>
           <div className="poster-title">
-            {/* Both words are SVGs cropped to their measured ink bounds (Space Grotesk 700),
-                so their edges sit exactly on the column edges and on each other. */}
+            {/* Both words are SVGs cropped to their measured ink bounds (Space Grotesk 700). */}
             <svg className="word-make" viewBox="66 -714 5363 727" aria-hidden="true">
               <text x="0" y="0" letterSpacing="-45">
                 MAKEATHON
@@ -55,35 +64,44 @@ export default function Home() {
                   9.0
                 </text>
               </svg>
-              <dl className="poster-facts">
-                <div>
-                  <dt>Dates</dt>
-                  <dd>
-                    <time dateTime="2027-01-30">30</time>–<time dateTime="2027-01-31">31</time>{" "}
-                    January 2027
-                  </dd>
-                </div>
-                <div>
-                  <dt>Applications open</dt>
-                  <dd>
-                    {event.releaseLabel}, on{" "}
-                    <a href={event.devfolioUrl} target="_blank" rel="noreferrer">
-                      Devfolio
-                    </a>
-                  </dd>
-                </div>
-                <div className="fact-venue">
-                  <dt>Venue</dt>
-                  <dd>
-                    <b>Thapar</b> Institute of Engineering and Technology, Patiala
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
 
-          <div className="poster-apply">
-            <DevfolioButton slug={event.devfolioSlug} theme="dark" />
+              <div className="poster-side">
+                <dl className="poster-facts">
+                  <div>
+                    <dt>Dates</dt>
+                    <dd>
+                      <time dateTime="2027-01-30">30</time>–<time dateTime="2027-01-31">31</time>{" "}
+                      January 2027
+                    </dd>
+                  </div>
+                  <div className="fact-venue">
+                    <dt>Venue</dt>
+                    <dd>
+                      <ThaparLink>
+                        <b>Thapar</b> Institute of Engineering and Technology, Patiala
+                      </ThaparLink>
+                    </dd>
+                    <dd className="fact-venue-cta">
+                      <ReachButton />
+                    </dd>
+                  </div>
+                </dl>
+
+                <BigCountdown
+                  targetISO={event.releaseISO}
+                  label="Registrations open in"
+                  sub={`${event.releaseLabel}, on Devfolio`}
+                  doneLabel="Registrations are open on Devfolio"
+                />
+
+                <div className="poster-actions">
+                  <a href="#register" className="btn btn-primary">
+                    Pre-register now
+                  </a>
+                  <DevfolioButton slug={event.devfolioSlug} theme="dark" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -92,7 +110,8 @@ export default function Home() {
         <span className="wrap band-inner">
           <span>Pre-register</span>
           <span className="band-meta">
-            Applications open {event.releaseLabel} · Starts in <Countdown targetISO={event.startISO} />
+            Registrations open {event.releaseLabel} · Event starts in{" "}
+            <Countdown targetISO={event.startISO} />
           </span>
           <span aria-hidden="true">→</span>
         </span>
@@ -128,6 +147,7 @@ export default function Home() {
           <p className="big-copy">
             Makeathon is the annual hackathon of the {event.host} at {event.institute}.
           </p>
+          <ReachButton className="reach-btn-light" />
           <p className="prose">
             Students build software and hardware projects from scratch during a 24-hour hackathon, with mentors
             on the floor and workshops for first-timers. This is the ninth edition. Tracks, prizes
@@ -166,7 +186,7 @@ export default function Home() {
             {faqs.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
-                <p>{f.a}</p>
+                <p>{withThaparLinks(f.a)}</p>
               </details>
             ))}
           </div>

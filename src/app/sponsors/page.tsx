@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/Wordmark";
 import { event } from "@/config/event";
+import { ThaparLink } from "@/components/ThaparLink";
 import { audience, contacts, pastSpeakers, proposal, socialReach, tiers, type Sponsor, type Tier } from "@/config/sponsors";
 
 export const metadata: Metadata = {
@@ -111,7 +112,7 @@ export default function Sponsors() {
           </div>
 
           <p className="lede">
-            {event.name} brings student developers and designers to {event.institute} on{" "}
+            {event.name} brings student developers and designers to <ThaparLink /> on{" "}
             {event.dateLabel} for a 24-hour hackathon, workshops and mentorship.
             Put your brand at the centre of the experience.
           </p>
@@ -230,7 +231,7 @@ export default function Sponsors() {
             <div>
               <dt>Venue</dt>
               <dd>
-                {event.institute}, {event.city}
+                <ThaparLink />, {event.city}
               </dd>
             </div>
             <div>
@@ -302,7 +303,7 @@ export default function Sponsors() {
           </header>
           <div>
             <p className="big-copy">
-              Makeathon is run by the {event.host}, a student community at {event.institute}.
+              Makeathon is run by the {event.host}, a student community at <ThaparLink />.
             </p>
             <p className="prose">
               We bring together students who are passionate about technology, collaboration and

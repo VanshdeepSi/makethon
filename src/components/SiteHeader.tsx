@@ -15,6 +15,7 @@ export function SiteHeader() {
           <Link href="/#about">About</Link>
           <Link href="/#faq">FAQ</Link>
           <Link href="/sponsors">Sponsors</Link>
+          <Link href="/reach">Reach</Link>
           <Link href="/#register" className="btn btn-small btn-primary">
             Pre-register
           </Link>

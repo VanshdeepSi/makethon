@@ -5,6 +5,7 @@ import { proposal } from "@/config/sponsors";
 import { mlhLinks } from "@/config/registration";
 import { BrandLink } from "./BrandLink";
 import { SocialLinks } from "./SocialLinks";
+import { ThaparLink } from "./ThaparLink";
 
 export function SiteFooter() {
   return (
@@ -19,7 +20,7 @@ export function SiteFooter() {
             <p className="muted">
               Organised by the {event.host}.
               <br />
-              {event.institute}, {event.city}.
+              <ThaparLink />, {event.city}.
             </p>
           </div>
 
