@@ -26,7 +26,7 @@ function useToTop() {
 }
 
 // Every mention of the institute links to our own travel guide at /reach.
-// The underline draws in on hover and a small arrow slides out (see .thapar-link).
+// Animate the underline without adding anything outside the inline text flow.
 export function ThaparLink({
   children = event.institute,
   className = "",
@@ -43,10 +43,6 @@ export function ThaparLink({
       title="How to reach Thapar Institute of Engineering and Technology, Patiala"
     >
       {children}
-      {/* The arrow is glued to the last word so it never wraps onto its own line. */}
-      <svg className="thapar-link-arrow" viewBox="0 0 12 12" aria-hidden="true">
-        <path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      </svg>
     </Link>
   );
 }

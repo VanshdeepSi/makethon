@@ -127,11 +127,9 @@ nav a:not(.btn):hover { color: var(--ink); }
 .thapar-link { position: relative; display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; text-decoration: none; background-image: linear-gradient(var(--thapar), var(--thapar)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 0% 2px, 100% 1px; background-position: 0 100%, 0 100%; transition: background-size .35s cubic-bezier(.2, .9, .25, 1), color .2s ease; }
 .thapar-link:hover, .thapar-link:focus-visible { color: var(--thapar); background-size: 100% 2px, 100% 1px; }
 .thapar-link b { color: var(--thapar); }
-.thapar-link-arrow { display: inline-block; width: .6em; height: .6em; margin-left: .14em; margin-right: -.74em; vertical-align: .12em; opacity: 0; transform: translate(-4px, 4px); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .9, .25, 1); }
-.thapar-link:hover .thapar-link-arrow, .thapar-link:focus-visible .thapar-link-arrow { opacity: 1; transform: none; }
 .fact-venue .thapar-link { background-size: 0% 2px, 0% 0px; }
 .fact-venue .thapar-link:hover, .fact-venue .thapar-link:focus-visible { color: #fff; background-size: 100% 2px, 0% 0px; }
-@media (prefers-reduced-motion: reduce) { .thapar-link, .thapar-link-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .thapar-link { transition: none; } }
 
 /* "How to reach": a red text link with a pin and an arrow. No box, so it reads as
    part of the venue line; the words and arrow make it obviously clickable. */
@@ -233,11 +231,6 @@ input::placeholder { color: #75858f; }
 /* Sponsors page */
 .sp-hero { padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
 .lede { margin: 24px 0 0; font-size: 19px; color: var(--muted); max-width: 52ch; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.btn-outline { border-color: var(--rule); color: var(--ink); gap: 8px; }
-.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-.proposal-meta { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
-.tier-name .tier-price { font-size: clamp(28px, 3vw, 38px); font-weight: 600; color: var(--tier); margin: 16px 0 12px; letter-spacing: -0.03em; }
 .audience-section { background: var(--surface); border-block: 1px solid var(--rule); }
 .audience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 36px 0 24px; }
 .audience-grid div { display: flex; flex-direction: column; border-top: 2px solid var(--cyan); padding-top: 16px; }

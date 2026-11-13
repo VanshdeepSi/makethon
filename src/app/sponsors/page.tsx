@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Wordmark } from "@/components/Wordmark";
 import { event } from "@/config/event";
 import { ThaparLink } from "@/components/ThaparLink";
-import { audience, contacts, pastSpeakers, proposal, socialReach, tiers, type Sponsor, type Tier } from "@/config/sponsors";
+import { audience, contacts, pastSpeakers, socialReach, tiers, type Sponsor, type Tier } from "@/config/sponsors";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -116,16 +116,6 @@ export default function Sponsors() {
             {event.dateLabel} for a 24-hour hackathon, workshops and mentorship.
             Put your brand at the centre of the experience.
           </p>
-          <div className="cta-row">
-            <a className="btn btn-primary" href={proposal.href} target="_blank" rel="noopener noreferrer">
-              Open proposal <span className="sr-only">(PDF, opens in a new tab)</span>
-              <span aria-hidden="true"> ↗</span>
-            </a>
-            <a className="btn btn-outline" href={proposal.href} download={proposal.filename}>
-              Download PDF <span aria-hidden="true"> ↓</span>
-            </a>
-          </div>
-          <p className="proposal-meta">Marketing proposal · {proposal.details}</p>
         </div>
       </section>
 
@@ -152,7 +142,6 @@ export default function Sponsors() {
                 <div className="tier-name">
                   <span className="tier-rank">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{tier.name}</h3>
-                  <p className="tier-price">{tier.price}</p>
                   <p>{tier.blurb}</p>
                 </div>
                 <div className="tier-gets">
@@ -188,7 +177,6 @@ export default function Sponsors() {
         <div className="wrap">
           <header className="tiers-head">
             <h2 id="audience-title">The audience</h2>
-            <p>Figures from our marketing proposal.</p>
           </header>
           <dl className="audience-grid">
             {audience.map(([value, label]) => (
@@ -281,7 +269,7 @@ export default function Sponsors() {
         <div className="wrap split">
           <header className="sec-head">
             <h2>Past speakers</h2>
-            <p>Previous speakers featured in the proposal, with their listed affiliations.</p>
+            <p>Speakers from previous MLSC events.</p>
           </header>
           <ul className="speaker-grid">
             {pastSpeakers.map(([name, affiliation, photo]) => (
@@ -307,8 +295,7 @@ export default function Sponsors() {
             </p>
             <p className="prose">
               We bring together students who are passionate about technology, collaboration and
-              problem solving. Explore the <a href={proposal.href} target="_blank" rel="noopener noreferrer">marketing proposal (PDF)</a>{" "}
-              or visit <a href="https://mlsctiet.com" target="_blank" rel="noopener noreferrer">mlsctiet.com</a> to learn about the chapter.
+              problem solving. Visit <a href="https://mlsctiet.com" target="_blank" rel="noopener noreferrer">mlsctiet.com</a> to learn about the chapter.
             </p>
             <ul className="contact-grid">
               {contacts.map((contact) => (

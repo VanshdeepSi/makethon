@@ -17,7 +17,6 @@ export type Tier = {
   id: "title" | "power" | "associate";
   name: string;
   blurb: string;
-  price: string;
   /** What the sponsor gets. Each tier also gets everything in the tiers below it. */
   deliverables: string[];
   sponsors: Sponsor[];
@@ -25,17 +24,10 @@ export type Tier = {
 
 // Packages and deliverables from MLSC_TIET.pdf, page 6.
 // Each tier lists the benefits added to those of the tiers below it.
-export const proposal = {
-  href: "/documents/MLSC_TIET.pdf",
-  filename: "MLSC_TIET.pdf",
-  details: "PDF · 9 pages · 7.7 MB",
-};
-
 export const tiers: Tier[] = [
   {
     id: "title",
     name: "Title",
-    price: "₹75,000",
     blurb: "Brand-led challenges, expert sessions and CSR engagement.",
     deliverables: [
       "Opportunity for CSR engagement at the event",
@@ -47,19 +39,17 @@ export const tiers: Tier[] = [
   {
     id: "power",
     name: "Power",
-    price: "₹50,000",
     blurb: "Event advertising and promotion across all event media channels.",
     deliverables: [
       "Run advertising material during the main event",
       "Comprehensive brand promotion across all media channels for the event",
-      "Access to the student contact database, as outlined in the proposal",
+      "Access to the student contact database",
     ],
     sponsors: [],
   },
   {
     id: "associate",
     name: "Associate",
-    price: "₹30,000",
     blurb: "Event-wide brand visibility and social media collaboration.",
     deliverables: [
       "Brand logo and name on all event collaterals and the website",

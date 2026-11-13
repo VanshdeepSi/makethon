@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { event } from "@/config/event";
-import { proposal } from "@/config/sponsors";
 import { mlhLinks } from "@/config/registration";
 import { BrandLink } from "./BrandLink";
 import { SocialLinks } from "./SocialLinks";
@@ -27,9 +26,6 @@ export function SiteFooter() {
           <div>
             <p className="footer-label">Questions and sponsorship</p>
             <a href={`mailto:${event.email}`}>{event.email}</a>
-            <p>
-              <a href={proposal.href} target="_blank" rel="noopener noreferrer">Sponsorship proposal (PDF)</a>
-            </p>
             <p className="footer-label">Rules</p>
             <a href={mlhLinks.codeOfConduct} target="_blank" rel="noreferrer">
               MLH Code of Conduct
