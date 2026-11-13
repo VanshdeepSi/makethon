@@ -1,10 +1,9 @@
-import { busGuides, trainGuides, travelChecked } from "@/config/travel-services";
+import { busGuides, trainGuides } from "@/config/travel-services";
 import type { Mode } from "@/config/reach";
 
-export function TravelServices({ originId, mode, onChooseAmbala }: {
+export function TravelServices({ originId, mode }: {
   originId: string;
   mode: Mode;
-  onChooseAmbala: () => void;
 }) {
   const trains = mode === "train" ? trainGuides[originId] : undefined;
   const buses = mode === "bus" ? busGuides[originId] : undefined;
@@ -13,10 +12,6 @@ export function TravelServices({ originId, mode, onChooseAmbala }: {
   return (
     <section className="travel-services" aria-label="Services and booking links">
       <h3>{trains ? "Trains to Patiala" : "Bus services"}</h3>
-      <p className="travel-services-note">
-        Last checked <time dateTime={travelChecked.date}>{travelChecked.label}</time>.
-        {trains ? " Selected regular services; all times are IST, in 24-hour format. Recheck for your travel date." : " Check departures for your travel date before booking."}
-      </p>
       <p className="travel-services-note">{(trains ?? buses)?.note}</p>
       {trains && <>
         {trains.services.length > 0 && <>
@@ -40,7 +35,6 @@ export function TravelServices({ originId, mode, onChooseAmbala }: {
           <p className="travel-services-note">Times cover the train journey to Patiala station. Allow extra time to reach campus. Fares and seats depend on your date and class.</p>
         </>}
         <div className="travel-service-links">
-          {originId === "chandigarh" && <button type="button" onClick={onChooseAmbala}>See Ambala trains →</button>}
           <a href={trains.source} target="_blank" rel="noopener noreferrer">{trains.services.length ? "Check dates & book on ixigo ↗" : "View route alternatives on ixigo ↗"}</a>
           <a href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">Book on IRCTC ↗</a>
           <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Check running status on NTES ↗</a>

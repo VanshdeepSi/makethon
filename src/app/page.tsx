@@ -38,9 +38,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Poster. MAKEATHON spans the page; 9.0 sits under it on the left, and the
-          right column stacks the facts, the countdown and the actions, so all of
-          it reads in the first screen. */}
+      {/* A compact wordmark above an introduction and the event details. */}
       <section className="poster" aria-labelledby="hero-title">
         <div className="wrap">
           <p className="poster-host">
@@ -59,11 +57,22 @@ export default function Home() {
               </text>
             </svg>
             <div className="poster-row">
-              <svg className="word-nine" viewBox="40 -714 1331 727" aria-hidden="true">
-                <text x="0" y="0" letterSpacing="-60">
-                  9.0
-                </text>
-              </svg>
+              <div className="poster-intro">
+                <svg className="word-nine" viewBox="40 -714 1331 727" aria-hidden="true">
+                  <text x="0" y="0" letterSpacing="-60">
+                    9.0
+                  </text>
+                </svg>
+                <p className="poster-tagline">24 hours. One idea.<br />Make it real.</p>
+                <p className="poster-description">
+                  Build with students from across India, with mentors and workshops
+                  to guide you.
+                </p>
+                <ul className="poster-highlights" aria-label="Participation at a glance">
+                  <li>Teams of 2–5</li>
+                  <li>Free to attend</li>
+                </ul>
+              </div>
 
               <div className="poster-side">
                 <dl className="poster-facts">
@@ -98,7 +107,7 @@ export default function Home() {
                   <a href="#register" className="btn btn-primary">
                     Pre-register now
                   </a>
-                  <DevfolioButton slug={event.devfolioSlug} theme="dark" />
+                  <DevfolioButton slug={event.devfolioSlug} />
                 </div>
               </div>
             </div>

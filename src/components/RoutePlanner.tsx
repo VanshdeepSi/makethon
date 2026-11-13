@@ -141,7 +141,7 @@ export function RoutePlanner() {
             </li>
           </ol>
           {option.tip && <p className="planner-tip">{option.tip}</p>}
-          <TravelServices originId={origin.id} mode={option.mode} onChooseAmbala={() => pickOrigin("ambala")} />
+          <TravelServices originId={origin.id} mode={option.mode} />
         </div>
       </div>
     </div>

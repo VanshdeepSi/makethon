@@ -45,11 +45,6 @@ export const trainGuides: Record<string, TrainGuide> = {
     source: "https://www.ixigo.com/by-train-rail/new-delhi-to-patiala-by-train",
     note: "Check your boarding station: New Delhi (NDLS) and Old Delhi (DLI) are different stations.",
   },
-  chandigarh: {
-    services: [],
-    source: "https://www.ixigo.com/by-train-rail/chandigarh-to-patiala-by-train",
-    note: "No direct Chandigarh (CDG)–Patiala (PTA) train was listed when checked. The bus is simpler; for a rail connection, get to Ambala Cantt and check the Ambala trains below. Allow time for the transfer.",
-  },
   ambala: {
     services: [
       leg("14887", "Ambala Cantt (UMB)", "00:48", "52 min"),

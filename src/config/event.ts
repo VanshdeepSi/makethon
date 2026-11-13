@@ -23,8 +23,7 @@ export const event = {
   // Chapter inbox from mlsctiet.com. MLH asks for a shared inbox for hacker questions.
   email: "msc@thapar.edu",
   sponsorEmail: "msc@thapar.edu",
-  // Devfolio slug: https://makeathon-9.devfolio.co. Devfolio only activates the button
-  // once the hackathon is verified and the site URL matches the one in its setup.
+  // Devfolio slug for the event overview link.
   devfolioSlug: process.env.NEXT_PUBLIC_DEVFOLIO_SLUG || "makeathon-9",
   devfolioUrl: "https://makeathon-9.devfolio.co/overview",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

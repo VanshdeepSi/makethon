@@ -94,15 +94,6 @@ export const origins: Origin[] = [
         ],
       },
       {
-        mode: "train",
-        time: "Connection required",
-        cost: "Varies by class",
-        steps: [
-          "No direct Chandigarh–Patiala train was listed when checked. Travel to Ambala Cantt (UMB) first, then take a train to Patiala.",
-          "Take an auto or rickshaw (₹50–100), 5.7 km.",
-        ],
-      },
-      {
         mode: "cab",
         time: "About 1.5 h",
         cost: "₹1,000–1,400",
