@@ -49,20 +49,20 @@ export const origins: Origin[] = [
     options: [
       {
         mode: "train",
-        time: "About 5 h",
+        time: "3–5.5 h + local travel",
         cost: "Varies by class",
         best: true,
         steps: [
-          "Take any train towards Patiala. If timings do not suit, go to Ambala instead.",
+          "Choose a direct train to Patiala (PTA) below. Check whether it leaves New Delhi (NDLS) or Old Delhi (DLI).",
           "From Patiala Junction, take an auto or rickshaw (₹50–100), 5.7 km.",
         ],
       },
       {
         mode: "bus",
         time: "About 6 h",
-        cost: "₹340–450, ₹720 AC Volvo",
+        cost: "Check operator fare",
         steps: [
-          "Direct buses leave ISBT Kashmere Gate from 5:30 AM, at regular intervals.",
+          "PRTC lists direct buses from ISBT Kashmere Gate. Check departures for your date below.",
           "Get down at Patiala Bus Stand, 11 km from campus.",
           "Take a shared auto (₹50) or one alone (₹200).",
         ],
@@ -85,20 +85,20 @@ export const origins: Origin[] = [
       {
         mode: "bus",
         time: "About 2 h",
-        cost: "₹120–150",
+        cost: "Check operator fare",
         best: true,
         steps: [
-          "Buses leave ISBT Sector 43 at regular intervals, ordinary or AC Volvo.",
+          "Check Patiala departures at ISBT Sector 43 and confirm the bus type and boarding bay.",
           "Get down at Patiala Bus Stand, 11 km from campus.",
           "Take a shared auto (₹50) or one alone (₹200).",
         ],
       },
       {
         mode: "train",
-        time: "About 2 h",
+        time: "Connection required",
         cost: "Varies by class",
         steps: [
-          "Take a direct or connecting train to Patiala Junction.",
+          "No direct Chandigarh–Patiala train was listed when checked. Travel to Ambala Cantt (UMB) first, then take a train to Patiala.",
           "Take an auto or rickshaw (₹50–100), 5.7 km.",
         ],
       },
@@ -129,7 +129,7 @@ export const origins: Origin[] = [
       {
         mode: "bus",
         time: "About 2.5 h",
-        cost: "₹120–150 plus local travel",
+        cost: "Bus fare + airport transfer",
         steps: [
           "Get to ISBT Sector 43 in Chandigarh.",
           "Take a bus to Patiala Bus Stand, then a shared auto (₹50) to campus.",
@@ -145,12 +145,21 @@ export const origins: Origin[] = [
     y: 260,
     options: [
       {
-        mode: "bus",
-        time: "About 2 h",
-        cost: "About ₹80",
+        mode: "train",
+        time: "40–85 min + local travel",
+        cost: "Varies by class",
         best: true,
         steps: [
-          "Buses run all day, from as early as 5:00 AM.",
+          "Board at Ambala Cantt (UMB); the listed times are not for Ambala City (UBC).",
+          "Get off at Patiala (PTA), then take an auto or rickshaw to campus.",
+        ],
+      },
+      {
+        mode: "bus",
+        time: "About 2 h",
+        cost: "Confirm locally",
+        steps: [
+          "Confirm Patiala departures, the operator and the boarding point at the bus stand before travelling.",
           "Get down at Patiala Bus Stand, then a shared auto (₹50) to campus.",
         ],
         tip: "Ambala has the best train connectivity in the region. If there is no train straight to Patiala, aim for Ambala.",
@@ -171,12 +180,21 @@ export const origins: Origin[] = [
     y: 390,
     options: [
       {
+        mode: "train",
+        time: "20–50 min + local travel",
+        cost: "Varies by class",
+        best: true,
+        steps: [
+          "Board a Patiala-bound train at Rajpura Junction (RPJ).",
+          "Get off at Patiala (PTA), then take an auto or rickshaw to campus.",
+        ],
+      },
+      {
         mode: "cab",
         time: "About 45 min",
         cost: "₹700–1,000",
-        best: true,
         steps: [
-          "Rajpura Junction is close to Patiala but has fewer trains.",
+          "Rajpura Junction is close to Patiala. A cab is an alternative if train times do not suit.",
           "Book a cab from Rajpura straight to campus.",
         ],
       },

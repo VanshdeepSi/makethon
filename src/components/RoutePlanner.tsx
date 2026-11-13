@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { origins, type Mode } from "@/config/reach";
+import { TravelServices } from "@/components/TravelServices";
 
 const ICONS: Record<Mode, React.ReactNode> = {
   train: (
@@ -140,6 +141,7 @@ export function RoutePlanner() {
             </li>
           </ol>
           {option.tip && <p className="planner-tip">{option.tip}</p>}
+          <TravelServices originId={origin.id} mode={option.mode} onChooseAmbala={() => pickOrigin("ambala")} />
         </div>
       </div>
     </div>

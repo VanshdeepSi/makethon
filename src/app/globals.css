@@ -370,6 +370,26 @@ a.sp-brand:hover { background: var(--cyan); color: var(--cyan-ink); }
 .planner-arrive b { color: var(--thapar); }
 @keyframes planner-step { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .planner-tip { margin: 18px 0 0; padding: 10px 12px; border-left: 3px solid var(--cyan); background: var(--bg); font-size: 14px; }
+.travel-services { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.travel-services h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+.travel-services-note { margin: 8px 0 16px; color: var(--muted); font-size: 14px; }
+.travel-service-list { list-style: none; padding: 0; margin: 16px 0; }
+.travel-service-list > li { padding-block: 20px; border-top: 1px solid var(--rule); }
+.travel-service-list > li:last-child { border-bottom: 1px solid var(--rule); }
+.travel-service-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.travel-service-heading b { font-size: 16px; }
+.travel-service-heading a, .travel-service-list > li > a { font-size: 14px; }
+.travel-service-route { margin: 6px 0 12px; color: var(--muted); font-size: 14px; }
+.travel-service-facts { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.6fr; gap: 12px; margin: 0; }
+.travel-service-facts dt, .travel-bus-stops dt { font-size: 12px; color: var(--muted); }
+.travel-service-facts dd { margin: 2px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.travel-bus-stops { display: grid; gap: 8px; margin: 12px 0; }
+.travel-bus-stops div { display: grid; grid-template-columns: 60px 1fr; gap: 12px; }
+.travel-bus-stops dd { margin: 0; font-size: 15px; }
+.travel-service-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 14px; }
+.travel-service-links button { padding: 8px 12px; border: 1px solid var(--cyan); background: transparent; color: var(--cyan); font: inherit; cursor: pointer; }
+.travel-service-links button:hover { background: var(--bg); }
+@media (max-width: 560px) { .travel-service-facts { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .planner-panel, .planner-steps li { animation: none; opacity: 1; } .planner-mode:hover { transform: none; } }
 
 .reach-note p { margin: 0 0 8px; max-width: 70ch; color: var(--muted); }

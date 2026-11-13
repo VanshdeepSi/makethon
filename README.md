@@ -64,4 +64,10 @@ bun run build
 
 The sponsors page invites enquiries at `msc@thapar.edu`. Audience figures, community links and past speakers are maintained in `src/config/sponsors.ts`.
 
+## Travel services
+
+`src/config/travel-services.ts` contains selected regular train services and verified PRTC route links for the travel planner. These are manually checked schedules, not live availability. Train entries show departure days at the listed boarding station (the Humsafar boards Delhi/Ambala on Saturday after leaving its origin on Friday). Recheck the linked ixigo schedules and official PRTC pages before changing `travelChecked` or before the event.
+
+Bus departures are left to the operator's date-specific search. The Chandigarh route is listed in PRTC's directory but may have no online departures for a given date. No operator-specific Ambala bus timetable was verified, so the page says to enquire locally and offers published train alternatives. Chandigarh Airport bus guidance explicitly includes a transfer to the city bus stand.
+
 `railway.json` contains the current Railway build and start settings; `.railwayignore` excludes local credentials and build artifacts from uploads.
