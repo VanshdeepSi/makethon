@@ -42,11 +42,23 @@ export default function Sponsors() {
           <h1 id="sp-title" className="sr-only">Sponsor {event.name}</h1>
           <div className="sp-poster">
             <Wordmark />
+            <div className="sp-presented">
+              <svg className="word-presented" viewBox="66 -714 6551 727" aria-hidden="true">
+                <text x="0" y="0" letterSpacing="-30">
+                  PRESENTED BY
+                </text>
+              </svg>
+              <a className="sp-brand" href={mailto(`Sponsoring ${event.name}`)}>
+                <span aria-hidden="true">Your brand</span>
+                <span className="sr-only">Become a sponsor of {event.name}</span>
+              </a>
+            </div>
           </div>
 
           <p className="lede">
-            Become a sponsor of {event.name} and support student developers and designers
-            as they turn ideas into working solutions.
+            {event.name} brings student developers and designers to <ThaparLink /> on{" "}
+            {event.dateLabel} for a 24-hour hackathon, workshops and mentorship.
+            Put your brand at the centre of the experience.
           </p>
         </div>
       </section>

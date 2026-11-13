@@ -244,8 +244,15 @@ input::placeholder { color: #75858f; }
 .wordmark svg { display: block; height: 100%; width: auto; overflow: visible; }
 .wordmark text { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-size: 1000px; }
 
-/* Sponsors wordmark spans the column (width = 9.49 x cap height). */
+/* Sponsors poster headline. The wordmark spans the column (width = 9.49 x cap
+   height); the PRESENTED BY row shares its cap height, gap and both edges. */
 .sp-poster { container-type: inline-size; --h: 10.53cqi; margin: 0 0 clamp(28px, 4vw, 40px); }
+.sp-presented { display: flex; align-items: flex-end; gap: calc(var(--h) * 0.28); margin-top: calc(var(--h) * 0.24); }
+.word-presented { display: block; flex: none; height: calc(var(--h) * 0.38); width: auto; overflow: visible; }
+.word-presented text { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; font-size: 1000px; fill: var(--muted); }
+.sp-brand { flex: 1; display: flex; align-items: center; justify-content: center; height: var(--h); min-height: 48px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; font-size: max(19px, calc(var(--h) * 0.4)); letter-spacing: -0.03em; text-transform: uppercase; transition: background-color .15s ease, color .15s ease; }
+a.sp-brand:hover { background: var(--cyan); color: var(--cyan-ink); }
+
 .audience-head { margin-bottom: clamp(16px, 3vw, 32px); }
 .audience-head h2 { margin: 0; }
 
