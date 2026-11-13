@@ -51,34 +51,22 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Who can attend? Do I need experience?",
-    a: "Any student can apply. The event is beginner friendly, with workshops and mentors to help you while you build. Attendees must be at least 13 years old.",
+    a: "Any student can apply. The event is beginner friendly, with workshops and mentors to help you while you build. Attendees must be a student of a recognised university/institution.",
   },
   {
     q: "How big can my team be?",
-    a: "Teams have 2 to 5 people. If you do not have a full team yet, we will run a team building session after the opening ceremony.",
+    a: "Teams have 2 to 5 people.",
   },
   {
     q: "When can we start working on our project?",
     a: "Not before the opening ceremony. You may come with ideas, but you cannot start coding or bring a previous project. Open source frameworks are fine if you credit them in your README.",
   },
   {
-    q: "Do I have to stay overnight?",
-    a: "No. You can leave and come back whenever you like.",
-  },
-  {
     q: "What should I bring?",
-    a: "Your laptop, charger, college ID, headphones, and anything that helps you rest, such as a pillow or a blanket.",
+    a: "Your laptop, charger, college ID, headphones, a water bottle and anything that helps you rest, such as a pillow or a blanket.",
   },
   {
     q: "Are there travel reimbursements?",
     a: "We are not able to offer travel reimbursements at this time.",
-  },
-  {
-    q: "How do I apply?",
-    a: `Applications open on Devfolio on ${event.releaseLabel}. Pre-register below and we will email you the moment they do.`,
-  },
-  {
-    q: "I have a different question.",
-    a: `Email us at ${event.email} and the team will get back to you.`,
   },
 ];
