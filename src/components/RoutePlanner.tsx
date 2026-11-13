@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 import { origins, type Mode } from "@/config/reach";
 import { TravelServices } from "@/components/TravelServices";
@@ -35,6 +36,32 @@ function handleChoiceKeys(event: React.KeyboardEvent<HTMLDivElement>) {
     : (current + step + buttons.length) % buttons.length;
   buttons[next].focus();
   buttons[next].click();
+}
+
+// A horizontal journey line: the origin, a vehicle that travels the line, and
+// the campus. Replays on every selection because the panel is keyed.
+// A horizontal journey line: the origin, a vehicle that travels the line, and
+// the campus. Built from HTML so the end dots stay round at any width. Replays
+// on every selection because the panel is keyed.
+function JourneyLine({ from, mode, km }: { from: string; mode: Mode; km: number }) {
+  return (
+    <div className="journey">
+      <div className="journey-track" aria-hidden="true">
+        <span className="journey-rail" />
+        <span className="journey-fill" />
+        <span className="journey-start" />
+        <span className="journey-end" />
+        <span className="journey-vehicle">
+          <Icon mode={mode} className="journey-vehicle-icon" />
+        </span>
+      </div>
+      <div className="journey-labels">
+        <span>{from}</span>
+        <span className="journey-km">{km} km</span>
+        <span className="journey-to">Thapar</span>
+      </div>
+    </div>
+  );
 }
 
 function Icon({ mode, className }: { mode: Mode; className?: string }) {
@@ -115,6 +142,16 @@ export function RoutePlanner() {
           aria-labelledby={`${id}-tab-${option.mode}`}
           className="planner-panel"
         >
+          <Image
+            src="/brand/mlsc-logo.png"
+            alt=""
+            width={36}
+            height={31}
+            className="planner-mark"
+            aria-hidden="true"
+          />
+          <div className="planner-route-col">
+          <div className="planner-route">
           <div className="planner-panel-head">
             <Icon mode={option.mode} className="planner-panel-icon" />
             <div>
@@ -126,6 +163,7 @@ export function RoutePlanner() {
               </p>
             </div>
           </div>
+          <JourneyLine from={origin.name} mode={option.mode} km={origin.km} />
           <ol className="planner-steps">
             {option.steps.map((s, i) => (
               <li key={s} style={{ "--i": i } as React.CSSProperties}>
@@ -141,6 +179,8 @@ export function RoutePlanner() {
             </li>
           </ol>
           {option.tip && <p className="planner-tip">{option.tip}</p>}
+          </div>
+          </div>
           <TravelServices originId={origin.id} mode={option.mode} />
         </div>
       </div>
