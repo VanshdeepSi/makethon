@@ -42,9 +42,42 @@ bun run start
 
 `next start` runs on port 3000 by default; set `PORT` to override it. The build does not require a database connection. Each server process uses a pool of at most five connections, so size the database connection limit for the number of application instances.
 
-This repository contains the standard Next.js server application and no Cloudflare SDK, D1, Hyperdrive, bindings or deployment configuration. The hosting team owns the platform integration. Uploading static files to Pages alone will not run the pre-registration Server Action or school-search API; a deployment on a different runtime needs its compatible Next.js adapter and PostgreSQL networking configured by the team.
+## Cloudflare Workers deployment
 
-## Registration behavior
+This project is configured and optimized for Cloudflare Workers using OpenNext (`@opennextjs/cloudflare`) and `wrangler`.
+
+### Commands
+
+| Command | Purpose |
+| --- | --- |
+| `bun run build:worker` | Builds Next.js and packages the Cloudflare Worker bundle into `.open-next/` |
+| `bun run preview` | Builds and runs the worker in local `workerd` runtime via Wrangler |
+| `bun run deploy` | Builds and deploys the worker to Cloudflare Workers |
+| `bun run cf-typegen` | Generates TypeScript definitions from `wrangler.jsonc` into `cloudflare-env.d.ts` |
+
+### Database configuration on Cloudflare
+
+The PostgreSQL connector in `src/lib/database.ts` is optimized for Cloudflare Workers isolates:
+- **Direct connection:** Supply `DATABASE_URL` via Cloudflare Worker secrets (`bun x wrangler secret put DATABASE_URL`). The worker connects over TCP using the `nodejs_compat` compatibility flag.
+- **Hyperdrive (recommended):** For global connection pooling and edge acceleration, bind your Hyperdrive configuration in `wrangler.jsonc`:
+  ```jsonc
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "<your-hyperdrive-id>"
+    }
+  ]
+  ```
+  The database utility automatically uses `env.HYPERDRIVE.connectionString` when bound, and uses request-scoped clients with clean connection teardown to avoid connection leaks across worker instances.
+- **Local preview:** Create `.dev.vars` (see `.dev.vars.example`) with your `DATABASE_URL` for `bun run preview`.
+
+## Checks
+
+```sh
+bun run lint
+bun run build
+bun run build:worker
+```
 
 - Required fields and MLH consent are validated on the server.
 - Submissions save to `makeathon9.preregistrations`; submitting the same normalized email updates the existing entry, preserving `created_at` and refreshing `updated_at`.

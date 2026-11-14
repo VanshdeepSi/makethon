@@ -26,7 +26,8 @@ export function SchoolPicker({ error }: { error?: string }) {
     pending.current.timer = setTimeout(() => {
       fetch(`/api/schools?q=${encodeURIComponent(value)}`, { signal: ctrl.signal })
         .then((r) => r.json())
-        .then((list: string[]) => {
+        .then((data) => {
+          const list = Array.isArray(data) ? (data as string[]) : [];
           setOptions(list);
           setActive(-1);
           setOpen(true);
