@@ -1,4 +1,4 @@
-# Makeathon 9.00
+# Makeathon 9.0
 
 MLSC TIET's Makeathon website, built with Next.js, React, Tailwind CSS and PostgreSQL. Pre-registration uses the `pg` driver with parameterized SQL. School search runs in a Next.js route handler.
 
