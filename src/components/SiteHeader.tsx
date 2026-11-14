@@ -14,6 +14,8 @@ export function SiteHeader() {
         <nav aria-label="Main">
           <Link href="/#about">About</Link>
           <Link href="/#faq">FAQ</Link>
+          <Link href="/tracks">Tracks</Link>
+          <Link href="/prizes">Prizes</Link>
           <Link href="/sponsors">Sponsors</Link>
           <Link href="/reach">Reach</Link>
           <Link href="/#register" className="btn btn-small btn-primary">

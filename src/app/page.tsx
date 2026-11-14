@@ -1,10 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BigCountdown, Countdown } from "@/components/Countdown";
 import { DevfolioButton } from "@/components/DevfolioButton";
 import { PreregisterForm } from "@/components/PreregisterForm";
 import { SocialLinks } from "@/components/SocialLinks";
 import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
+import { cashPrize, prizeGroups, prizePool, usd, type PrizeGroup } from "@/config/prizes";
+import { tracks, tracksAreSample } from "@/config/tracks";
+import { InView } from "@/components/InView";
+import { GroupMark, Odometer, PoolSplit, TrackIcon } from "@/components/PrizeParts";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,6 +35,14 @@ function withThaparLinks(text: string) {
   );
 }
 
+// One line per prize group for the home summary: its biggest prize.
+function groupHeadline(g: PrizeGroup) {
+  const top = g.podium?.find((p) => p.place === 1);
+  if (top) return `${top.title}: ${top.display}`;
+  const award = g.awards?.[0];
+  return award ? `${award.title}: ${award.amount !== undefined ? usd(award.amount) : award.reward}` : g.tagline ?? "";
+}
+
 export default function Home() {
   return (
     <>
@@ -38,78 +51,92 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* A compact wordmark above an introduction and the event details. */}
-      <section className="poster" aria-labelledby="hero-title">
+      {/* Hero: two statements, the event and the prize pool, then one strip of
+          details underneath. */}
+      <section className="hero" aria-labelledby="hero-title">
         <div className="wrap">
-          <p className="poster-host">
-            <span>{event.host}</span>
-            <span>presents</span>
-          </p>
+          <p className="hero-host">{event.host} presents</p>
 
           <h1 id="hero-title" className="sr-only">
             Makeathon 9.0
           </h1>
-          <div className="poster-title">
-            {/* Both words are SVGs cropped to their measured ink bounds (Space Grotesk 700). */}
-            <svg className="word-make" viewBox="66 -714 5363 727" aria-hidden="true">
+          <div className="hero-top">
+            {/* SVGs cropped to their measured ink bounds (Space Grotesk 700). */}
+            <svg className="hero-make" viewBox="66 -714 5363 727" aria-hidden="true">
               <text x="0" y="0" letterSpacing="-45">
                 MAKEATHON
               </text>
             </svg>
-            <div className="poster-row">
-              <div className="poster-intro">
-                <svg className="word-nine" viewBox="40 -714 1331 727" aria-hidden="true">
-                  <text x="0" y="0" letterSpacing="-60">
-                    9.0
-                  </text>
-                </svg>
-                <p className="poster-tagline">24 hours. One idea.<br />Make it real.</p>
-                <p className="poster-description">
-                  Build with students from across India, with mentors and workshops
-                  to guide you.
-                </p>
-                <ul className="poster-highlights" aria-label="Participation at a glance">
-                  <li>Teams of 2–5</li>
-                  <li>Free to attend</li>
-                </ul>
+            <p className="hero-tag">
+              24 hours. One idea. <span>Make it real.</span>
+            </p>
+          </div>
+
+          <div className="hero-row">
+            <svg className="hero-nine" viewBox="40 -714 1331 727" aria-hidden="true">
+              <text x="0" y="0" letterSpacing="-60">
+                9.0
+              </text>
+            </svg>
+
+            <InView className="hero-pool" threshold={0.1}>
+              <Link href="/prizes" className="hero-pool-link">
+                <span className="hero-pool-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="hero-cup">
+                    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" />
+                  </svg>
+                  Prize pool
+                </span>
+                <Odometer value={prizePool} className="hero-pool-num" />
+                <span className="hero-pool-split" aria-hidden="true">
+                  {prizeGroups.map((g, i) => (
+                    <span key={g.id} style={{ "--w": g.upTo / prizePool, "--i": i } as React.CSSProperties} />
+                  ))}
+                </span>
+                <span className="hero-pool-foot">
+                  <span>
+                    <b className="hero-cash">{usd(cashPrize)} cash</b> plus partner credits and
+                    memberships
+                  </span>
+                  <span className="hero-pool-more">
+                    See prizes <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </Link>
+            </InView>
+          </div>
+
+          <div className="hero-strip">
+            <dl className="hero-facts">
+              <div>
+                <dt>Dates</dt>
+                <dd>
+                  <time dateTime="2027-01-30">30</time>–<time dateTime="2027-01-31">31</time> Jan 2027
+                </dd>
               </div>
-
-              <div className="poster-side">
-                <dl className="poster-facts">
-                  <div>
-                    <dt>Dates</dt>
-                    <dd>
-                      <time dateTime="2027-01-30">30</time>–<time dateTime="2027-01-31">31</time>{" "}
-                      January 2027
-                    </dd>
-                  </div>
-                  <div className="fact-venue">
-                    <dt>Venue</dt>
-                    <dd>
-                      <ThaparLink>
-                        <b>Thapar</b> Institute of Engineering and Technology, Patiala
-                      </ThaparLink>
-                    </dd>
-                    <dd className="fact-venue-cta">
-                      <ReachButton />
-                    </dd>
-                  </div>
-                </dl>
-
-                <BigCountdown
-                  targetISO={event.releaseISO}
-                  label="Registrations open in"
-                  sub={`${event.releaseLabel}, on Devfolio`}
-                  doneLabel="Registrations are open on Devfolio"
-                />
-
-                <div className="poster-actions">
-                  <a href="#register" className="btn btn-primary">
-                    Pre-register now
-                  </a>
-                  <DevfolioButton slug={event.devfolioSlug} />
-                </div>
+              <div className="hero-venue">
+                <dt>Venue</dt>
+                <dd>
+                  <ThaparLink>
+                    <b>Thapar</b> Institute of Engineering and Technology, Patiala
+                  </ThaparLink>
+                </dd>
+                <dd className="hero-venue-cta">
+                  <ReachButton />
+                </dd>
               </div>
+            </dl>
+            <BigCountdown
+              className="bigcd-strip"
+              targetISO={event.releaseISO}
+              label="Registrations open in"
+              doneLabel="Registrations are open on Devfolio"
+            />
+            <div className="hero-actions">
+              <a href="#register" className="btn btn-primary">
+                Pre-register now
+              </a>
+              <DevfolioButton slug={event.devfolioSlug} />
             </div>
           </div>
         </div>
@@ -180,6 +207,65 @@ export default function Home() {
               <dd>Free</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      {/* Tracks at a glance; details on /tracks. */}
+      <section id="tracks" className="section home-tracks" aria-labelledby="ht-title">
+        <div className="wrap">
+          <header className="home-sec-head">
+            <div>
+              <h2 id="ht-title">Tracks</h2>
+              {tracksAreSample && <p>Sample tracks. Final list on {event.releaseLabel}.</p>}
+            </div>
+            <Link href="/tracks" className="btn home-sec-link">
+              All tracks <span aria-hidden="true">→</span>
+            </Link>
+          </header>
+          <ul className="hp-track-list">
+            {tracks.map((t) => (
+              <li key={t.id}>
+                <Link href={`/tracks#${t.id}`} className="hp-track">
+                  <TrackIcon track={t} />
+                  <span className="hp-track-name">{t.name}</span>
+                  <span className="hp-track-blurb">{t.blurb}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Prizes at a glance; details on /prizes. */}
+      <section id="prizes" className="section home-prizes" aria-labelledby="hpz-title">
+        <div className="wrap hp-grid">
+          <InView className="hp-pool">
+            <h2 id="hpz-title" className="hp-pool-title">Prizes</h2>
+            <Odometer value={prizePool} className="hp-pool-num" />
+            <PoolSplit compact />
+          </InView>
+          <div className="hp-groups">
+            <ul className="hp-group-list">
+              {prizeGroups.map((g) => (
+                <li key={g.id}>
+                  <Link href={`/prizes#${g.id}`} className="hp-group">
+                    <GroupMark group={g} size={36} />
+                    <span className="hp-group-id">
+                      <span className="hp-group-role">
+                        {g.role} · <span className={g.payout === "Cash" ? "payout-cash" : undefined}>{g.payout}</span>
+                      </span>
+                      <span className="hp-group-name">{g.name}</span>
+                      <span className="hp-group-top">{groupHeadline(g)}</span>
+                    </span>
+                    <span className="hp-group-amt">{usd(g.upTo)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/prizes" className="btn btn-primary hp-cta">
+              All prizes <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -50,12 +50,14 @@ export function BigCountdown({
   label,
   sub,
   doneLabel,
+  className = "",
 }: {
   targetISO: string;
   label: string;
   /** Small line under the label, such as the exact date. */
   sub?: string;
   doneLabel: string;
+  className?: string;
 }) {
   const now = useSyncExternalStore(subscribe, nowSecond, serverNow);
   const target = new Date(targetISO).getTime();
@@ -63,7 +65,7 @@ export function BigCountdown({
 
   if (left === 0) {
     return (
-      <div className="bigcd bigcd-done" role="status">
+      <div className={`bigcd bigcd-done ${className}`} role="status">
         <p className="bigcd-label">{doneLabel}</p>
       </div>
     );
@@ -83,7 +85,7 @@ export function BigCountdown({
       : `${label} ${parts[0].text} days, ${parts[1].text} hours and ${parts[2].text} minutes`;
 
   return (
-    <div className="bigcd">
+    <div className={`bigcd ${className}`}>
       <p className="bigcd-label" aria-hidden="true">
         <span className="bigcd-pulse" />
         {label}
