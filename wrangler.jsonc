@@ -1,6 +1,5 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // wrangler.jsonc   
   "name": "mkconcept",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-01",
@@ -10,14 +9,12 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
-  }
-  /**
-   * Optional Cloudflare Hyperdrive binding for accelerated connection pooling.
-   * "hyperdrive": [
-   *   {
-   *     "binding": "HYPERDRIVE",
-   *     "id": "<YOUR_HYPERDRIVE_ID>"
-   *   }
-   * ]
-   */
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mkconcept",
+      "database_id": "9d57d730-aaac-4ac5-9ff1-1509673cb571"
+    }
+  ]
 }

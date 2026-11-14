@@ -69,9 +69,9 @@ export async function preregister(
       mlhEmails: form.get("mlhEmails") === "on",
       submittedAt: new Date().toISOString(),
     });
-  } catch {
+  } catch (err) {
     // Driver errors can include connection details or submitted personal data.
-    console.error("Pre-registration could not be saved to PostgreSQL");
+    console.error("Pre-registration could not be saved:", err);
     return {
       status: "error",
       message: "We could not save your details. Please try again in a minute.",
