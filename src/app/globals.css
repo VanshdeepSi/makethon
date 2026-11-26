@@ -51,6 +51,18 @@ nav { display: flex; align-items: center; gap: 24px; }
 nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 nav a:not(.btn):hover { color: var(--ink); }
 @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
+/* MLH trust badge: a slot at the end of the header row, so the nav never runs
+   under it. The badge hangs from the top of the header like a ribbon and
+   shrinks to MLH's 60px minimum once the page scrolls. */
+nav { margin-left: auto; }
+.mlh-slot { position: relative; flex: none; align-self: stretch; width: clamp(60px, 10vw, 100px); }
+#mlh-trust-badge { position: absolute; top: 0; right: 0; display: block; width: 100%; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .55)); transition: width .25s ease; }
+#mlh-trust-badge[data-compact] { width: 60px; }
+#mlh-trust-badge img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { #mlh-trust-badge { transition: none; } }
+@media (max-width: 1100px) { nav { gap: 16px; } }
+@media (max-width: 900px) { nav a:not(.btn) { display: none; } }
+@media (max-width: 460px) { .header .brand span { display: none; } }
 
 /* Buttons */
 .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease; }
@@ -749,7 +761,12 @@ a.sp-brand:hover { background: var(--cyan); color: var(--cyan-ink); }
    Two statements: MAKEATHON 9.0 and the prize pool, at the same height,
    then a single strip of details. */
 .hero { border-bottom: 1px solid var(--rule); padding-block: clamp(20px, 3vw, 40px) clamp(24px, 3vw, 40px); }
-.hero-host { margin: 0 0 clamp(12px, 1.6vw, 20px); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero-host { display: flex; flex-wrap: wrap; gap: 4px 0; padding-right: calc(clamp(60px, 10vw, 100px) + 16px); margin: 0 0 clamp(12px, 1.6vw, 20px); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+/* A drawn slash spanning baseline to cap height, so it lines up with the capitals. */
+.hero-mlh::before { content: ""; display: inline-block; width: 1.5px; height: 1cap; margin-inline: 14px; background: var(--muted); opacity: .55; transform: skewX(-20deg); }
+.hero-mlh a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.hero-mlh a:hover { color: var(--cyan); }
+@media (max-width: 900px) { .hero-host { flex-direction: column; } .hero-mlh::before { content: none; } }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(16px, 2.6vw, 40px); align-items: end; }
 .hero-tag { margin: 0; max-width: 9ch; font-weight: 700; font-size: clamp(18px, 1.9vw, 28px); line-height: 1.12; letter-spacing: -0.02em; }
 .hero-tag span { color: var(--cyan); }
@@ -845,3 +862,5 @@ a.sp-brand:hover { background: var(--cyan); color: var(--cyan-ink); }
 .footer-grid > div > .footer-label:first-child { margin-top: 0 !important; }
 .plain { list-style: none; margin: 0; padding: 0; }
 .devfolio-logo { display: inline-block; margin: 4px 0 10px; }
+.mlh-logo { display: inline-block; margin: 4px 0 10px; }
+.mlh-logo img { display: block; width: 110px; height: auto; }

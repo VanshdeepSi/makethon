@@ -38,6 +38,10 @@ export function SiteFooter() {
             <a href="https://devfolio.co" target="_blank" rel="noreferrer" className="devfolio-logo">
               <Image src="/brand/devfolio-white.png" alt="DEVFOLIO LOGO" width={124} height={26} />
             </a>
+            <p className="footer-label">Official member event of</p>
+            <a href="https://www.mlh.com" target="_blank" rel="noreferrer" className="mlh-logo">
+              <Image src="/sponsors/mlh.svg" alt="Major League Hacking" width={110} height={46} />
+            </a>
             <p>
               <Link href="/sponsors">Sponsor {event.name}</Link>
             </p>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { event } from "@/config/event";
 import { BrandLink } from "./BrandLink";
+import { MlhTrustBadge } from "./MlhTrustBadge";
 
 export function SiteHeader() {
   return (
@@ -22,6 +23,7 @@ export function SiteHeader() {
             Pre-register
           </Link>
         </nav>
+        <MlhTrustBadge />
       </div>
     </header>
   );
