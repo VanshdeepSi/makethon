@@ -18,11 +18,23 @@ export const levelsOfStudy = [
 ] as const;
 
 export const mlhLinks = {
-  codeOfConduct:
-    "https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md",
+  // Official URL from https://www.mlh.com/brand-guidelines/ (Resources).
+  codeOfConduct: "https://www.mlh.com/code-of-conduct",
   contestTerms: "https://github.com/MLH/mlh-policies/blob/main/contest-terms.md",
   privacyPolicy: "https://github.com/MLH/mlh-policies/blob/main/privacy-policy.md",
 } as const;
 
 export const mlhDisclaimer =
-  "We are currently in the process of partnering with Major League Hacking (MLH). The 3 checkboxes below relate to that partnership. Your information will only be shared with MLH once the partnership is confirmed.";
+  "Makeathon 9.0 is an official Major League Hacking (MLH) Member Event. The 3 checkboxes below relate to that partnership.";
+
+// MLH Trust Badge, 2027 season. Image and link come from the embed code on
+// https://www.mlh.com/brand-guidelines/#trust-badge. MLH offers white, black,
+// gray, red, blue and yellow; the badge itself must not be redrawn or recoloured.
+// MLH recommends placing it at the top right corner of the event site.
+const mlhBadgeColor = "white";
+
+export const mlhTrustBadge = {
+  href: `https://www.mlh.com/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=${mlhBadgeColor}`,
+  src: `https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-${mlhBadgeColor}.svg`,
+  alt: "Major League Hacking 2027 Hackathon Season",
+} as const;

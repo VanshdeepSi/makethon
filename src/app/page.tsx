@@ -55,7 +55,16 @@ export default function Home() {
           details underneath. */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap">
-          <p className="hero-host">{event.host} presents</p>
+          <p className="hero-host">
+            <span>{event.host} presents</span>
+            <span className="hero-mlh">
+              An official{" "}
+              <a href="https://www.mlh.com" target="_blank" rel="noreferrer">
+                MLH
+              </a>{" "}
+              2027 Season event
+            </span>
+          </p>
 
           <h1 id="hero-title" className="sr-only">
             Makeathon 9.0

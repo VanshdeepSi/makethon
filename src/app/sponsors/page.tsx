@@ -18,7 +18,7 @@ const pastSponsors = [
   ["GitHub", "github.svg", "https://github.com"],
   ["Postman", "postman.svg", "https://www.postman.com"],
   ["JetBrains", "jetbrains.svg", "https://www.jetbrains.com"],
-  ["MLH", "mlh.svg", "https://mlh.io"],
+  ["MLH", "mlh.svg", "https://www.mlh.com"],
   ["Polygon", "polygon.png", "https://polygon.technology"],
   ["Juspay", "juspay.svg", "https://juspay.in"],
   ["Paytm", "paytm.svg", "https://paytm.com"],
