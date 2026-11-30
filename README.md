@@ -1,26 +1,18 @@
 # Makeathon 9.0
 
-MLSC TIET's Makeathon website, built with Next.js, React, Tailwind CSS and PostgreSQL. Pre-registration uses the `pg` driver with parameterized SQL. School search runs in a Next.js route handler.
+MLSC TIET's Makeathon website, built with Next.js, React and Tailwind CSS. The site is static content: applications are taken on Devfolio, and the site links there. It has no database and no forms.
 
 ## Local setup
 
-Requires Node.js 22+ (for the Next.js server), Bun 1.3.11+ (package manager), PostgreSQL and the `psql` CLI.
+Requires Node.js 22+ (for the Next.js server) and Bun 1.3.11+ (package manager).
 
 ```sh
 bun install --frozen-lockfile
 cp .env.example .env.local
-```
-
-Set `DATABASE_URL` in `.env.local` to your PostgreSQL connection string. This is a server-only secret; do not commit it. Next.js loads `.env.local` automatically. Use the database provider's TLS configuration for remote connections, for example `?sslmode=verify-full` with a trusted server certificate. For a private certificate authority, supply its CA using the driver's `sslrootcert` connection option.
-
-Initialize the database once, using the same connection string with `psql`:
-
-```sh
-psql "postgresql://USER:PASSWORD@HOST:PORT/DATABASE" -v ON_ERROR_STOP=1 -f db/001_preregistrations.sql
 bun run dev
 ```
 
-The SQL creates only the `makeathon9` schema and its `preregistrations` table. It is safe to rerun and does not modify other applications' tables. Open <http://localhost:3000>.
+Open <http://localhost:3000>.
 
 ## Production handoff
 
@@ -28,11 +20,8 @@ Set these environment variables in the hosting platform:
 
 | Variable | When needed | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | Runtime, server only | PostgreSQL connection string, including provider TLS options |
-| `NEXT_PUBLIC_SITE_URL` | Build time | Final public HTTPS URL for metadata and share previews |
+| `NEXT_PUBLIC_SITE_URL` | Build time | Final public HTTPS URL for metadata and share previews; defaults to `https://makeathon9.mlsctiet.com` |
 | `NEXT_PUBLIC_DEVFOLIO_SLUG` | Build time | Devfolio hackathon slug; defaults to `makeathon-9` |
-
-Run the SQL setup against the production database before accepting registrations. Then:
 
 ```sh
 bun install --frozen-lockfile
@@ -40,7 +29,7 @@ bun run build
 bun run start
 ```
 
-`next start` runs on port 3000 by default; set `PORT` to override it. The build does not require a database connection. Each server process uses a pool of at most five connections, so size the database connection limit for the number of application instances.
+`next start` runs on port 3000 by default; set `PORT` to override it.
 
 ## Cloudflare Workers deployment
 
@@ -55,21 +44,9 @@ This project is configured and optimized for Cloudflare Workers using OpenNext (
 | `bun run deploy` | Builds and deploys the worker to Cloudflare Workers |
 | `bun run cf-typegen` | Generates TypeScript definitions from `wrangler.jsonc` into `cloudflare-env.d.ts` |
 
-### Database configuration on Cloudflare
+### Old pre-registration data
 
-The PostgreSQL connector in `src/lib/database.ts` is optimized for Cloudflare Workers isolates:
-- **Direct connection:** Supply `DATABASE_URL` via Cloudflare Worker secrets (`bun x wrangler secret put DATABASE_URL`). The worker connects over TCP using the `nodejs_compat` compatibility flag.
-- **Hyperdrive (recommended):** For global connection pooling and edge acceleration, bind your Hyperdrive configuration in `wrangler.jsonc`:
-  ```jsonc
-  "hyperdrive": [
-    {
-      "binding": "HYPERDRIVE",
-      "id": "<your-hyperdrive-id>"
-    }
-  ]
-  ```
-  The database utility automatically uses `env.HYPERDRIVE.connectionString` when bound, and uses request-scoped clients with clean connection teardown to avoid connection leaks across worker instances.
-- **Local preview:** Create `.dev.vars` (see `.dev.vars.example`) with your `DATABASE_URL` for `bun run preview`.
+Pre-registration ran until applications opened on 1 December 2026 and has been removed from the site. The entries it collected are still in the Cloudflare D1 database bound as `DB` in `wrangler.jsonc` (table `preregistrations`); `db/` and `migrations/` keep the table definitions. The site no longer reads or writes that database.
 
 ## Checks
 
@@ -79,19 +56,7 @@ bun run build
 bun run build:worker
 ```
 
-- Required fields and MLH consent are validated on the server.
-- Submissions save to `makeathon9.preregistrations`; submitting the same normalized email updates the existing entry, preserving `created_at` and refreshing `updated_at`.
-- Missing database configuration or failed writes show an error instead of reporting success. There is no local-file or webhook fallback.
-- This app stores pre-registrations; it does not send notification emails itself.
-
-Event details live in `src/config/event.ts`. Devfolio must enable the button for the final website URL in the hackathon settings.
-
-## Checks
-
-```sh
-bun run lint
-bun run build
-```
+Event details live in `src/config/event.ts`. The apply buttons link to the Devfolio page set by `NEXT_PUBLIC_DEVFOLIO_SLUG`.
 
 ## Sponsorship content
 

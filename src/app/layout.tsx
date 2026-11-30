@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 // Space Grotesk is the typeface on mlsctiet.com.
 const sans = Space_Grotesk({ variable: "--font-sans", subsets: ["latin"] });
 
-const description = `${event.name} is the hackathon of the ${event.host}, in person at ${event.institute}, ${event.city}, on ${event.dateLabel}. Pre-register to hear when applications open.`;
+const description = `${event.name} is the hackathon of the ${event.host}, in person at ${event.institute}, ${event.city}, on ${event.dateLabel}. Applications are open on Devfolio.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(event.siteUrl),

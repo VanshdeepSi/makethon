@@ -19,9 +19,9 @@ export function SiteHeader() {
           <Link href="/prizes">Prizes</Link>
           <Link href="/sponsors">Sponsors</Link>
           <Link href="/reach">Reach</Link>
-          <Link href="/#register" className="btn btn-small btn-primary">
-            Pre-register
-          </Link>
+          <a href={event.devfolioUrl} target="_blank" rel="noopener noreferrer" className="btn btn-small btn-primary">
+            Apply
+          </a>
         </nav>
         <MlhTrustBadge />
       </div>

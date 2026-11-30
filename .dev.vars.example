@@ -1,3 +1,2 @@
-# Local development secrets for Cloudflare Wrangler dev/preview
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/makeathon9
-
+# Local development secrets for Cloudflare Wrangler dev/preview.
+# None are needed right now: the site has no server-side secrets.

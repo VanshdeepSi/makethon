@@ -29,7 +29,7 @@ function Digit({ value }: { value: string }) {
   );
 }
 
-/** Small inline countdown, for one-line contexts such as the pre-register band. */
+/** Small inline countdown, for one-line contexts such as the apply band. */
 export function Countdown({ targetISO }: { targetISO: string }) {
   const now = useSyncExternalStore(subscribe, nowSecond, serverNow);
   if (now === null) return <span className="countdown">&nbsp;</span>;
@@ -44,7 +44,7 @@ export function Countdown({ targetISO }: { targetISO: string }) {
   );
 }
 
-/** The large animated timer: "Registrations open in" days, hours, minutes, seconds. */
+/** The large animated timer: days, hours, minutes, seconds to the target. */
 export function BigCountdown({
   targetISO,
   label,

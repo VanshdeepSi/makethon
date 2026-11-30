@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { BigCountdown, Countdown } from "@/components/Countdown";
 import { DevfolioButton } from "@/components/DevfolioButton";
-import { PreregisterForm } from "@/components/PreregisterForm";
 import { SocialLinks } from "@/components/SocialLinks";
 import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
@@ -10,6 +9,12 @@ import { cashPrize, prizeGroups, prizePool, usd, type PrizeGroup } from "@/confi
 import { tracks, tracksAreSample } from "@/config/tracks";
 import { InView } from "@/components/InView";
 import { GroupMark, Odometer, PoolSplit, TrackIcon } from "@/components/PrizeParts";
+
+const applySteps = [
+  { when: "Open Devfolio", what: `Go to the ${event.name} page on Devfolio and sign in.` },
+  { when: "Form a team", what: "Teams have 2 to 5 people. Create a team or join one with a code." },
+  { when: "Apply together", what: `Submit your application. The hackathon is on ${event.dateLabel}.` },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -58,11 +63,11 @@ export default function Home() {
           <p className="hero-host">
             <span>{event.host} presents</span>
             <span className="hero-mlh">
-              An official{" "}
+              Official{" "}
               <a href="https://www.mlh.com" target="_blank" rel="noreferrer">
                 MLH
               </a>{" "}
-              2027 Season event
+              Member Event · 2027 Season
             </span>
           </p>
 
@@ -137,43 +142,54 @@ export default function Home() {
             </dl>
             <BigCountdown
               className="bigcd-strip"
-              targetISO={event.releaseISO}
-              label="Registrations open in"
-              doneLabel="Registrations are open on Devfolio"
+              targetISO={event.startISO}
+              label="Applications open · Hackathon starts in"
+              doneLabel={`${event.name} has started`}
             />
             <div className="hero-actions">
-              <a href="#register" className="btn btn-primary">
-                Pre-register now
-              </a>
               <DevfolioButton slug={event.devfolioSlug} />
+              <a href="#apply" className="btn btn-secondary">
+                How to apply
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <a href="#register" className="band band-cyan">
+      <a href={event.devfolioUrl} target="_blank" rel="noopener noreferrer" className="band band-cyan">
         <span className="wrap band-inner">
-          <span>Pre-register</span>
+          <span>Apply now</span>
           <span className="band-meta">
-            Registrations open {event.releaseLabel} · Event starts in{" "}
+            Applications are open on Devfolio · Event starts in{" "}
             <Countdown targetISO={event.startISO} />
           </span>
           <span aria-hidden="true">→</span>
         </span>
       </a>
 
-      <section id="register" className="section">
+      <section id="apply" className="section">
         <div className="wrap split">
           <header className="sec-head">
-            <h2>Pre-register</h2>
+            <h2>Apply</h2>
             <p>
-              Leave your details and we will email you the day applications open on Devfolio. This
-              is not an application, and it does not commit you to anything.
+              Applications for {event.name} are open on Devfolio. Applying is free, and you apply
+              as a team.
             </p>
             <SocialLinks />
           </header>
-          <div className="panel">
-            <PreregisterForm />
+          <div className="panel done">
+            <ol className="done-steps">
+              {applySteps.map((s, i) => (
+                <li key={s.when}>
+                  <span className="done-step-n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="done-step-when">{s.when}</span>
+                  <span className="done-step-what">{s.what}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="done-actions">
+              <DevfolioButton slug={event.devfolioSlug} />
+            </div>
           </div>
         </div>
       </section>
@@ -195,8 +211,8 @@ export default function Home() {
           <ReachButton className="reach-btn-light" />
           <p className="prose">
             Students build software and hardware projects from scratch during a 24-hour hackathon, with mentors
-            on the floor and workshops for first-timers. This is the ninth edition. Tracks, prizes
-            and the full schedule will be announced on {event.releaseLabel}.
+            on the floor and workshops for first-timers. This is the ninth edition. Applications are
+            open on Devfolio.
           </p>
           <dl className="numbers">
             <div>

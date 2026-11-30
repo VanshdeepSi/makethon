@@ -14,8 +14,7 @@ export const event = {
   endISO: "2027-01-31T18:00:00+05:30",
   durationLabel: "24 hours",
   dateLabel: "30 and 31 January 2027",
-  // MLH: tell visitors when to check back for more information.
-  // Registrations open on Devfolio. The home page timer counts down to releaseISO.
+  // The day applications opened on Devfolio.
   releaseLabel: "1 December 2026",
   releaseISO: "2026-12-01T00:00:00+05:30",
   // Our travel guide to the campus. Every mention of the institute links here.
@@ -26,7 +25,7 @@ export const event = {
   // Devfolio slug for the event overview link.
   devfolioSlug: process.env.NEXT_PUBLIC_DEVFOLIO_SLUG || "makeathon-9",
   devfolioUrl: "https://makeathon-9.devfolio.co/overview",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://makeathon9.mlsctiet.com",
 } as const;
 
 export const socials = [
@@ -70,5 +69,13 @@ export const faqs: { q: string; a: string }[] = [
   {
     q: "Are there travel reimbursements?",
     a: "We are not able to offer travel reimbursements at this time.",
+  },
+  {
+    q: "Is there a code of conduct?",
+    a: `Yes. ${event.name} is an official Major League Hacking (MLH) Member Event, and every attendee, mentor, judge, sponsor and organiser follows the MLH Code of Conduct, linked at the bottom of this page.`,
+  },
+  {
+    q: "Will there be photos and videos?",
+    a: `Yes. Photos and videos are taken throughout ${event.name} by the organisers and by Major League Hacking (MLH), and may be published on websites and social media. By attending, you agree to being photographed and recorded.`,
   },
 ];

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { prizeGroups, prizePool, usd, type PodiumPrize, type PrizeGroup } from "@/config/prizes";
 import type { Track } from "@/config/tracks";
 
-/** "$12,500" with each digit rolling into place. Must sit inside an InView. */
+/** "$12,300" with each digit rolling into place. Must sit inside an InView. */
 export function Odometer({ value, className = "" }: { value: number; className?: string }) {
   const text = usd(value);
   let k = 0;

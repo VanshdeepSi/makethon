@@ -41,18 +41,14 @@ export const prizeGroups: PrizeGroup[] = [
     id: "organizer",
     name: "Makeathon 9.0",
     role: "Organizer",
-    upTo: 1200,
+    upTo: 1000,
     payout: "Cash",
     logo: "/brand/mlsc-logo.png",
     tagline: "Cash prizes, open to every team, whatever you build.",
     podium: [
       { place: 1, title: "Winner", value: 500, display: "$500" },
-      { place: 2, title: "First runner-up", value: 350, display: "$350" },
+      { place: 2, title: "First runner-up", value: 300, display: "$300" },
       { place: 3, title: "Second runner-up", value: 200, display: "$200" },
-    ],
-    awards: [
-      { title: "Innovation Award", amount: 75, open: true },
-      { title: "Best First Year Hack", amount: 75, open: true },
     ],
   },
   {
