@@ -63,12 +63,16 @@ export const faqs: { q: string; a: string }[] = [
     a: "Not before the opening ceremony. You may come with ideas, but you cannot start coding or bring a previous project. Open source frameworks are fine if you credit them in your README.",
   },
   {
-    q: "What should I bring?",
-    a: "Your laptop, charger, college ID, headphones, a water bottle and anything that helps you rest, such as a pillow or a blanket.",
+    q: "Is accommodation available?",
+    a: "Accommodation will be available at the venue, and optionally on a paid per-day basis.",
   },
   {
     q: "Are there travel reimbursements?",
     a: "We are not able to offer travel reimbursements at this time.",
+  },
+  {
+    q: "What should I bring?",
+    a: "Your laptop, charger, college ID, headphones, a water bottle and anything that helps you rest, such as a pillow or a blanket.",
   },
   {
     q: "Is there a code of conduct?",
