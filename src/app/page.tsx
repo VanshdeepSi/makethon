@@ -12,7 +12,7 @@ import { GroupMark, Odometer, PoolSplit, TrackIcon } from "@/components/PrizePar
 
 const applySteps = [
   { when: "Open Devfolio", what: `Go to the ${event.name} page on Devfolio and sign in.` },
-  { when: "Form a team", what: "Teams have 2 to 5 people. Create a team or join one with a code." },
+  { when: "Form a team", what: "Teams have 2 to 4 people. Create a team or join one with a code." },
   { when: "Apply together", what: `Submit your application. The hackathon is on ${event.dateLabel}.` },
 ];
 
@@ -225,7 +225,7 @@ export default function Home() {
             </div>
             <div>
               <dt>Team size</dt>
-              <dd>2–5</dd>
+              <dd>2–4</dd>
             </div>
             <div>
               <dt>Entry</dt>

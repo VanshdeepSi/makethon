@@ -112,7 +112,7 @@ export default function Sponsors() {
             </div>
             <div>
               <dt>Format</dt>
-              <dd>{event.durationLabel}, in person, overnight, teams of 2 to 5</dd>
+              <dd>{event.durationLabel}, in person, overnight, teams of 2 to 4</dd>
             </div>
             <div>
               <dt>Venue</dt>

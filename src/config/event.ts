@@ -56,7 +56,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How big can my team be?",
-    a: "Teams have 2 to 5 people.",
+    a: "Teams have 2 to 4 people.",
   },
   {
     q: "When can we start working on our project?",
