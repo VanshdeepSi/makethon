@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Wordmark } from "@/components/Wordmark";
 import { event } from "@/config/event";
 import { ThaparLink } from "@/components/ThaparLink";
-import { audience, pastSpeakers, socialReach } from "@/config/sponsors";
+import { audience, currentSponsors, pastSpeakers, socialReach } from "@/config/sponsors";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -70,6 +70,32 @@ export default function Sponsors() {
           <span aria-hidden="true">→</span>
         </span>
       </a>
+
+      <section className="section" aria-labelledby="current-title">
+        <div className="wrap split">
+          <header className="sec-head">
+            <h2 id="current-title">Current sponsors</h2>
+            <p>The companies and communities backing {event.name}.</p>
+          </header>
+          <div className="tiers">
+            {currentSponsors.map(({ tier, sponsors }) => (
+              <div key={tier} className="tier">
+                <h3>{tier}</h3>
+                <ul>
+                  {sponsors.map((s) => (
+                    <li key={s.name}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} website (opens in a new tab)`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG logos at natural ratio */}
+                        <img src={s.logo} alt={s.name} loading="lazy" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section audience-section" aria-labelledby="audience-title">
         <div className="wrap">
