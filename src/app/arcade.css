@@ -14,8 +14,8 @@ body { font: 400 23px/1.25 var(--font-sans),monospace; }
 .event-dock a,.event-dock button { font: 400 17px/1 var(--font-sans),monospace; }
 .event-dock .dock-apply { font-size: 19px; }
 .build-room { position: relative; isolation: isolate; height: clamp(485px,43vw,700px); overflow: hidden; background: #1b2038; }
-.room-art { position: absolute; inset: 0; z-index: -1; background: url("/pixel/lab/build-room.png") center top / max(100%,900px) 600% no-repeat; image-rendering: pixelated; animation: workstations 1.4s steps(5,end) infinite alternate; }
-@keyframes workstations { to { background-position-y: 100%; } }
+.room-art { position: absolute; inset: 0; z-index: -1; background: url("/pixel/lab/room-still.webp") center / max(100%,900px) 100% no-repeat; image-rendering: pixelated; }
+.build-room[data-playing="true"][data-visible] .room-art { background-image: url("/pixel/lab/room-working.webp"), url("/pixel/lab/room-still.webp"); }
 .room-projection { position: absolute; inset: 9% 13% 39%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(9px,1.2vw,18px); text-align: center; }
 .room-format { margin: 0; font: 400 clamp(8px,.85vw,13px)/1.65 var(--font-pixel),monospace; text-transform: uppercase; color: #a7f2df; }
 .room-projection h1 { width: min(100%,790px); margin: 0; filter: drop-shadow(0 4px #151637); }
@@ -28,11 +28,11 @@ body { font: 400 23px/1.25 var(--font-sans),monospace; }
 .room-projection .front-actions a { padding: 0 15px; text-decoration: none; box-shadow: inset -3px -3px #947133,3px 3px #14152b; }
 .room-projection .front-actions a:not(.btn) { border: 2px solid #8d9bc4; color: #edf2ff; background: #292f53; box-shadow: inset -3px -3px #202341,3px 3px #14152b; }
 .cart-lane { pointer-events: none; position: absolute; left: 0; right: 0; bottom: 4%; height: clamp(30px,3vw,52px); }
-.cart-lane i { display: block; position: absolute; left: -60px; height: 100%; aspect-ratio: 33/25; background: url("/pixel/lab/parts-cart.png") center/contain no-repeat; image-rendering: pixelated; animation: cart-run 14s steps(220,end) infinite; }
-@keyframes cart-run { from { left: -60px; } to { left: 100%; } }
+.cart-lane i { display: block; position: absolute; left: 0; height: 100%; aspect-ratio: 33/25; background: url("/pixel/lab/parts-cart.png") center/contain no-repeat; image-rendering: pixelated; animation: cart-run 14s linear infinite paused; }
+@keyframes cart-run { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
 .room-motion { position: absolute; bottom: 6px; right: 12px; width: 44px; height: 44px; color: #a7f2df; font: 700 19px/1 monospace; background: #171b32; border: 2px solid #697594; cursor: pointer; }
 .room-motion:hover { background: #343b63; }
-.build-room[data-playing="false"] :is(.room-art,.cart-lane i) { animation-play-state: paused; }
+.build-room[data-playing="true"][data-visible] .cart-lane i { animation-play-state: running; }
 .front-facts { padding: 19px 0; border: 0; align-items: start; }
 .front-facts dd { font-size: clamp(24px,2.6vw,38px); line-height: 1; }
 .front-facts .fact-note { font-size: 17px; line-height: 1.1; }
@@ -52,7 +52,7 @@ body { font: 400 23px/1.25 var(--font-sans),monospace; }
 .footer { border-top: 7px ridge #566085; }
 .room-transition { min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .room-transition { animation: cartridge-load .32s steps(6,end) both; }
+  .game-room h1 { animation: cartridge-load .18s ease-out; }
   @keyframes cartridge-load { from { opacity: .6; transform: translateY(9px); } to { opacity: 1; transform: none; } }
   .room-projection h1 { animation: screen-on .58s steps(9,end) both; }
   @keyframes screen-on { from { clip-path: inset(48% 0); } to { clip-path: inset(0); } }

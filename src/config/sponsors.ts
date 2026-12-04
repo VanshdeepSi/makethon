@@ -30,17 +30,17 @@ export const pastSpeakers = [
 // Sponsors and partners of Makeathon 9.0, in the same tiers as the Devfolio page.
 // Logos sit on white tiles; files are in public/sponsors/current (Devfolio's is in public/brand).
 export const currentSponsors = [
-  { tier: "Official Event Partner", sponsors: [{ name: "Major League Hacking", logo: "/sponsors/current/mlh.png", href: "https://mlh.io" }] },
-  { tier: "Power Sponsor", sponsors: [{ name: "Adaption", logo: "/sponsors/current/adaption.png", href: "https://adaptionlabs.ai" }] },
+  { tier: "Official Event Partner", sponsors: [{ name: "Major League Hacking", logo: "/sponsors/current/mlh.webp", href: "https://mlh.io" }] },
+  { tier: "Power Sponsor", sponsors: [{ name: "Adaption", logo: "/sponsors/current/adaption.webp", href: "https://adaptionlabs.ai" }] },
   {
     tier: "Associate Sponsors",
     sponsors: [
-      { name: "LangFuse", logo: "/sponsors/current/langfuse.png", href: "https://langfuse.com/" },
-      { name: "CodeCrafters", logo: "/sponsors/current/codecrafters.png", href: "https://codecrafters.io" },
-      { name: "Probe0", logo: "/sponsors/current/probe0.png", href: "https://probe0.xyz" },
+      { name: "LangFuse", logo: "/sponsors/current/langfuse.webp", href: "https://langfuse.com/" },
+      { name: "CodeCrafters", logo: "/sponsors/current/codecrafters.webp", href: "https://codecrafters.io" },
+      { name: "Probe0", logo: "/sponsors/current/probe0.webp", href: "https://probe0.xyz" },
     ],
   },
   { tier: "Official Platform Sponsor", sponsors: [{ name: "Devfolio", logo: "/brand/devfolio-dark.svg", href: "https://devfolio.co" }] },
-  { tier: "Official Hydration Partner", sponsors: [{ name: "Mania Juices", logo: "/sponsors/current/mania-juices.png", href: "https://maniajuices.com" }] },
-  { tier: "Official Media Partner", sponsors: [{ name: "eventopia.in", logo: "/sponsors/current/eventopia.png", href: "https://eventopia.in" }] },
+  { tier: "Official Hydration Partner", sponsors: [{ name: "Mania Juices", logo: "/sponsors/current/mania-juices.webp", href: "https://maniajuices.com" }] },
+  { tier: "Official Media Partner", sponsors: [{ name: "eventopia.in", logo: "/sponsors/current/eventopia.webp", href: "https://eventopia.in" }] },
 ] as const;

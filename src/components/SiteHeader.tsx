@@ -29,26 +29,32 @@ export function SiteHeader() {
   const progress = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     let frame = 0;
+    let length = 0;
     function measure() {
-      mast.current?.toggleAttribute("data-scrolled", window.scrollY > 12);
-      const length = document.documentElement.scrollHeight - window.innerHeight;
-      const fraction = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
+      const y = window.scrollY;
+      mast.current?.toggleAttribute("data-scrolled", y > 12);
+      mast.current?.toggleAttribute("data-compact-badge", y > 80);
+      const fraction = length > 0 ? Math.min(1, Math.max(0, y / length)) : 0;
       if (progress.current) progress.current.style.transform = `scaleX(${fraction})`;
       frame = 0;
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
     }
-    const resize = new ResizeObserver(schedule);
+    function updateLength() {
+      length = document.documentElement.scrollHeight - window.innerHeight;
+      schedule();
+    }
+    const resize = new ResizeObserver(updateLength);
     resize.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    schedule();
+    window.addEventListener("resize", updateLength);
+    updateLength();
     return () => {
       resize.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", updateLength);
     };
   }, [pathname]);
 

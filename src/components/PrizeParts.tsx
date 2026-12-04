@@ -101,6 +101,6 @@ export function GroupMark({ group, size = 44 }: { group: PrizeGroup; size?: numb
 
 export function TrackIcon({ track, className = "" }: { track: Track; className?: string }) {
   return (
-    <Image src={`/pixel/${track.icon}.png`} width={48} height={48} alt="" className={`track-icon ${className}`} />
+    <Image src={`/pixel/${track.icon}.png`} width={48} height={48} alt="" className={`track-icon ${className}`} unoptimized />
   );
 }

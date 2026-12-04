@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { preload } from "react-dom";
+import "./home.css";
 import Link from "next/link";
 import { BigCountdown } from "@/components/Countdown";
 import { DevfolioButton } from "@/components/DevfolioButton";
@@ -9,8 +11,7 @@ import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
 import { cashPrize, prizeGroups, prizePool, usd, type PrizeGroup } from "@/config/prizes";
 import { tracks, tracksAreSample } from "@/config/tracks";
-import { InView } from "@/components/InView";
-import { GroupMark, Odometer, PoolSplit, TrackIcon } from "@/components/PrizeParts";
+import { GroupMark, TrackIcon } from "@/components/PrizeParts";
 
 const applySteps = [
   { when: "Open Devfolio", what: `Go to the ${event.name} page on Devfolio and sign in.` },
@@ -51,6 +52,7 @@ function groupHeadline(g: PrizeGroup) {
 }
 
 export default function Home() {
+  preload("/pixel/lab/room-still.webp", { as: "image", fetchPriority: "high" });
   return (
     <>
       <script
@@ -65,139 +67,83 @@ export default function Home() {
           <p className="room-where"><time dateTime={event.startISO}>30–31 January 2027</time><span aria-hidden="true">✦</span><ThaparLink>Thapar Institute, Patiala</ThaparLink></p>
           <div className="front-actions"><DevfolioButton slug={event.devfolioSlug} /><Link href="/tracks">Explore tracks →</Link></div>
         </BuildRoom>
-        <div className="wrap">
-          <dl className="front-facts">
-            <div><dt>Prize pool</dt><dd><Link href="/prizes">{usd(prizePool)} ↗</Link></dd><dd className="fact-note">{usd(cashPrize)} cash plus partner benefits</dd></div>
-            <div><dt>Team size</dt><dd>2–4 students</dd></div>
-            <div><dt>Entry</dt><dd>Free</dd></div>
-          </dl>
-        </div>
       </section>
 
-      <section id="about" className="event-introduction wrap">
-        <InView className="about-floor print-reveal">
-          <h2>About Makeathon</h2>
-          <Image src="/pixel/lab/team-floor.png" alt="Teams sharing tables on the Makeathon floor" width={1152} height={768} sizes="(max-width: 640px) 92vw, 32vw" />
-        </InView>
-        <div><p>Makeathon brings students to Patiala for 24 hours of building software and hardware together.</p>
-          <p>This is the ninth edition of the annual hackathon organised by the {event.host}. Mentors are on the floor, with workshops for first-timers.</p>
-          <ReachButton />
-        </div>
-      </section>
-
-      {/* Tracks at a glance; details on /tracks. */}
-      <section id="tracks" className="section home-tracks" aria-labelledby="ht-title">
-        <div className="wrap">
-          <header className="home-sec-head">
-            <div>
-              <h2 id="ht-title">Tracks</h2>
-              {tracksAreSample && <p>Sample tracks. Final list on {event.releaseLabel}.</p>}
-            </div>
-            <Link href="/tracks" className="btn home-sec-link">
-              All tracks <span aria-hidden="true">→</span>
-            </Link>
-          </header>
-          <ul className="hp-track-list">
-            {tracks.map((t) => (
-              <li key={t.id}>
-                <Link href={`/tracks#${t.id}`} className="hp-track">
-                  <TrackIcon track={t} />
-                  <span className="hp-track-name">{t.name}</span>
-                  <span className="hp-track-blurb">{t.blurb}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Prizes at a glance; details on /prizes. */}
-      <section id="prizes" className="section home-prizes" aria-labelledby="hpz-title">
-        <div className="wrap hp-grid">
-          <InView className="hp-pool">
-            <h2 id="hpz-title" className="hp-pool-title">Prizes</h2>
-            <Odometer value={prizePool} className="hp-pool-num" />
-            <PoolSplit compact />
-          </InView>
-          <div className="hp-groups">
-            <ul className="hp-group-list">
-              {prizeGroups.map((g) => (
-                <li key={g.id}>
-                  <Link href={`/prizes#${g.id}`} className="hp-group">
-                    <GroupMark group={g} size={36} />
-                    <span className="hp-group-id">
-                      <span className="hp-group-role">
-                        {g.role} · <span className={g.payout === "Cash" ? "payout-cash" : undefined}>{g.payout}</span>
-                      </span>
-                      <span className="hp-group-name">{g.name}</span>
-                      <span className="hp-group-top">{groupHeadline(g)}</span>
-                    </span>
-                    <span className="hp-group-amt">{usd(g.upTo)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link href="/prizes" className="btn btn-primary hp-cta">
-              All prizes <span aria-hidden="true">→</span>
-            </Link>
+      <div className="lab-guide">
+        <section id="about" className="floor-notes wrap" aria-labelledby="about-title">
+          <figure className="floor-print">
+            <Image src="/pixel/lab/team-floor.png" alt="Student teams working together on the Makeathon floor" width={360} height={240} unoptimized />
+            <figcaption>Makeathon at Thapar Institute, Patiala</figcaption>
+          </figure>
+          <div className="floor-brief">
+            <h2 id="about-title">On the hackathon floor</h2>
+            <p>For 24 hours, students turn Thapar into a shared workshop for software and hardware. This is the ninth Makeathon organised by the {event.host}.</p>
+            <p>Mentors work alongside teams, and first-timers can join hands-on workshops.</p>
+            <dl><div><dt>Team size</dt><dd>2–4 students</dd></div><div><dt>Entry</dt><dd>Free</dd></div></dl>
+            <ReachButton />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="apply" className="section">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2>Apply</h2>
-            <p>
-              Applications for {event.name} are open on Devfolio. Applying is free, and you apply
-              as a team.
-            </p>
-            <BigCountdown targetISO={event.startISO} label="Hackathon starts in" doneLabel={`${event.name} has started`} />
-            <SocialLinks />
-          </header>
-          <div className="panel done">
-            <ol className="done-steps">
-              {applySteps.map((s, i) => (
-                <li key={s.when}>
-                  <span className="done-step-n">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="done-step-when">{s.when}</span>
-                  <span className="done-step-what">{s.what}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="done-actions">
+        <section id="tracks" className="disk-shelf" aria-labelledby="tracks-title">
+          <div className="wrap">
+            <header className="lab-heading"><h2 id="tracks-title">Choose a track</h2><Link href="/tracks">Open track library →</Link></header>
+            {tracksAreSample && <p>Sample tracks. Final list on {event.releaseLabel}.</p>}
+            <ul className="disk-rack">{tracks.map((track, i) => (
+              <li key={track.id}><Link href={`/tracks#${track.id}`}>
+                <span className="disk-shutter" aria-hidden="true"><i /></span>
+                <span className="disk-label"><span className="disk-slot">{String(i+1).padStart(2,"0")}</span>
+                  <TrackIcon track={track} /><strong>{track.name}</strong></span>
+                <span className="disk-description">{track.blurb}</span>
+              </Link></li>
+            ))}</ul>
+          </div>
+        </section>
+
+        <section id="prizes" className="reward-counter wrap" aria-labelledby="prizes-title">
+          <div className="reward-display">
+            <Image src="/pixel/rooms/vault.png" alt="" width={280} height={148} unoptimized />
+            <div><h2 id="prizes-title">Prize pool</h2><strong>{usd(prizePool)}</strong>
+              <p>{usd(cashPrize)} in cash, plus credits and memberships.</p></div>
+          </div>
+          <div className="reward-list">
+            <h3>Prize breakdown</h3>
+            <ul>{prizeGroups.map(group => <li key={group.id}><Link href={`/prizes#${group.id}`}>
+              <GroupMark group={group} size={40} /><span>{group.name}<small>{groupHeadline(group)}</small></span>
+              <strong>{usd(group.upTo)}<small>{group.payout}</small></strong>
+            </Link></li>)}</ul>
+            <Link href="/prizes">See all prizes →</Link>
+          </div>
+        </section>
+
+        <section id="apply" className="apply-desk" aria-labelledby="apply-title">
+          <div className="wrap entry-ticket">
+            <div className="entry-face"><h2 id="apply-title">Apply for Makeathon</h2>
+              <p>Free team registration on Devfolio.</p>
+              <ol>{applySteps.map(step => <li key={step.when}><strong>{step.when}</strong><p>{step.what}</p></li>)}</ol>
               <DevfolioButton slug={event.devfolioSlug} />
             </div>
+            <div className="entry-stub">
+              <Image src="/pixel/rocket.png" width={72} height={72} alt="" unoptimized />
+              <time dateTime={event.startISO}>{event.dateLabel}</time>
+              <BigCountdown targetISO={event.startISO} label="Hackathon starts in" doneLabel={`${event.name} has started`} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="faq" className="section">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2>FAQ</h2>
-            <p>
-              Something else? Email <a href={`mailto:${event.email}`}>{event.email}</a>.
-            </p>
+        <section id="faq" className="help-desk wrap" aria-labelledby="faq-title">
+          <header><Image src="/pixel/monitor.png" alt="" width={112} height={112} unoptimized /><h2 id="faq-title">FAQ</h2>
+            <p>Have another question?</p><a href={`mailto:${event.email}`}>{event.email}</a>
+            <SocialLinks />
           </header>
-          <div className="faq">
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{withThaparLinks(f.a)}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <a href="/sponsors" className="band band-blue">
-        <span className="wrap band-inner">
-          <span>Sponsor Makeathon 9.0</span>
-          <span className="band-meta">Workshops, brand visibility and sponsor-led challenges</span>
-          <span aria-hidden="true">→</span>
-        </span>
-      </a>
+          <div className="help-files">{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{withThaparLinks(f.a)}</p></details>)}</div>
+        </section>
+        <aside className="expo-invite">
+          <Link href="/sponsors" className="wrap">
+            <Image src="/pixel/rooms/expo.png" alt="" width={360} height={116} unoptimized />
+            <div><h2>Sponsor Makeathon</h2><p>Workshops, sponsor-led challenges and opportunities to meet student builders.</p><span>Visit the sponsor arcade →</span></div>
+          </Link>
+        </aside>
+      </div>
     </>
   );
 }
