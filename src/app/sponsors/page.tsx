@@ -14,22 +14,22 @@ const mailto = (subject: string) =>
 
 // Past sponsors of MLSC events, as listed on mlsctiet.com.
 const pastSponsors = [
-  ["GitHub", "github.svg", "https://github.com", "dark"],
-  ["Postman", "postman.svg", "https://www.postman.com", "dark"],
-  ["JetBrains", "jetbrains.svg", "https://www.jetbrains.com", "light"],
-  ["MLH", "mlh.svg", "https://www.mlh.com", "dark"],
-  ["Polygon", "polygon.webp", "https://polygon.technology", "dark"],
-  ["Juspay", "juspay.svg", "https://juspay.in", "dark"],
-  ["Paytm", "paytm.svg", "https://paytm.com", "dark"],
-  ["Jio", "jio.svg", "https://www.jio.com", "light"],
-  ["GeeksforGeeks", "geeksforgeeks.svg", "https://www.geeksforgeeks.org", "light"],
-  ["CodeChef", "codechef.svg", "https://www.codechef.com", "light"],
-  ["Coding Ninjas", "coding-ninjas.svg", "https://www.codingninjas.com", "dark"],
-  ["Coding Blocks", "coding-blocks.png", "https://www.codingblocks.com", "dark"],
-  ["Physics Wallah", "physics-wallah.svg", "https://www.pw.live", "dark"],
-  ["Unstop", "unstop.svg", "https://unstop.com", "dark"],
-  ["Coca-Cola", "coca-cola.svg", "https://www.coca-cola.com", "light"],
-  ["Tim Hortons", "tim-hortons.svg", "https://www.timhortons.com", "light"],
+  ["GitHub", "github.svg", "https://github.com"],
+  ["Postman", "postman.svg", "https://www.postman.com"],
+  ["JetBrains", "jetbrains.svg", "https://www.jetbrains.com"],
+  ["MLH", "mlh.svg", "https://www.mlh.com"],
+  ["Polygon", "polygon.webp", "https://polygon.technology"],
+  ["Juspay", "juspay.svg", "https://juspay.in"],
+  ["Paytm", "paytm.svg", "https://paytm.com"],
+  ["Jio", "jio.svg", "https://www.jio.com"],
+  ["GeeksforGeeks", "geeksforgeeks.svg", "https://www.geeksforgeeks.org"],
+  ["CodeChef", "codechef.svg", "https://www.codechef.com"],
+  ["Coding Ninjas", "coding-ninjas.svg", "https://www.codingninjas.com"],
+  ["Coding Blocks", "coding-blocks.png", "https://www.codingblocks.com"],
+  ["Physics Wallah", "physics-wallah.svg", "https://www.pw.live"],
+  ["Unstop", "unstop.svg", "https://unstop.com"],
+  ["Coca-Cola", "coca-cola.svg", "https://www.coca-cola.com"],
+  ["Tim Hortons", "tim-hortons.svg", "https://www.timhortons.com"],
 ] as const;
 
 export default function Sponsors() {
@@ -64,7 +64,7 @@ export default function Sponsors() {
         </section>
         <section className="expo-archive"><h2>From past MLSC events</h2>
           <details open><summary>Past sponsors</summary>
-            <ul className="archive-marks">{pastSponsors.map(([name,file,href,surface]) => <li key={name} data-surface={surface}><a href={href} target="_blank" rel="noreferrer"><Image src={`/sponsors/${file}`} alt={name} width={112} height={52} unoptimized /></a></li>)}</ul>
+            <ul className="archive-marks">{pastSponsors.map(([name,file,href]) => <li key={name}><a href={href} target="_blank" rel="noreferrer"><Image src={`/sponsors/${file}`} alt={name} width={112} height={52} unoptimized /></a></li>)}</ul>
           </details>
           <details open><summary>Past speakers</summary>
             <ul className="archive-speakers">{pastSpeakers.map(([name,affiliation,photo]) => <li key={name}><Image src={`/speakers/${photo}`} alt="" width={64} height={64} /><div>{name}<small>{affiliation}</small></div></li>)}</ul>
