@@ -36,7 +36,7 @@ export function Odometer({ value, className = "" }: { value: number; className?:
   );
 }
 
-const BAR_TONES = ["var(--blue)", "var(--cyan)", "var(--ink)"];
+const BAR_TONES = ["var(--blue)", "#ffd500", "#ff3d8b"];
 
 /** How the pool splits between the organizer and partners. Must sit inside an InView. */
 export function PoolSplit({ compact = false }: { compact?: boolean }) {
@@ -101,8 +101,6 @@ export function GroupMark({ group, size = 44 }: { group: PrizeGroup; size?: numb
 
 export function TrackIcon({ track, className = "" }: { track: Track; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={`track-icon ${className}`}>
-      <path d={track.icon} pathLength={1} />
-    </svg>
+    <Image src={`/pixel/${track.icon}.png`} width={48} height={48} alt="" className={`track-icon ${className}`} />
   );
 }

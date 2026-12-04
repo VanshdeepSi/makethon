@@ -57,7 +57,7 @@ export const prizeGroups: PrizeGroup[] = [
     role: "Partner",
     upTo: 5000,
     payout: "Credits",
-    monogram: "Ad",
+    logo: "/sponsors/current/adaption-mark.webp",
     tagline: "In-kind AI partner",
     about:
       "Adaption is a frontier AI lab that lets anyone train their own AI model in a few hours, starting from their own data or just a description of what they need.",
@@ -69,7 +69,7 @@ export const prizeGroups: PrizeGroup[] = [
     role: "Partner",
     upTo: 6300,
     payout: "Memberships",
-    monogram: "CC",
+    logo: "/sponsors/current/codecrafters-mark.webp",
     tagline: "VIP memberships for the top three teams",
     podium: [
       { place: 1, title: "Winner", value: 24, display: "2-year VIP" },

@@ -20,9 +20,10 @@ export default function Reach() {
           </h1>
           <p className="lede">
             {event.name} happens in person at {campus.name}, {event.city}, on {event.dateLabel}.
-            Here is how to get here from wherever you are.
+
           </p>
 
+          <a className="trip-jump" href="#plan-title">Choose your arrival city ↓</a>
           <div className="reach-top">
             <ReachMap />
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InView } from "@/components/InView";
 import { TrackIcon } from "@/components/PrizeParts";
 import { event } from "@/config/event";
 import { tracks, tracksAreSample } from "@/config/tracks";
@@ -12,7 +13,7 @@ export default function Tracks() {
   return (
     <>
       <section className="tk-hero" aria-labelledby="tk-title">
-        <div className="wrap tk-hero-grid">
+        <div className="wrap">
           <div>
             <p className="eyebrow">{event.name}</p>
             <h1 id="tk-title" className="tk-title">
@@ -28,16 +29,14 @@ export default function Tracks() {
               </p>
             )}
           </div>
-
-          {/* The six icons light up one after another, on a loop. */}
-          <ul className="tk-mosaic" aria-hidden="true">
-            {tracks.map((t, i) => (
-              <li key={t.id} style={{ "--i": i, "--n": tracks.length } as React.CSSProperties}>
-                <TrackIcon track={t} />
-                <span>{t.name}</span>
-              </li>
+          <nav className="track-index" aria-label="Jump to a track">
+            {tracks.map(track => (
+              <a href={`#${track.id}`} key={track.id}>
+                <TrackIcon track={track} />
+                <span>{track.name}</span>
+              </a>
             ))}
-          </ul>
+          </nav>
         </div>
       </section>
 
@@ -46,15 +45,17 @@ export default function Tracks() {
           <ul className="tracks">
             {tracks.map((t, i) => (
               <li key={t.id} id={t.id} className="track" style={{ "--i": i } as React.CSSProperties}>
-                <span className="track-no">{String(i + 1).padStart(2, "0")}</span>
-                <TrackIcon track={t} />
-                <h2 className="track-name">{t.name}</h2>
-                <p>{t.blurb}</p>
-                <ul className="track-ideas" aria-label={`Ideas for ${t.name}`}>
-                  {t.ideas.map((idea) => (
-                    <li key={idea}>{idea}</li>
-                  ))}
-                </ul>
+                <InView className="track-content print-reveal">
+                  <span className="track-no">{String(i + 1).padStart(2, "0")}</span>
+                  <TrackIcon track={t} />
+                  <h2 className="track-name">{t.name}</h2>
+                  <p>{t.blurb}</p>
+                  <ul className="track-ideas" aria-label={`Ideas for ${t.name}`}>
+                    {t.ideas.map((idea) => (
+                      <li key={idea}>{idea}</li>
+                    ))}
+                  </ul>
+                </InView>
               </li>
             ))}
           </ul>

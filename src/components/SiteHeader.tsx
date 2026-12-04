@@ -1,30 +1,84 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { event } from "@/config/event";
-import { BrandLink } from "./BrandLink";
 import { MlhTrustBadge } from "./MlhTrustBadge";
 
+const destinations = [
+  { name: "Home", href: "/", icon: "monitor" },
+  { name: "Tracks", href: "/tracks", icon: "folder" },
+  { name: "Prizes", href: "/prizes", icon: "trophy" },
+  { name: "Sponsors", href: "/sponsors", icon: "heart" },
+  { name: "Travel", href: "/reach", icon: "rocket" },
+  { name: "FAQ", href: "/#faq", icon: "lightbulb" },
+] as const;
+
 export function SiteHeader() {
+  const pathname = usePathname();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const mast = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    function measure() {
+      mast.current?.toggleAttribute("data-scrolled", window.scrollY > 12);
+      const length = document.documentElement.scrollHeight - window.innerHeight;
+      const fraction = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
+      if (progress.current) progress.current.style.transform = `scaleX(${fraction})`;
+      frame = 0;
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+
+  function entry(item: typeof destinations[number], extended = false) {
+    return (
+      <Link key={item.href} href={item.href} className={extended ? "dock-extended" : undefined}
+        aria-current={pathname === item.href ? "page" : undefined} onClick={() => dialog.current?.close()}>
+        <Image src={`/pixel/${item.icon}.png`} width={26} height={26} alt="" unoptimized />
+        <span>{item.name}</span>
+      </Link>
+    );
+  }
   return (
-    <header className="header">
-      <div className="wrap header-inner">
-        <BrandLink className="brand" label={`${event.name} home`}>
-          <Image src="/brand/mlsc-logo.png" alt="MLSC logo" width={30} height={26} priority />
-          <span>{event.name}</span>
-        </BrandLink>
-        <nav aria-label="Main">
-          <Link href="/#about">About</Link>
-          <Link href="/#faq">FAQ</Link>
-          <Link href="/tracks">Tracks</Link>
-          <Link href="/prizes">Prizes</Link>
-          <Link href="/sponsors">Sponsors</Link>
-          <Link href="/reach">Reach</Link>
-          <a href={event.devfolioUrl} target="_blank" rel="noopener noreferrer" className="btn btn-small btn-primary">
-            Apply
-          </a>
+    <header className="site-mast" ref={mast}>
+      <div className="mast-row wrap">
+        <Link className="mast-brand" href="/" aria-label={`${event.name} home, hosted by ${event.host}`}>
+          <Image src="/brand/mlsc-logo.png" width={37} height={32} alt="" />
+          <span>{event.host}<small>{pathname === "/" ? "presents" : event.name}</small></span>
+        </Link>
+        <nav className="event-dock" aria-label="Main navigation">
+          {destinations.map((item, i) => entry(item, i > 2))}
+          <button className="dock-menu" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
+            <Image src="/pixel/terminal.png" width={26} height={26} alt="" unoptimized /><span>Menu</span>
+          </button>
+          <a className="dock-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply ↗</a>
         </nav>
-        <MlhTrustBadge />
       </div>
+      <dialog ref={dialog} className="site-menu" aria-labelledby="menu-title">
+        <div className="menu-heading"><h2 id="menu-title">Explore Makeathon</h2><button onClick={() => dialog.current?.close()} aria-label="Close menu">×</button></div>
+        <nav aria-label="More destinations">{destinations.map(item => entry(item))}
+          <Link href="/#about" onClick={() => dialog.current?.close()}>About the event →</Link>
+          <a href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply on Devfolio ↗</a>
+        </nav>
+      </dialog>
+      <span className="reading-progress" ref={progress} aria-hidden="true" />
+      <MlhTrustBadge />
     </header>
   );
 }

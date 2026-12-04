@@ -1,6 +1,6 @@
+import { InView } from "@/components/InView";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Wordmark } from "@/components/Wordmark";
 import { event } from "@/config/event";
 import { ThaparLink } from "@/components/ThaparLink";
 import { audience, currentSponsors, pastSpeakers, socialReach } from "@/config/sponsors";
@@ -37,39 +37,23 @@ export default function Sponsors() {
   return (
     <>
       <section className="sp-hero" aria-labelledby="sp-title">
-        <div className="wrap">
-          <p className="eyebrow">For sponsors</p>
-          <h1 id="sp-title" className="sr-only">Sponsor {event.name}</h1>
-          <div className="sp-poster">
-            <Wordmark />
-            <div className="sp-presented">
-              <svg className="word-presented" viewBox="66 -714 6551 727" aria-hidden="true">
-                <text x="0" y="0" letterSpacing="-30">
-                  PRESENTED BY
-                </text>
-              </svg>
-              <a className="sp-brand" href={mailto(`Sponsoring ${event.name}`)}>
-                <span aria-hidden="true">Your brand</span>
-                <span className="sr-only">Become a sponsor of {event.name}</span>
-              </a>
-            </div>
+        <div className="wrap sponsor-intro">
+          <div>
+            <p className="eyebrow">{event.name}</p>
+            <h1 id="sp-title" className="sp-title">Sponsors</h1>
+            <p className="lede">
+              {event.name} brings student developers and designers to <ThaparLink /> on{" "}
+              {event.dateLabel} for a 24-hour hackathon, workshops and mentorship.
+              Put your brand at the centre of the experience.
+            </p>
+            <a className="sp-brand btn btn-primary" href={mailto(`Sponsoring ${event.name}`)}>Contact the team ↗</a>
           </div>
-
-          <p className="lede">
-            {event.name} brings student developers and designers to <ThaparLink /> on{" "}
-            {event.dateLabel} for a 24-hour hackathon, workshops and mentorship.
-            Put your brand at the centre of the experience.
-          </p>
+          <InView className="sponsor-photo print-reveal"><figure>
+            <Image src="/photos/makeathon-8.jpg" alt="Makeathon 8 at Thapar" width={682} height={1024} sizes="(max-width: 760px) 90vw, 32vw" />
+            <figcaption>Makeathon 8.0</figcaption>
+          </figure></InView>
         </div>
       </section>
-
-      <a href={mailto(`Sponsoring ${event.name}`)} className="band band-cyan">
-        <span className="wrap band-inner">
-          <span>Email us</span>
-          <span className="band-meta">{event.sponsorEmail}</span>
-          <span aria-hidden="true">→</span>
-        </span>
-      </a>
 
       <section className="section" aria-labelledby="current-title">
         <div className="wrap split">
