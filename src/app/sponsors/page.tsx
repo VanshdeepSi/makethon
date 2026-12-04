@@ -1,4 +1,3 @@
-import { InView } from "@/components/InView";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { event } from "@/config/event";
@@ -34,157 +33,45 @@ const pastSponsors = [
 ] as const;
 
 export default function Sponsors() {
+  const contact = mailto(`Sponsoring ${event.name}`);
   return (
-    <>
-      <section className="sp-hero" aria-labelledby="sp-title">
-        <div className="wrap sponsor-intro">
-          <div>
-            <p className="eyebrow">{event.name}</p>
-            <h1 id="sp-title" className="sp-title">Sponsors</h1>
-            <p className="lede">
-              {event.name} brings student developers and designers to <ThaparLink /> on{" "}
-              {event.dateLabel} for a 24-hour hackathon, workshops and mentorship.
-              Put your brand at the centre of the experience.
-            </p>
-            <a className="sp-brand btn btn-primary" href={mailto(`Sponsoring ${event.name}`)}>Contact the team ↗</a>
-          </div>
-          <InView className="sponsor-photo print-reveal"><figure>
-            <Image src="/pixel/lab/event-photo.png" alt="Makeathon 8 at Thapar" width={682} height={1024} sizes="(max-width: 760px) 90vw, 32vw" />
-            <figcaption>Makeathon 8.0</figcaption>
-          </figure></InView>
+    <article className="game-room expo-room">
+      <header className="expo-sky">
+        <div className="wrap expo-banner">
+          <div><h1>Sponsor arcade</h1><p>Meet the partners behind {event.name}.</p>
+            <a href={contact}>Sponsor the event ↗</a></div>
+          <Image src="/pixel/rooms/expo.png" width={360} height={116} alt="" unoptimized />
         </div>
-      </section>
-
-      <section className="section" aria-labelledby="current-title">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2 id="current-title">Current sponsors</h2>
-            <p>The companies and communities backing {event.name}.</p>
-          </header>
-          <div className="tiers">
-            {currentSponsors.map(({ tier, sponsors }) => (
-              <div key={tier} className="tier">
-                <h3>{tier}</h3>
-                <ul>
-                  {sponsors.map((s) => (
-                    <li key={s.name}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} website (opens in a new tab)`}>
-                        {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG logos at natural ratio */}
-                        <img src={s.logo} alt={s.name} loading="lazy" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section audience-section" aria-labelledby="audience-title">
-        <div className="wrap">
-          <header className="audience-head">
-            <h2 id="audience-title">The audience</h2>
-          </header>
-          <dl className="audience-grid">
-            {audience.map(([value, label]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
-          <p className="prose audience-note">
-            Across engineering, management and science at TIET.
-          </p>
-          <div className="audience-socials">
+      </header>
+      <div className="wrap">
+        <section aria-label="Current sponsors" className="booth-street">
+          {currentSponsors.flatMap(({ tier, sponsors }) => sponsors.map(s => (
+            <a className="expo-booth" key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
+              <span className="booth-sign">{tier}</span>
+              <span className="booth-window"><Image src={s.logo} alt={s.name} width={170} height={62} unoptimized /></span>
+              <span className="booth-counter" aria-hidden="true">{s.name} ↗</span>
+            </a>
+          )))}
+        </section>
+        <section className="expo-program">
+          <header><h2>Inside Makeathon</h2><p>{event.host} brings student developers and designers to <ThaparLink />, {event.city}, on {event.dateLabel} for {event.durationLabel} of workshops, mentorship and overnight building in teams of 2 to 4.</p></header>
+          <div><h3>The audience</h3><dl className="expo-stats">{audience.map(([value,label]) =>
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            <p>Across engineering, management and science at TIET.</p>
             <h3>Our social media community</h3>
-            <ul className="social-reach">
-              {socialReach.map((social) => (
-                <li key={social.id} className={`social-${social.id}`}>
-                  <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`MLSC on ${social.name}, ${social.reach} community (opens in a new tab)`}>
-                    <Image src={`/brand/social-${social.id}.svg`} alt="" width={20} height={20} />
-                    <span>{social.name}</span><b>{social.reach}</b>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ul className="expo-socials">{socialReach.map(s => <li key={s.id}><a href={s.href}>{s.name} · {s.reach} ↗</a></li>)}</ul>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2>The event</h2>
-          </header>
-          <dl className="spec">
-            <div>
-              <dt>Dates</dt>
-              <dd>{event.dateLabel}</dd>
-            </div>
-            <div>
-              <dt>Format</dt>
-              <dd>{event.durationLabel}, in person, overnight, teams of 2 to 4</dd>
-            </div>
-            <div>
-              <dt>Venue</dt>
-              <dd>
-                <ThaparLink />, {event.city}
-              </dd>
-            </div>
-            <div>
-              <dt>Organiser</dt>
-              <dd>{event.host}</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2>Past sponsors</h2>
-            <p>Companies that have supported MLSC events before.</p>
-          </header>
-          <ul className="logos">
-            {pastSponsors.map(([name, file, href]) => (
-              <li key={name}>
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} website (opens in a new tab)`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG logos at natural ratio */}
-                  <img src={`/sponsors/${file}`} alt={name} loading="lazy" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2>Past speakers</h2>
-            <p>Speakers from previous MLSC events.</p>
-          </header>
-          <ul className="speaker-grid">
-            {pastSpeakers.map(([name, affiliation, photo]) => (
-              <li key={name} className="speaker-card">
-                <Image src={`/speakers/${photo}`} alt={`Portrait of ${name}`} width={112} height={112} sizes="112px" />
-                <div><b>{name}</b><span>{affiliation}</span></div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" id="sponsorship-contacts">
-        <div className="wrap split">
-          <header className="sec-head">
-            <h2>Let’s talk</h2>
-          </header>
-          <p className="big-copy">
-            For sponsorship opportunities and more information, email us at{" "}
-            <a href={mailto(`Sponsoring ${event.name}`)}>{event.sponsorEmail}</a>.
-          </p>
-        </div>
-      </section>
-    </>
+        </section>
+        <section className="expo-archive"><h2>From past MLSC events</h2>
+          <details open><summary>Past sponsors</summary>
+            <ul className="archive-marks">{pastSponsors.map(([name,file,href]) => <li key={name}><a href={href} target="_blank" rel="noreferrer"><Image src={`/sponsors/${file}`} alt={name} width={112} height={52} unoptimized /></a></li>)}</ul>
+          </details>
+          <details open><summary>Past speakers</summary>
+            <ul className="archive-speakers">{pastSpeakers.map(([name,affiliation,photo]) => <li key={name}><Image src={`/speakers/${photo}`} alt="" width={64} height={64} /><div>{name}<small>{affiliation}</small></div></li>)}</ul>
+          </details>
+        </section>
+        <p className="expo-contact" id="sponsorship-contacts">Sponsorship enquiries <a href={contact}>{event.sponsorEmail} ↗</a></p>
+      </div>
+    </article>
   );
 }

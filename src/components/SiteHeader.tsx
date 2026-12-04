@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { event } from "@/config/event";
 import { MlhTrustBadge } from "./MlhTrustBadge";
 
@@ -13,13 +13,19 @@ const destinations = [
   { name: "Prizes", href: "/prizes", icon: "trophy" },
   { name: "Sponsors", href: "/sponsors", icon: "heart" },
   { name: "Travel", href: "/reach", icon: "rocket" },
-  { name: "FAQ", href: "/#faq", icon: "lightbulb" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const mast = useRef<HTMLElement>(null);
+  const requestedPath = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (requestedPath.current === pathname) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      requestedPath.current = null;
+    }
+  }, [pathname]);
   const progress = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     let frame = 0;
@@ -49,7 +55,21 @@ export function SiteHeader() {
   function entry(item: typeof destinations[number], extended = false) {
     return (
       <Link key={item.href} href={item.href} className={extended ? "dock-extended" : undefined}
-        aria-current={pathname === item.href ? "page" : undefined} onClick={() => dialog.current?.close()}>
+        aria-current={pathname === item.href ? "page" : undefined} scroll={false}
+        onNavigate={navigation => {
+          dialog.current?.close();
+          if (pathname !== item.href) {
+            requestedPath.current = item.href;
+            return;
+          }
+          if (window.location.hash) {
+            navigation.preventDefault();
+            const oldURL = window.location.href;
+            window.history.pushState(null, "", item.href);
+            window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }));
+          }
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}>
         <Image src={`/pixel/${item.icon}.png`} width={26} height={26} alt="" unoptimized />
         <span>{item.name}</span>
       </Link>

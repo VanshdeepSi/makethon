@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./arcade.css";
+import "./rooms.css";
 import { event } from "@/config/event";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -28,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#101733" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${pixel.variable}`}>
+    <html data-scroll-behavior="smooth" lang="en" className={`${sans.variable} ${pixel.variable}`}>
       <body id="top">
         <a href="#main" className="skip">
           Skip to content
