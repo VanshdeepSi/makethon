@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./arcade.css";
 import { event } from "@/config/event";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
-// Space Grotesk is the typeface on mlsctiet.com.
-const sans = localFont({ src: "./fonts/space-grotesk.woff2", variable: "--font-sans", weight: "300 700" });
+// A grid-drawn text face pairs with the event’s block lettering.
+const sans = localFont({ src: "./fonts/vt323.ttf", variable: "--font-sans", weight: "400" });
 const pixel = localFont({ src: "./fonts/pixel.woff2", variable: "--font-pixel", weight: "400" });
 
 const description = `${event.name} is the hackathon of the ${event.host}, in person at ${event.institute}, ${event.city}, on ${event.dateLabel}. Applications are open on Devfolio.`;

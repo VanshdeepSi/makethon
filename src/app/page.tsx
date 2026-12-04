@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BigCountdown } from "@/components/Countdown";
 import { DevfolioButton } from "@/components/DevfolioButton";
-import { PosterStage } from "@/components/PosterStage";
+import { BuildRoom } from "@/components/BuildRoom";
 import { Wordmark } from "@/components/Wordmark";
 import { SocialLinks } from "@/components/SocialLinks";
 import { ReachButton, ThaparLink } from "@/components/ThaparLink";
@@ -59,23 +59,13 @@ export default function Home() {
       />
 
       <section className="frontpage" aria-labelledby="hero-title">
-        <div className="wrap poster-sheet">
-          <PosterStage>
-            <Image className="poster-print" src="/pixel/floor-print.webp" width={520} height={470} priority unoptimized
-              alt="A student coding at Makeathon, screen-printed over a blue pixel nine" />
-            <div className="poster-type">
-              <h1 id="hero-title"><Wordmark priority /></h1>
-              <p className="poster-format">24-hour student hackathon</p>
-              <time className="poster-date" dateTime={event.startISO}>
-                <strong>30–31</strong><span>January <br />2027</span>
-              </time>
-              <ThaparLink>Thapar Institute, Patiala</ThaparLink>
-              <div className="front-actions">
-                <DevfolioButton slug={event.devfolioSlug} />
-                <Link href="/tracks">Explore tracks →</Link>
-              </div>
-            </div>
-          </PosterStage>
+        <BuildRoom>
+          <p className="room-format">24-hour student hackathon</p>
+          <h1 id="hero-title"><Wordmark priority /></h1>
+          <p className="room-where"><time dateTime={event.startISO}>30–31 January 2027</time><span aria-hidden="true">✦</span><ThaparLink>Thapar Institute, Patiala</ThaparLink></p>
+          <div className="front-actions"><DevfolioButton slug={event.devfolioSlug} /><Link href="/tracks">Explore tracks →</Link></div>
+        </BuildRoom>
+        <div className="wrap">
           <dl className="front-facts">
             <div><dt>Prize pool</dt><dd><Link href="/prizes">{usd(prizePool)} ↗</Link></dd><dd className="fact-note">{usd(cashPrize)} cash plus partner benefits</dd></div>
             <div><dt>Team size</dt><dd>2–4 students</dd></div>
@@ -87,7 +77,7 @@ export default function Home() {
       <section id="about" className="event-introduction wrap">
         <InView className="about-floor print-reveal">
           <h2>About Makeathon</h2>
-          <Image src="/photos/makeathon-floor.webp" alt="Teams sharing tables on the Makeathon floor" width={1152} height={768} sizes="(max-width: 640px) 92vw, 32vw" />
+          <Image src="/pixel/lab/team-floor.png" alt="Teams sharing tables on the Makeathon floor" width={1152} height={768} sizes="(max-width: 640px) 92vw, 32vw" />
         </InView>
         <div><p>Makeathon brings students to Patiala for 24 hours of building software and hardware together.</p>
           <p>This is the ninth edition of the annual hackathon organised by the {event.host}. Mentors are on the floor, with workshops for first-timers.</p>

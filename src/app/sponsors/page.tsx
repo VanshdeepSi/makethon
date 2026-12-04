@@ -49,7 +49,7 @@ export default function Sponsors() {
             <a className="sp-brand btn btn-primary" href={mailto(`Sponsoring ${event.name}`)}>Contact the team ↗</a>
           </div>
           <InView className="sponsor-photo print-reveal"><figure>
-            <Image src="/photos/makeathon-8.jpg" alt="Makeathon 8 at Thapar" width={682} height={1024} sizes="(max-width: 760px) 90vw, 32vw" />
+            <Image src="/pixel/lab/event-photo.png" alt="Makeathon 8 at Thapar" width={682} height={1024} sizes="(max-width: 760px) 90vw, 32vw" />
             <figcaption>Makeathon 8.0</figcaption>
           </figure></InView>
         </div>
