@@ -67,6 +67,17 @@ export default function Home() {
           <p className="room-where"><time dateTime={event.startISO}>30–31 January 2027</time><span aria-hidden="true">✦</span><ThaparLink>Thapar Institute, Patiala</ThaparLink></p>
           <div className="front-actions"><DevfolioButton slug={event.devfolioSlug} /><Link href="/tracks">Explore tracks →</Link></div>
         </BuildRoom>
+        <div className="wrap">
+          <dl className="front-facts">
+            <div>
+              <dt>Prize pool</dt>
+              <dd><Link href="/prizes">{usd(prizePool)} ↗</Link></dd>
+              <dd className="fact-note">{usd(cashPrize)} cash plus partner benefits</dd>
+            </div>
+            <div><dt>Team size</dt><dd>2–4 students</dd></div>
+            <div><dt>Entry</dt><dd>Free</dd></div>
+          </dl>
+        </div>
       </section>
 
       <div className="lab-guide">
