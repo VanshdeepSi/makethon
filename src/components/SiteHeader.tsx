@@ -8,11 +8,11 @@ import { event } from "@/config/event";
 import { MlhTrustBadge } from "./MlhTrustBadge";
 
 const destinations = [
-  { name: "Home", href: "/", icon: "monitor" },
-  { name: "Tracks", href: "/tracks", icon: "folder" },
-  { name: "Prizes", href: "/prizes", icon: "trophy" },
-  { name: "Sponsors", href: "/sponsors", icon: "heart" },
-  { name: "Travel", href: "/reach", icon: "rocket" },
+  { name: "Home", href: "/" },
+  { name: "Tracks", href: "/tracks" },
+  { name: "Prizes", href: "/prizes" },
+  { name: "Sponsors", href: "/sponsors" },
+  { name: "Travel", href: "/reach" },
 ] as const;
 
 export function SiteHeader() {
@@ -76,8 +76,7 @@ export function SiteHeader() {
           }
           window.scrollTo({ top: 0, behavior: "instant" });
         }}>
-        <Image src={`/pixel/${item.icon}.png`} width={26} height={26} alt="" unoptimized />
-        <span>{item.name}</span>
+        {item.name}
       </Link>
     );
   }
@@ -85,22 +84,22 @@ export function SiteHeader() {
     <header className="site-mast" ref={mast}>
       <div className="mast-row wrap">
         <Link className="mast-brand" href="/" aria-label={`${event.name} home, hosted by ${event.host}`}>
-          <Image src="/brand/mlsc-logo.png" width={37} height={32} alt="" />
+          <Image src="/brand/mlsc-logo.png" width={56} height={49} alt="" />
           <span>{event.host}<small>{pathname === "/" ? "presents" : event.name}</small></span>
         </Link>
         <nav className="event-dock" aria-label="Main navigation">
           {destinations.map((item, i) => entry(item, i > 2))}
           <button className="dock-menu" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
-            <Image src="/pixel/terminal.png" width={26} height={26} alt="" unoptimized /><span>Menu</span>
+            Menu
           </button>
-          <a className="dock-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply ↗</a>
+          <a className="dock-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply</a>
         </nav>
       </div>
       <dialog ref={dialog} className="site-menu" aria-labelledby="menu-title">
         <div className="menu-heading"><h2 id="menu-title">Explore Makeathon</h2><button onClick={() => dialog.current?.close()} aria-label="Close menu">×</button></div>
         <nav aria-label="More destinations">{destinations.map(item => entry(item))}
-          <Link href="/#about" onClick={() => dialog.current?.close()}>About the event →</Link>
-          <a href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply on Devfolio ↗</a>
+          <Link href="/#about" onClick={() => dialog.current?.close()}>About the event</Link>
+          <a href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply on Devfolio</a>
         </nav>
       </dialog>
       <span className="reading-progress" ref={progress} aria-hidden="true" />

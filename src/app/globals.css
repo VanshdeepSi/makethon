@@ -824,7 +824,6 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
   border: 0;
   background: transparent;
 }
-.event-dock img, .site-menu img { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; }
 .site-menu [aria-current="page"] { background: #313b70; border-color: #606fa6; color: #ffde70; }
 .event-dock [aria-current], .event-dock :is(a,button):hover { color: #ffdf6f; }
 .event-dock [aria-current]::after { content: ""; width: 8px; height: 3px; position: absolute; bottom: -4px; background: currentColor; }
@@ -919,7 +918,7 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 .site-mast :is(nav,a,button,dialog) { pointer-events: auto; }
 .mast-row { height: var(--mast-height); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(16px,2vw,32px); }
 .mast-brand { display: inline-flex; align-items: center; gap: 10px; color: #f1ede3; font-size: 13px; font-weight: 650; line-height: 1.2; text-decoration: none; }
-.mast-brand img { width: 33px; height: auto; }
+.mast-brand img { width: 56px; height: auto; }
 .mast-brand small { display: block; margin-top: 3px; font-size: 12px; color: #b7bad1; font-weight: 450; }
 .mast-brand { justify-self: start; }
 .event-dock a, .event-dock button { min-height: 46px; }
@@ -981,13 +980,12 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 @media (max-width: 860px) {
   html { --mast-height: 65px; }
   .mast-row { padding-left: 37px; gap: 6px; }
-  .mast-brand img { width: 26px; }
+  .mast-brand img { width: 40px; }
   .site-mast .mlh-slot { width: 32px; left: 16px; right: auto; }
 
 }
 @media (max-width: 640px) {
   .event-dock a,.event-dock button { min-width: clamp(48px,14vw,66px); }
-  .event-dock img { width: 20px; height: 20px; }
   .poster-stage::before { background-size: auto 56%; background-position: 80% bottom; }
   .tk-hero,.pz-hero,.sp-hero,.reach-hero { padding-top: 40px; }
   .footer-columns { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -999,10 +997,9 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
   @keyframes ink-arrives { from { opacity: .55; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   .poster-type h1, :is(.tk-hero,.pz-hero,.sp-hero,.reach-hero) h1, .print-reveal[data-in] { animation: ink-arrives .55s cubic-bezier(.2,.8,.2,1) both; }
   .poster-print { animation: ink-arrives .7s cubic-bezier(.2,.8,.2,1) both; }
-  .event-dock img, .btn, .return-top, .track-index img, .socials a, .tier a { transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .btn, .return-top, .track-index img, .socials a, .tier a { transition: transform .18s ease-out, box-shadow .18s ease-out; }
   @media (hover: hover) {
-    .event-dock :is(a,button):hover + :is(a,button) img, .event-dock :is(a,button):has(+ :hover) img { transform: translateY(-2px) scale(1.08); }
-    .event-dock :is(a,button):is(:hover,:focus-visible) img, .track-index a:is(:hover,:focus-visible) img { transform: perspective(120px) translateY(-3px) rotate(-7deg) scale(1.12); }
+    .track-index a:is(:hover,:focus-visible) img { transform: perspective(120px) translateY(-3px) rotate(-7deg) scale(1.12); }
     :is(.btn,.return-top,.socials a,.tier a):hover { transform: perspective(350px) translate(-2px,-3px) rotateX(3deg); box-shadow: 4px 5px #46558d; }
   }
   :is(.btn,.return-top,.event-dock a,.event-dock button):active { transform: translateY(2px); }
