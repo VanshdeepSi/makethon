@@ -17,7 +17,11 @@ export function SiteFooter() {
         <div className="footer-columns">
           <div className="footer-host">
             <Image src="/brand/mlsc-logo.png" width={40} height={36} alt="" />
-            <div><strong>{event.host}</strong><p><ThaparLink />, {event.city}.</p></div>
+            <div>
+              <strong>{event.host}</strong>
+              <p><ThaparLink />, {event.city}.</p>
+              <a href="https://mlsctiet.com">mlsctiet.com</a>
+            </div>
           </div>
           <nav aria-label="Event information">
             <h2>Event info</h2>
@@ -27,6 +31,7 @@ export function SiteFooter() {
           </nav>
           <div>
             <h2>Get in touch</h2>
+            <Link href="/contact">Contact us</Link>
             <a href={`mailto:${event.email}`}>{event.email}</a>
             <Link href="/sponsors">Sponsor Makeathon →</Link>
             <SocialLinks />

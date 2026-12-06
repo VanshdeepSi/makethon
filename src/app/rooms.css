@@ -166,3 +166,17 @@
   .cart-reader { padding: 12px; }
   .slot-bank { gap: 4px; }
 }
+
+.contact-card { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border: 4px solid var(--steel); box-shadow: 5px 5px var(--deep); }
+.contact-card > section { padding: clamp(20px,3.5vw,50px); }
+.contact-inbox { display: grid; align-content: center; justify-items: start; gap: 16px; background: #232d46; }
+.contact-inbox a { color: #ffe09a; font-size: clamp(26px,3vw,42px); overflow-wrap: anywhere; }
+.contact-address { border-left: 4px dashed #8c795f; background: #f4e5c2; color: #273349; }
+.contact-address img { float: right; width: clamp(40px,4vw,68px); margin: 0 0 8px 12px; }
+.contact-address h2 { color: #28354b; }
+.contact-address address { clear: both; margin: 12px 0 18px; font-style: normal; }
+.contact-address .reach-btn { color: #384667; }
+@media (max-width: 760px) {
+  .contact-card { grid-template-columns: 1fr; }
+  .contact-address { border-left: 0; border-top: 4px dashed #8c795f; }
+}
