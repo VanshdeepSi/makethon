@@ -921,6 +921,7 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 .mast-brand img { width: 56px; height: auto; }
 .mast-brand small { display: block; margin-top: 3px; font-size: 12px; color: #b7bad1; font-weight: 450; }
 .mast-brand { justify-self: start; }
+.mast-brand .mast-short { display: none; }
 .event-dock a, .event-dock button { min-height: 46px; }
 .reading-progress { position: absolute; bottom: -1px; inset-inline: 0; height: 3px; background: #ffdc60; transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .site-mast .mlh-slot { right: max(12px,calc((100vw - 1450px)/2)); width: clamp(55px,5vw,78px); }
@@ -970,10 +971,10 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 .footer-partners > div { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .footer-partners span { color: #bdc5e8; font-size: 12px; }
 .footer-partners img { height: auto; }
-/* Use the left end of the host row for the ribbon when the outer gutter is narrow. */
+/* Reserve space inside the right edge when the outer gutter cannot fit the flag. */
 @media (max-width: 1360px) {
-  .mast-row { padding-left: 65px; }
-  .site-mast .mlh-slot { left: max(12px,calc((100% - 1200px)/2)); right: auto; width: 52px; }
+  .mast-row { padding-right: 65px; }
+  .site-mast .mlh-slot { right: max(12px,calc((100% - 1200px)/2)); width: 52px; }
 }
 @media (max-width: 1070px) {
   .mast-brand span { display: none; }
@@ -981,9 +982,9 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 }
 @media (max-width: 860px) {
   html { --mast-height: 65px; }
-  .mast-row { padding-left: 37px; gap: 6px; }
+  .mast-row { padding-right: 48px; gap: 6px; }
   .mast-brand img { width: 40px; }
-  .site-mast .mlh-slot { width: 32px; left: 16px; right: auto; }
+  .site-mast .mlh-slot { width: 36px; right: 14px; }
 
 }
 @media (max-width: 640px) {

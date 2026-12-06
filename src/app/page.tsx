@@ -52,7 +52,8 @@ function groupHeadline(g: PrizeGroup) {
 }
 
 export default function Home() {
-  preload("/pixel/lab/room-still.webp", { as: "image", fetchPriority: "high" });
+  preload("/pixel/lab/room-still.webp", { as: "image", media: "(min-width: 761px)", fetchPriority: "high" });
+  preload("/pixel/lab/mobile-bench.webp", { as: "image", media: "(max-width: 760px)", fetchPriority: "high" });
   return (
     <>
       <script

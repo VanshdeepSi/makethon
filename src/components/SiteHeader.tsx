@@ -85,22 +85,35 @@ export function SiteHeader() {
       <div className="mast-row wrap">
         <Link className="mast-brand" href="/" aria-label={`${event.name} home, hosted by ${event.host}`}>
           <Image src="/brand/mlsc-logo.png" width={56} height={49} alt="" />
-          <span>{event.host}<small>{pathname === "/" ? "presents" : event.name}</small></span>
+          <span className="mast-full">{event.host}<small>{pathname === "/" ? "presents" : event.name}</small></span>
+          <span className="mast-short">{event.hostShort}<small>{event.name}</small></span>
         </Link>
         <nav className="event-dock" aria-label="Main navigation">
           {destinations.map((item, i) => entry(item, i > 2))}
-          <button className="dock-menu" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
+          <button className="dock-menu" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-controls="site-menu">
             Menu
           </button>
           <a className="dock-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply</a>
         </nav>
       </div>
-      <dialog ref={dialog} className="site-menu" aria-labelledby="menu-title">
-        <div className="menu-heading"><h2 id="menu-title">Explore Makeathon</h2><button onClick={() => dialog.current?.close()} aria-label="Close menu">×</button></div>
-        <nav aria-label="More destinations">{destinations.map(item => entry(item))}
+      <dialog ref={dialog} id="site-menu" className="site-menu" aria-labelledby="menu-title"
+        onClick={e => {
+          if (e.target !== e.currentTarget) return;
+          const box = e.currentTarget.getBoundingClientRect();
+          if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) {
+            e.currentTarget.close();
+          }
+        }}>
+        <div className="menu-heading">
+          <h2 id="menu-title">Menu</h2>
+          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close menu">Close</button>
+        </div>
+        <nav aria-label="More destinations">
+          {destinations.map(item => entry(item))}
           <Link href="/#about" onClick={() => dialog.current?.close()}>About the event</Link>
-          <a href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply on Devfolio</a>
         </nav>
+        <a className="menu-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer"
+          onClick={() => dialog.current?.close()}>Apply on Devfolio</a>
       </dialog>
       <span className="reading-progress" ref={progress} aria-hidden="true" />
       <MlhTrustBadge />
