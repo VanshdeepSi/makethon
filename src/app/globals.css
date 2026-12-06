@@ -964,6 +964,8 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 .footer-columns > :is(nav,div):not(.footer-host) > a { display: block; width: fit-content; padding-block: 3px; color: #e2e4fa; }
 .footer-host { display: flex; align-items: start; gap: 12px; }
 .footer-host p { margin: 6px 0 0; max-width: 34ch; color: #bdc5e8; }
+.footer-host .chapter-site { display: inline-block; margin-top: 4px; color: var(--yellow); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.footer-host .chapter-site:is(:hover,:focus-visible) { color: #fff; }
 .footer-partners { justify-content: start; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid #505a80; }
 .footer-partners > div { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .footer-partners span { color: #bdc5e8; font-size: 12px; }

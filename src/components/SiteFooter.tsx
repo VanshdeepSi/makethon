@@ -20,7 +20,7 @@ export function SiteFooter() {
             <div>
               <strong>{event.host}</strong>
               <p><ThaparLink />, {event.city}.</p>
-              <a href="https://mlsctiet.com">mlsctiet.com</a>
+              <a className="chapter-site" href="https://mlsctiet.com">mlsctiet.com</a>
             </div>
           </div>
           <nav aria-label="Event information">
