@@ -924,7 +924,7 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 .mast-brand { justify-self: start; }
 .event-dock a, .event-dock button { min-height: 46px; }
 .reading-progress { position: absolute; bottom: -1px; inset-inline: 0; height: 3px; background: #ffdc60; transform: scaleX(0); transform-origin: left; pointer-events: none; }
-.site-mast .mlh-slot { right: max(12px,calc((100vw - 1450px)/2)); width: clamp(49px,4.5vw,70px); }
+.site-mast .mlh-slot { right: max(12px,calc((100vw - 1450px)/2)); width: clamp(55px,5vw,78px); }
 #mlh-trust-badge { transform-origin: top center; transition: transform .22s ease-out; }
 .site-mast[data-compact-badge] #mlh-trust-badge { transform: scale(.64); }
 .frontpage, .tk-hero, .pz-hero, .sp-hero, .reach-hero, .footer { position: relative; isolation: isolate; }
@@ -972,7 +972,7 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
 /* Use the left end of the host row for the ribbon when the outer gutter is narrow. */
 @media (max-width: 1360px) {
   .mast-row { padding-left: 65px; }
-  .site-mast .mlh-slot { left: max(12px,calc((100% - 1200px)/2)); right: auto; width: 46px; }
+  .site-mast .mlh-slot { left: max(12px,calc((100% - 1200px)/2)); right: auto; width: 52px; }
 }
 @media (max-width: 1070px) {
   .mast-brand span { display: none; }
@@ -982,7 +982,7 @@ body { background: #101321 url("/pixel/paper-grain.png") repeat; }
   html { --mast-height: 65px; }
   .mast-row { padding-left: 37px; gap: 6px; }
   .mast-brand img { width: 26px; }
-  .site-mast .mlh-slot { width: 28px; left: 16px; right: auto; }
+  .site-mast .mlh-slot { width: 32px; left: 16px; right: auto; }
 
 }
 @media (max-width: 640px) {
