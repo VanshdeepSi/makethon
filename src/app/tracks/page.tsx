@@ -14,7 +14,7 @@ export default function Tracks() {
       <div className="wrap">
         <header className="library-heading">
           <h1>Track library</h1>
-          <p>Choose a cartridge to explore a theme and its build ideas.</p>
+          <p>Choose a cartridge to explore a track.</p>
         </header>
         {tracksAreSample && <p>Sample tracks. The final list is announced on {event.releaseLabel}.</p>}
         <TrackLibrary />

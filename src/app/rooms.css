@@ -26,7 +26,7 @@
 .slot-bank a span { color: #95a4c2; font-size: 17px; }
 .slot-bank img,.cart-sticker img,.medal-stage img { object-fit: contain; image-rendering: pixelated; }
 .slot-bank a:is(:hover,[aria-current]) { border-color: #ffe084; background: #3f4968; color: #fff1c9; }
-.cart-reader { padding: clamp(15px,2vw,28px); display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+.cart-reader { padding: clamp(15px,2vw,28px); display: grid; }
 .cart-screen { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(18px,3vw,48px); align-items: center; padding: clamp(20px,3vw,42px); background: repeating-linear-gradient(0deg,#202b47 0 3px,#1e2843 3px 6px); box-shadow: inset 6px 6px #161c32,inset -3px -3px #50617c; }
 .game-cart { position: relative; width: min(100%,211px); aspect-ratio: 1/.98; margin: 0 auto; background: #7787a6; border: 5px solid #111a30; box-shadow: inset 4px 4px #c1d0de,inset -6px -6px #485572,6px 6px #12192b; padding: 16% 12% 10%; display: flex; }
 .game-cart::before { content: ""; position: absolute; top: 7%; width: 35%; height: 17%; right: 9%; background: repeating-linear-gradient(#434e6d 0 3px,#91a1ba 3px 6px); }
@@ -34,8 +34,6 @@
 .cart-sticker img { height: clamp(36px,5vw,78px); width: auto; }
 .cart-sticker span { font-size: clamp(12px,1.6vw,22px); line-height: 1; }
 .cart-copy h2 { margin: 12px 0; }
-.idea-tray { padding: 14px 20px; background: #252c41; border-left: 5px solid #97dcca; }
-.idea-tray li::before { content: '▸ '; color: #ffdd87; }
 .vault-marquee { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #262743; border: 4px solid #717899; box-shadow: 5px 5px #101223; }
 .vault-marquee > div { padding: clamp(20px,4vw,56px); }
 .vault-marquee h1 { font-size: clamp(20px,2.6vw,38px); }
@@ -162,7 +160,7 @@
   .cart-screen { grid-template-columns: 82px 1fr; padding: 15px; gap: 12px; }
   .cart-sticker span { font-size: 10px; }
   .cart-copy h2 { font-size: 14px; margin-block: 6px; }
-  .cart-copy > p:last-child,.idea-tray li { font-size: 20px; }
+  .cart-copy > p:last-child { font-size: 20px; }
   .cart-reader { padding: 12px; }
   .slot-bank { gap: 4px; }
 }

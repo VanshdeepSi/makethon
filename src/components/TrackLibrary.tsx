@@ -38,7 +38,6 @@ export function TrackLibrary() {
             <p>{selected.blurb}</p>
           </div>
         </div>
-        <div className="idea-tray"><h3>Build ideas</h3><ul>{selected.ideas.map(idea => <li key={idea}>{idea}</li>)}</ul></div>
       </section>
     </div>
   );
