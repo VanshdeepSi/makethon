@@ -42,7 +42,7 @@ export default function Prizes() {
             </section>
           ))}
         </div>
-        <p className="room-fine">See the prize details on <a href={`${event.devfolioUrl.replace(/\/overview$/, "")}/prizes`}>Devfolio</a>. Partner prizes may be in credits or memberships. Prizes can change before the event.</p>
+        <p className="room-fine">Prizes can change before the event.</p>
       </div>
     </article>
   );
