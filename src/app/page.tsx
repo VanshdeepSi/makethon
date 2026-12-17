@@ -9,7 +9,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { SocialLinks } from "@/components/SocialLinks";
 import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
-import { cashPrize, prizeGroups, prizePool, usd, type PrizeGroup } from "@/config/prizes";
+import { cashInRupees, cashPrize, groupAmount, prizeGroups, prizePool, usd, type PrizeGroup } from "@/config/prizes";
 import { tracks, tracksAreSample } from "@/config/tracks";
 import { GroupMark, TrackIcon } from "@/components/PrizeParts";
 
@@ -73,7 +73,7 @@ export default function Home() {
             <div>
               <dt>Prize pool</dt>
               <dd><Link href="/prizes">{usd(prizePool)} ↗</Link></dd>
-              <dd className="fact-note">{usd(cashPrize)} cash plus partner benefits</dd>
+              <dd className="fact-note">{cashInRupees(cashPrize)} cash plus partner benefits</dd>
             </div>
             <div><dt>Team size</dt><dd>2–4 students</dd></div>
             <div><dt>Entry</dt><dd>Free</dd></div>
@@ -115,13 +115,13 @@ export default function Home() {
           <div className="reward-display">
             <Image src="/pixel/rooms/vault.png" alt="" width={280} height={148} unoptimized />
             <div><h2 id="prizes-title">Prize pool</h2><strong>{usd(prizePool)}</strong>
-              <p>{usd(cashPrize)} in cash, plus credits and memberships.</p></div>
+              <p>{cashInRupees(cashPrize)} in cash, plus credits and memberships.</p></div>
           </div>
           <div className="reward-list">
             <h3>Prize breakdown</h3>
             <ul>{prizeGroups.map(group => <li key={group.id}><Link href={`/prizes#${group.id}`}>
               <GroupMark group={group} size={40} /><span>{group.name}<small>{groupHeadline(group)}</small></span>
-              <strong>{usd(group.upTo)}<small>{group.payout}</small></strong>
+              <strong>{groupAmount(group)}<small>{group.payout}</small></strong>
             </Link></li>)}</ul>
             <Link href="/prizes">See all prizes →</Link>
           </div>

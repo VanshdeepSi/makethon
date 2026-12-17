@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { GroupMark } from "@/components/PrizeParts";
 import { event } from "@/config/event";
-import { prizeGroups, prizePool, usd } from "@/config/prizes";
+import { groupAmount, prizeGroups, prizePool, usd } from "@/config/prizes";
 
 export const metadata: Metadata = {
   title: "Prizes",
@@ -19,7 +19,7 @@ export default function Prizes() {
           <Image src="/pixel/rooms/vault.png" alt="" width={280} height={148} unoptimized />
         </header>
         <nav className="award-index" aria-label="Prize breakdown">
-          {prizeGroups.map(group => <a key={group.id} href={`#${group.id}`}><span>{group.payout}</span>{usd(group.upTo)} ↓</a>)}
+          {prizeGroups.map(group => <a key={group.id} href={`#${group.id}`}><span>{group.payout}</span>{groupAmount(group)} ↓</a>)}
         </nav>
         <div className="award-floor">
           {prizeGroups.map(group => (
@@ -42,7 +42,7 @@ export default function Prizes() {
             </section>
           ))}
         </div>
-        <p className="room-fine">Amounts are in US dollars, as listed on <a href={`${event.devfolioUrl.replace(/\/overview$/, "")}/prizes`}>Devfolio</a>. Partner prizes may be in credits or memberships. Prizes can change before the event.</p>
+        <p className="room-fine">Organizer cash prizes are approximate rupee equivalents at ₹92.10 per US dollar (16 December 2026). The total pool and partner values are in US dollars, as listed on <a href={`${event.devfolioUrl.replace(/\/overview$/, "")}/prizes`}>Devfolio</a>. Partner prizes may be in credits or memberships. Prizes can change before the event.</p>
       </div>
     </article>
   );

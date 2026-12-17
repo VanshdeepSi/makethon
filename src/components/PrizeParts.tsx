@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { prizeGroups, prizePool, usd, type PodiumPrize, type PrizeGroup } from "@/config/prizes";
+import { groupAmount, prizeGroups, prizePool, usd, type PodiumPrize, type PrizeGroup } from "@/config/prizes";
 import type { Track } from "@/config/tracks";
 
 /** "$12,300" with each digit rolling into place. Must sit inside an InView. */
@@ -56,7 +56,7 @@ export function PoolSplit({ compact = false }: { compact?: boolean }) {
           <li key={g.id}>
             <span className="split-swatch" style={{ background: BAR_TONES[i % BAR_TONES.length] }} />
             <span className="split-name">{g.name}</span>
-            <span className="split-amt">{usd(g.upTo)}</span>
+            <span className="split-amt">{groupAmount(g)}</span>
           </li>
         ))}
       </ul>
@@ -78,7 +78,7 @@ export function Podium({ items, label }: { items: PodiumPrize[]; label: string }
           className={`podium-step podium-${p.place}`}
           style={{ "--h": 0.38 + 0.62 * (p.value / max) } as React.CSSProperties}
         >
-          <span className={p.display.startsWith("$") ? "podium-amt" : "podium-amt podium-amt-text"}>{p.display}</span>
+          <span className={/^(?:≈₹|\$)/.test(p.display) ? "podium-amt" : "podium-amt podium-amt-text"}>{p.display}</span>
           <span className="podium-bar">
             <span className="podium-place">{PLACE[p.place]}</span>
           </span>

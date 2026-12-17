@@ -1,6 +1,11 @@
 // Prize pool, as listed on Devfolio (https://makeathon-9.devfolio.co/prizes).
 // Amounts are in US dollars. Update here when Devfolio changes.
 
+// Frankfurter USD/INR reference rate for 2026-12-16. Keep the published USD
+// values for the combined pool and use rupees for organizer cash displays.
+export const cashInRupees = (dollars: number) =>
+  `≈₹${Math.round(dollars * 92.10).toLocaleString("en-IN")}`;
+
 export type PodiumPrize = {
   place: 1 | 2 | 3;
   title: string;
@@ -46,9 +51,9 @@ export const prizeGroups: PrizeGroup[] = [
     logo: "/brand/mlsc-logo.png",
     tagline: "Cash prizes, open to every team, whatever you build.",
     podium: [
-      { place: 1, title: "Winner", value: 500, display: "$500" },
-      { place: 2, title: "First runner-up", value: 300, display: "$300" },
-      { place: 3, title: "Second runner-up", value: 200, display: "$200" },
+      { place: 1, title: "Winner", value: 500, display: cashInRupees(500) },
+      { place: 2, title: "First runner-up", value: 300, display: cashInRupees(300) },
+      { place: 3, title: "Second runner-up", value: 200, display: cashInRupees(200) },
     ],
   },
   {
@@ -86,3 +91,6 @@ export const prizePool = prizeGroups.reduce((sum, g) => sum + g.upTo, 0);
 export const cashPrize = prizeGroups.filter((g) => g.payout === "Cash").reduce((sum, g) => sum + g.upTo, 0);
 
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+export const groupAmount = (group: PrizeGroup) =>
+  group.role === "Organizer" ? cashInRupees(group.upTo) : usd(group.upTo);
