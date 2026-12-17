@@ -9,7 +9,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { SocialLinks } from "@/components/SocialLinks";
 import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
-import { cashInRupees, cashPrize, groupAmount, prizeGroups, prizePool, usd, type PrizeGroup } from "@/config/prizes";
+import { cashPool, prizeGroups, type PrizeGroup } from "@/config/prizes";
 import { tracks, tracksAreSample } from "@/config/tracks";
 import { GroupMark, TrackIcon } from "@/components/PrizeParts";
 
@@ -48,7 +48,7 @@ function groupHeadline(g: PrizeGroup) {
   const top = g.podium?.find((p) => p.place === 1);
   if (top) return `${top.title}: ${top.display}`;
   const award = g.awards?.[0];
-  return award ? `${award.title}: ${award.amount !== undefined ? usd(award.amount) : award.reward}` : g.tagline ?? "";
+  return award ? `${award.title}: ${award.reward}` : g.tagline ?? "";
 }
 
 export default function Home() {
@@ -72,8 +72,8 @@ export default function Home() {
           <dl className="front-facts">
             <div>
               <dt>Prize pool</dt>
-              <dd><Link href="/prizes">{usd(prizePool)} ↗</Link></dd>
-              <dd className="fact-note">{cashInRupees(cashPrize)} cash plus partner benefits</dd>
+              <dd><Link href="/prizes">{cashPool} ↗</Link></dd>
+              <dd className="fact-note">Cash plus partner rewards</dd>
             </div>
             <div><dt>Team size</dt><dd>2–4 students</dd></div>
             <div><dt>Entry</dt><dd>Free</dd></div>
@@ -114,14 +114,14 @@ export default function Home() {
         <section id="prizes" className="reward-counter wrap" aria-labelledby="prizes-title">
           <div className="reward-display">
             <Image src="/pixel/rooms/vault.png" alt="" width={280} height={148} unoptimized />
-            <div><h2 id="prizes-title">Prize pool</h2><strong>{usd(prizePool)}</strong>
-              <p>{cashInRupees(cashPrize)} in cash, plus credits and memberships.</p></div>
+            <div><h2 id="prizes-title">Prize pool</h2><strong>{cashPool}</strong>
+              <p>In cash, plus partner credits and memberships.</p></div>
           </div>
           <div className="reward-list">
             <h3>Prize breakdown</h3>
             <ul>{prizeGroups.map(group => <li key={group.id}><Link href={`/prizes#${group.id}`}>
               <GroupMark group={group} size={40} /><span>{group.name}<small>{groupHeadline(group)}</small></span>
-              <strong>{groupAmount(group)}<small>{group.payout}</small></strong>
+              <strong>{group.payout === "Cash" ? cashPool : group.payout}{group.payout === "Cash" && <small>Cash</small>}</strong>
             </Link></li>)}</ul>
             <Link href="/prizes">See all prizes →</Link>
           </div>

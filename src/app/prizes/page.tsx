@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { GroupMark } from "@/components/PrizeParts";
 import { event } from "@/config/event";
-import { groupAmount, prizeGroups, prizePool, usd } from "@/config/prizes";
+import { cashPool, prizeGroups } from "@/config/prizes";
 
 export const metadata: Metadata = {
   title: "Prizes",
-  description: `${usd(prizePool)} in prizes at ${event.name}, from the organizers and partners.`,
+  description: `${cashPool} in cash prizes at ${event.name}, plus partner credits and VIP memberships.`,
 };
 
 export default function Prizes() {
@@ -14,12 +14,12 @@ export default function Prizes() {
     <article className="game-room vault-room">
       <div className="wrap">
         <header className="vault-marquee">
-          <div><h1>Prize vault</h1><strong className="vault-total">{usd(prizePool)}</strong>
-            <p>in cash, credits and memberships</p></div>
+          <div><h1>Prize vault</h1><strong className="vault-total">{cashPool}</strong>
+            <p>in cash, plus partner credits and memberships</p></div>
           <Image src="/pixel/rooms/vault.png" alt="" width={280} height={148} unoptimized />
         </header>
         <nav className="award-index" aria-label="Prize breakdown">
-          {prizeGroups.map(group => <a key={group.id} href={`#${group.id}`}><span>{group.payout}</span>{groupAmount(group)} ↓</a>)}
+          {prizeGroups.map(group => <a key={group.id} href={`#${group.id}`}><span>{group.payout}</span>{group.payout === "Cash" ? cashPool : group.name} ↓</a>)}
         </nav>
         <div className="award-floor">
           {prizeGroups.map(group => (
@@ -36,13 +36,13 @@ export default function Prizes() {
                   <span>{p.title}</span><strong>{p.display}</strong>
                 </li>)}</ol>}
               {group.awards && <ul className="prize-ledger">{group.awards.map(a => <li key={a.title}>
-                <span>{a.title}{a.open && " · Open to all"}</span><strong>{a.amount !== undefined && usd(a.amount)}</strong>{a.reward}
+                <span>{a.title}{a.open && " · Open to all"}</span><strong>{a.reward}</strong>
               </li>)}</ul>}
               {group.note && <p className="case-note">{group.note}</p>}
             </section>
           ))}
         </div>
-        <p className="room-fine">Organizer cash prizes are approximate rupee equivalents at ₹92.10 per US dollar (16 December 2026). The total pool and partner values are in US dollars, as listed on <a href={`${event.devfolioUrl.replace(/\/overview$/, "")}/prizes`}>Devfolio</a>. Partner prizes may be in credits or memberships. Prizes can change before the event.</p>
+        <p className="room-fine">See the prize details on <a href={`${event.devfolioUrl.replace(/\/overview$/, "")}/prizes`}>Devfolio</a>. Partner prizes may be in credits or memberships. Prizes can change before the event.</p>
       </div>
     </article>
   );
