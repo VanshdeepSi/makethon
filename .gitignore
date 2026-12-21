@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.qa/
+*.local
+/loader/
+/recordings/
+/docs/Makeathon-Astra-brief.zip
