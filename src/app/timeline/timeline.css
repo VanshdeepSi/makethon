@@ -1,0 +1,44 @@
+/* Four level cards. The sky above each one follows the clock: morning, sunset, night, sunrise. */
+.timeline-heading { margin-bottom: 26px; }
+.level-map { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.level { --accent: #abd9eb; display: flex; flex-direction: column; background: #242b44; border: 4px solid #15172b; box-shadow: inset 0 0 0 3px #59648a,5px 5px #0b0e1d; }
+.level-afternoon { --accent: #f7cb8b; }
+.level-night { --accent: #b5bfee; }
+.level-finale { --accent: #ffdb76; }
+
+.level-sky { position: relative; height: 92px; margin: 3px 3px 0; overflow: hidden; background: linear-gradient(#6f9fc4 0 38%,#8fbad2 38% 70%,#b9d6d8 70%); border-bottom: 4px solid var(--accent); }
+.level-afternoon .level-sky { background: linear-gradient(#5b5682 0 34%,#a56d86 34% 66%,#e8a582 66%); }
+.level-night .level-sky { background: linear-gradient(#141936 0 45%,#1f2650 45% 78%,#2d3767 78%); }
+.level-finale .level-sky { background: linear-gradient(#6a6c9c 0 34%,#c98f98 34% 66%,#f6cf94 66%); }
+/* Sun or moon, cut to stepped pixel corners. */
+.level-sky i { position: absolute; left: 14%; top: 34px; width: 32px; height: 32px; background: #fff0b8; clip-path: polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%); }
+.level-afternoon .level-sky i { left: 68%; top: 40px; background: #ffd77f; }
+.level-night .level-sky i { left: 62%; top: 14px; background: #e6e9ff; }
+.level-finale .level-sky i { left: 40%; top: 22px; background: #ffe58c; }
+/* Stars, night only. */
+.level-night .level-sky::before { content: ""; position: absolute; top: 14px; left: 18px; width: 4px; height: 4px; background: #dfe4ff; box-shadow: 34px 18px #9aa5dc,62px -4px #dfe4ff,96px 22px #9aa5dc,200px 26px #dfe4ff,226px 4px #9aa5dc; }
+/* Rooftops along the bottom, repeated across any card width. */
+.level-sky::after { content: ""; position: absolute; inset: auto 0 0; height: 36px; background: linear-gradient(#1b2240,#1b2240) 0 100% / 96px 14px repeat-x,linear-gradient(90deg,transparent 0 8px,#1b2240 8px 32px,transparent 32px) 0 100% / 96px 28px repeat-x,linear-gradient(90deg,transparent 0 48px,#1b2240 48px 80px,transparent 80px) 0 100% / 96px 22px repeat-x; }
+
+.level > header { padding: 16px 16px 12px; }
+.game-room .level .pixel-label { color: var(--accent); }
+.game-room .level h2 { font-size: clamp(15px,1.45vw,19px); }
+.game-room .level-log { flex: 1; margin: 0 16px 16px; }
+.level-log li { position: relative; padding: 0 0 14px 26px; line-height: 1.1; }
+.level-log li:last-child { padding-bottom: 0; }
+.level-log li::before { content: ""; position: absolute; left: 0; top: 5px; z-index: 1; width: 12px; height: 12px; background: #242b44; border: 3px solid #7d8bb0; }
+.level-log li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 17px; bottom: -5px; width: 2px; background: repeating-linear-gradient(#59648a 0 4px,transparent 4px 8px); }
+.level-log .log-key::before { background: #ffe084; border-color: #ffe084; box-shadow: 0 0 0 3px #7a6335; }
+.log-time { display: block; color: #b9c4df; font-size: 19px; }
+.level-log strong { display: block; font-weight: 400; font-size: 24px; color: #fff0d1; }
+.log-key strong { color: #ffe084; }
+.level-log small { display: block; margin-top: 2px; font-size: 19px; color: #c0c4dc; }
+
+@media (max-width: 1000px) { .level-map { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) {
+  .level-map { grid-template-columns: 1fr; }
+  .level-sky { height: 68px; }
+  .level-sky i { top: 16px; }
+  .level-afternoon .level-sky i { top: 20px; }
+  .level-finale .level-sky i { top: 10px; }
+}

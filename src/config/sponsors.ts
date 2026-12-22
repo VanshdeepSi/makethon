@@ -38,6 +38,7 @@ export const currentSponsors = [
       { name: "LangFuse", logo: "/sponsors/current/langfuse.webp", href: "https://langfuse.com/" },
       { name: "CodeCrafters", logo: "/sponsors/current/codecrafters.webp", href: "https://codecrafters.io" },
       { name: "Probe0", logo: "/sponsors/current/probe0.webp", href: "https://probe0.xyz" },
+      { name: "n8n", logo: "/sponsors/current/n8n.svg", href: "https://n8n.io" },
     ],
   },
   { tier: "Official Platform Sponsor", sponsors: [{ name: "Devfolio", logo: "/brand/devfolio-dark.svg", href: "https://devfolio.co" }] },

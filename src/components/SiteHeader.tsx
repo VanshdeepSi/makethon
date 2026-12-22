@@ -10,6 +10,7 @@ import { MlhTrustBadge } from "./MlhTrustBadge";
 const destinations = [
   { name: "Home", href: "/" },
   { name: "Tracks", href: "/tracks" },
+  { name: "Timeline", href: "/timeline" },
   { name: "Prizes", href: "/prizes" },
   { name: "Sponsors", href: "/sponsors" },
   { name: "Travel", href: "/reach" },

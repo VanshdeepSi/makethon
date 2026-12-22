@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
-import { tracks } from "@/config/tracks";
+import { Fragment, useSyncExternalStore } from "react";
+import { mlhTracks, tracks } from "@/config/tracks";
 
 function subscribe(listener: () => void) {
   window.addEventListener("hashchange", listener);
@@ -17,11 +17,14 @@ export function TrackLibrary() {
     <div className="track-console">
       <nav className="slot-bank" aria-label="Track cartridges">
         {tracks.map((track, index) => (
-          <a key={track.id} href={`#${track.id}`} aria-current={track === selected ? "true" : undefined}>
+          <Fragment key={track.id}>
+          {track === mlhTracks[0] && <p className="pixel-label slot-heading">MLH challenges</p>}
+          <a href={`#${track.id}`} aria-current={track === selected ? "true" : undefined}>
             <span>{String(index + 1).padStart(2, "0")}</span>
             <Image alt="" width={32} height={32} src={`/pixel/${track.icon}.png`} unoptimized />
             {track.name}
           </a>
+          </Fragment>
         ))}
       </nav>
       <section className="cart-reader" aria-live="polite" aria-atomic="true">
@@ -35,7 +38,8 @@ export function TrackLibrary() {
           <div className="cart-copy">
             <p className="pixel-label">Cartridge {slot} / {String(tracks.length).padStart(2,"0")}</p>
             <h2>{selected.name}</h2>
-            <p>{selected.blurb}</p>
+            {(selected.about ?? [selected.blurb]).map(text => <p key={text}>{text}</p>)}
+            {selected.start && <a className="cart-start" href={selected.start.href} target="_blank" rel="noopener noreferrer">{selected.start.label} ↗</a>}
           </div>
         </div>
       </section>

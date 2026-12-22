@@ -26,7 +26,7 @@
 .slot-bank a span { color: #95a4c2; font-size: 17px; }
 .slot-bank img,.cart-sticker img,.medal-stage img { object-fit: contain; image-rendering: pixelated; }
 .slot-bank a:is(:hover,[aria-current]) { border-color: #ffe084; background: #3f4968; color: #fff1c9; }
-.cart-reader { padding: clamp(15px,2vw,28px); display: grid; }
+.cart-reader { padding: clamp(15px,2vw,28px); display: grid; min-height: 430px; align-self: start; position: sticky; top: calc(var(--mast-height) + 16px); }
 .cart-screen { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(18px,3vw,48px); align-items: center; padding: clamp(20px,3vw,42px); background: repeating-linear-gradient(0deg,#202b47 0 3px,#1e2843 3px 6px); box-shadow: inset 6px 6px #161c32,inset -3px -3px #50617c; }
 .game-cart { position: relative; width: min(100%,211px); aspect-ratio: 1/.98; margin: 0 auto; background: #7787a6; border: 5px solid #111a30; box-shadow: inset 4px 4px #c1d0de,inset -6px -6px #485572,6px 6px #12192b; padding: 16% 12% 10%; display: flex; }
 .game-cart::before { content: ""; position: absolute; top: 7%; width: 35%; height: 17%; right: 9%; background: repeating-linear-gradient(#434e6d 0 3px,#91a1ba 3px 6px); }
@@ -34,18 +34,22 @@
 .cart-sticker img { height: clamp(36px,5vw,78px); width: auto; }
 .cart-sticker span { font-size: clamp(12px,1.6vw,22px); line-height: 1; }
 .cart-copy h2 { margin: 12px 0; }
+.cart-copy > .pixel-label ~ p + p { margin-top: 10px; }
+.cart-start { display: inline-block; margin-top: 14px; color: #ffe09a; }
+.slot-bank .slot-heading { grid-column: 1/-1; padding-top: 8px; }
 .vault-marquee { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #262743; border: 4px solid #717899; box-shadow: 5px 5px #101223; }
 .vault-marquee > div { padding: clamp(20px,4vw,56px); }
 .vault-marquee h1 { font-size: clamp(20px,2.6vw,38px); }
 .vault-total { display: block; font: 400 clamp(28px,4.5vw,66px)/1.5 var(--font-pixel); color: #ffdb76; text-shadow: 0 4px #965a42; margin-top: 12px; }
 .vault-marquee img,.expo-banner img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-.award-index { display: grid; grid-template-columns: repeat(3,1fr); background: #111526; gap: 3px; margin: 10px 0 32px; }
+.award-index { display: grid; grid-template-columns: repeat(4,1fr); background: #111526; gap: 3px; margin: 10px 0 32px; }
 .award-index a { padding: 9px 15px; background: #323c57; text-decoration: none; display: flex; justify-content: space-between; gap: 5px; flex-wrap: wrap; color: #ffe199; }
 .award-index a span { color: #c8d7e8; }
 .award-index a:hover { background: #445270; }
 .award-floor { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .award-case { padding: clamp(16px,2.4vw,34px); background: #242b44; border-top: 5px solid #8baebd; box-shadow: 3px 4px #101423; }
 .award-case:first-child { grid-column: 1/-1; background: #2e3048; border-color: #e6bd74; }
+.award-case:last-child:nth-child(even) { grid-column: 1/-1; }
 .award-case header { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; }
 .award-case header img { object-fit: contain; flex-shrink: 0; }
 .award-case p + p { margin-top: 10px; }
@@ -135,6 +139,7 @@
 }
 @media (max-width: 800px) {
   .track-console,.expo-program,.last-mile { grid-template-columns: 1fr; }
+  .cart-reader { order: -1; position: static; min-height: 0; align-self: stretch; }
   .slot-bank { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 12px; }
   .slot-bank a { flex-direction: column; text-align: center; gap: 5px; justify-content: center; position: relative; font-size: 19px; }
   .slot-bank a span { position: absolute; top: 4px; left: 4px; font-size: 13px; }
@@ -146,7 +151,7 @@
   .vault-marquee > div { padding: 16px 18px; }
   .vault-total { margin-top: 5px; }
   .vault-marquee img { max-height: 160px; object-fit: contain; background: #1d203d; }
-  .award-index { gap: 2px; }
+  .award-index { gap: 2px; grid-template-columns: 1fr 1fr; }
   .award-index a { display: block; padding: 6px; font-size: 18px; }
   .award-index span { display: block; }
   .medal-stage li { font-size: 17px; }
@@ -158,9 +163,16 @@
   .booth-counter { font-size: 17px; }
   .ticket-face { border-right: 0; border-bottom: 4px dashed #9a7966; }
   .cart-screen { grid-template-columns: 82px 1fr; padding: 15px; gap: 12px; }
-  .cart-sticker span { font-size: 10px; }
-  .cart-copy h2 { font-size: 14px; margin-block: 6px; }
-  .cart-copy > p:last-child { font-size: 20px; }
+  .cart-sticker span { display: none; }
+  /* Title beside the cartridge, text across the full width below it. */
+  .cart-copy { display: contents; }
+  .game-cart { grid-row: span 2; }
+  .cart-copy > .pixel-label { align-self: end; }
+  .cart-copy > h2 { align-self: start; }
+  .cart-copy > .pixel-label ~ p,.cart-start { grid-column: 1/-1; justify-self: start; }
+  .cart-copy > .pixel-label ~ p + p,.cart-start { margin-top: 0; }
+  .cart-copy h2 { font-size: 14px; margin-block: 0; }
+  .cart-copy > .pixel-label ~ p { font-size: 20px; }
   .cart-reader { padding: 12px; }
   .slot-bank { gap: 4px; }
 }

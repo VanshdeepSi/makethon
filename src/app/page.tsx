@@ -10,7 +10,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { ReachButton, ThaparLink } from "@/components/ThaparLink";
 import { event, faqs } from "@/config/event";
 import { cashPool, prizeGroups, type PrizeGroup } from "@/config/prizes";
-import { tracks, tracksAreSample } from "@/config/tracks";
+import { mainTracks, mlhTracks, tracks, tracksAreSample, type Track } from "@/config/tracks";
 import { GroupMark, TrackIcon } from "@/components/PrizeParts";
 
 const applySteps = [
@@ -49,6 +49,22 @@ function groupHeadline(g: PrizeGroup) {
   if (top) return `${top.title}: ${top.display}`;
   const award = g.awards?.[0];
   return award ? `${award.title}: ${award.reward}` : g.tagline ?? "";
+}
+
+// A shelf of floppy disks, numbered as in the track library.
+function DiskRack({ items }: { items: Track[] }) {
+  return (
+    <ul className="disk-rack">
+      {items.map(track => (
+        <li key={track.id}><Link href={`/tracks#${track.id}`}>
+          <span className="disk-shutter" aria-hidden="true"><i /></span>
+          <span className="disk-label"><span className="disk-slot">{String(tracks.indexOf(track) + 1).padStart(2,"0")}</span>
+            <TrackIcon track={track} /><strong>{track.name}</strong></span>
+          <span className="disk-description">{track.blurb}</span>
+        </Link></li>
+      ))}
+    </ul>
+  );
 }
 
 export default function Home() {
@@ -100,14 +116,9 @@ export default function Home() {
           <div className="wrap">
             <header className="lab-heading"><h2 id="tracks-title">Choose a track</h2><Link href="/tracks">Open track library →</Link></header>
             {tracksAreSample && <p>Sample tracks. Final list on {event.releaseLabel}.</p>}
-            <ul className="disk-rack">{tracks.map((track, i) => (
-              <li key={track.id}><Link href={`/tracks#${track.id}`}>
-                <span className="disk-shutter" aria-hidden="true"><i /></span>
-                <span className="disk-label"><span className="disk-slot">{String(i+1).padStart(2,"0")}</span>
-                  <TrackIcon track={track} /><strong>{track.name}</strong></span>
-                <span className="disk-description">{track.blurb}</span>
-              </Link></li>
-            ))}</ul>
+            <DiskRack items={mainTracks} />
+            <h3 className="disk-subhead">MLH challenges</h3>
+            <DiskRack items={mlhTracks} />
           </div>
         </section>
 
@@ -115,7 +126,7 @@ export default function Home() {
           <div className="reward-display">
             <Image src="/pixel/rooms/vault.png" alt="" width={280} height={148} unoptimized />
             <div><h2 id="prizes-title">Prize pool</h2><strong>{cashPool}</strong>
-              <p>In cash, plus partner credits and memberships.</p></div>
+              <p>In cash, plus partner credits, memberships and MLH prizes.</p></div>
           </div>
           <div className="reward-list">
             <h3>Prize breakdown</h3>

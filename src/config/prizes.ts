@@ -18,9 +18,11 @@ export type PrizeGroup = {
   name: string;
   role: "Organizer" | "Partner";
   /** How the prizes are paid out. */
-  payout: "Cash" | "Credits" | "Memberships";
+  payout: "Cash" | "Credits" | "Memberships" | "Prizes";
   /** Logo in public/, or initials for a monogram. */
   logo?: string;
+  /** The logo already spells the name, so the prizes page shows it alone. */
+  logoIsName?: boolean;
   monogram?: string;
   tagline?: string;
   about?: string;
@@ -71,5 +73,23 @@ export const prizeGroups: PrizeGroup[] = [
       { place: 3, title: "Second runner-up", display: "6-month VIP" },
     ],
     note: "VIP unlocks every challenge. Each member of each winning team gets one.",
+  },
+  {
+    // From the Makeathon 9.0 prize listing. Mastra's prize is still to be announced.
+    id: "mlh",
+    name: "MLH",
+    role: "Partner",
+    payout: "Prizes",
+    logo: "/sponsors/mlh.svg",
+    logoIsName: true,
+    tagline: "A prize for the best use of each partner technology",
+    awards: [
+      { title: "Best Use of Gemini API", reward: "Kreo mechanical keyboards" },
+      { title: "Best Use of Vultr", reward: "DIY Robo Kits" },
+      { title: "Best Use of Solana", reward: "Unruggable hardware wallets" },
+      { title: "Best Use of Entire", reward: "Mini portable projectors" },
+      { title: "Best Use of Mastra", reward: "To be announced" },
+    ],
+    note: "Prizes go to every member of the winning team.",
   },
 ];

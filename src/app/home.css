@@ -40,6 +40,8 @@
 .disk-shelf { padding-block: var(--pad); background: #242a45; border-block: 4px solid #52597a; }
 .lab-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; margin-bottom: 28px; }
 .disk-rack { list-style: none; padding: 0 8px 0; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); column-gap: 14px; border-bottom: 9px ridge #9296a6; }
+/* Matches the "Choose a track" heading above the first shelf. */
+.lab-guide .disk-subhead { margin: 44px 0 28px; font-size: clamp(19px, 2.2vw, 33px); letter-spacing: -.045em; text-transform: uppercase; }
 .disk-rack li { --plastic: #849cc6; --label: #dfe9e8; min-width: 0; }
 .disk-rack li:nth-child(3n+2) { --plastic: #b3a3c8; --label: #f1dfd6; }
 .disk-rack li:nth-child(3n) { --plastic: #86b7ac; --label: #e8eacb; }
@@ -53,6 +55,8 @@
 .disk-label { display: grid; grid-template-columns: 1fr auto; align-items: start; padding: 7px; background: var(--label); border-top: 5px solid #4c647f; }
 .disk-slot { font-size: 18px; color: #42516b; }
 .disk-label .track-icon { height: 29px; width: 33px; object-fit: contain; image-rendering: pixelated; }
+/* Company marks carry more detail than the track icons, so they sit slightly larger. */
+.disk-subhead + .disk-rack .track-icon { width: 36px; height: 36px; }
 .disk-label strong { grid-column: 1/-1; font: 400 23px/1.03 var(--font-sans); margin-top: 5px; }
 .disk-description { flex: 1; display: block; color: #343f55; font-size: 19px; line-height: 1.1; padding: 5px 7px 8px; background: var(--label); }
 .disk-rack a:focus-visible { outline-offset: -5px; outline: 3px solid #192641; }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { TrackLibrary } from "@/components/TrackLibrary";
 import { event } from "@/config/event";
-import { tracks, tracksAreSample } from "@/config/tracks";
+import { mainTracks, mlhTracks, tracksAreSample } from "@/config/tracks";
 
 export const metadata: Metadata = {
   title: "Tracks",
-  description: `The ${tracks.length} tracks at ${event.name}.`,
+  description: `The ${mainTracks.length} tracks and ${mlhTracks.length} MLH challenges at ${event.name}.`,
 };
 
 export default function Tracks() {
