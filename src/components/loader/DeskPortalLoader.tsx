@@ -4,6 +4,21 @@ import { reduce } from "../../lib/scroll";
 import { sfx } from "../../lib/audio";
 import { projection, ease, glassMask, frameDuration } from "./projection";
 
+// Sample real paint intervals. A single slow frame during bootstrap should
+// never put a fast display on the lower decode budget.
+function slowDisplay(): boolean | undefined {
+  const times =
+    (window as Window & { introFrames?: number[] }).introFrames ?? [];
+  // Discard long pauses from script compilation and initial GPU setup.
+  const gaps = times
+    .slice(1)
+    .map((v, i) => v - times[i])
+    .filter((ms) => ms > 0 && ms <= 52)
+    .sort((a, b) => a - b);
+  if (gaps.length < 3) return;
+  return gaps[Math.floor(gaps.length / 2)] > 26;
+}
+
 export default function DeskPortalLoader({
   complete,
 }: {
@@ -24,11 +39,8 @@ export default function DeskPortalLoader({
     const hero = document.getElementById("hero-section")!;
     const header = document.querySelector("header")!;
     const main = hero.parentElement!;
-    const nodes = [
-      hero,
-      header,
-      ...document.querySelectorAll<HTMLElement>(".maze"),
-    ];
+    const nodes = [hero, header];
+    let compact = false;
     let portrait = innerWidth < innerHeight,
       done = false,
       fallback = false,
@@ -45,7 +57,7 @@ export default function DeskPortalLoader({
     const startup = new AbortController();
     glass.style.clipPath = glassMask;
     const grid = document.createElement("div");
-    grid.className = "blueprint grid-extension";
+    grid.className = "paper grid-extension";
     main.insertBefore(grid, hero);
     dialog.showModal();
     main.classList.add("in-flight");
@@ -68,15 +80,11 @@ export default function DeskPortalLoader({
         { scale: 1.85, opacity: 0, duration: 0.23, ease: "back.out(2)" },
         1.18,
       )
+      // A clipped button shadow forces a new mask during the camera zoom.
       .from(
-        hero.querySelector(".date"),
-        { clipPath: "inset(0 100% 0 0)", duration: 0.22 },
+        hero.querySelectorAll(".date,.location,.actions"),
+        { y: 14, opacity: 0, stagger: 0.055, duration: 0.21 },
         1.27,
-      )
-      .from(
-        hero.querySelectorAll(".location,.actions"),
-        { clipPath: "inset(0 50%)", stagger: 0.055, duration: 0.21 },
-        1.3,
       );
     function killFrames() {
       startup.abort();
@@ -94,29 +102,13 @@ export default function DeskPortalLoader({
       complete();
     }
     skip.current = finish;
-    const offsets = new Map<HTMLElement, [number, number]>();
     function measure() {
       project = projection(dialog.clientWidth, dialog.clientHeight, portrait);
-      for (const node of nodes)
-        offsets.set(node, [node.offsetLeft, node.offsetTop]);
     }
     function paint(time = t) {
       const { x, y, g, s, px, py, open, expand } = project(time);
       const view = "translate3d(" + px + "px," + py + "px,0) scale(" + s + ")";
-      for (const node of nodes) {
-        const [ox, oy] = offsets.get(node)!;
-        node.style.transform =
-          ox || oy
-            ? "translate3d(" +
-              (px + ox * (s - 1)) +
-              "px," +
-              (py + oy * (s - 1)) +
-              "px,0) scale(" +
-              s +
-              ")" +
-              (node.classList.contains("rail") ? " translateY(-50%)" : "")
-            : view;
-      }
+      for (const node of nodes) node.style.transform = view;
       grid.style.transform = view;
       plate.style.clipPath = open;
       // The glass is a single local layer. Its rim never needs re-rasterizing
@@ -165,7 +157,7 @@ export default function DeskPortalLoader({
       // A late decoder should hold the reveal, not expose the glass border.
       const limit =
         lastMedia >= 0 && clock - lastMedia < 0.12
-          ? lastMedia + 1.25 * frameDuration
+          ? lastMedia + 1.25 * frameDuration * (compact ? 2 : 1)
           : smooth;
       const next = Math.max(t, Math.min(smooth, limit));
 
@@ -247,15 +239,19 @@ export default function DeskPortalLoader({
       play();
     }
     function source() {
-      const base = "/loader/desk-" + (portrait ? "mobile" : "desktop");
-      video.poster = base + "-poster.webp";
-      video.src = base + ".mp4";
+      const base = "desk-" + (portrait ? "mobile" : "desktop");
+      video.poster = "/loader/" + base + "-poster.webp";
+      video.src = "/loader/" + (compact ? "compact/" : "") + base + ".mp4";
     }
 
     function resize() {
       if (fallback || done) return;
       const next = innerWidth < innerHeight;
-      if (next !== portrait) {
+      if (!video.src) {
+        portrait = next;
+        video.poster =
+          "/loader/desk-" + (portrait ? "mobile" : "desktop") + "-poster.webp";
+      } else if (next !== portrait) {
         t = Math.max(t, video.currentTime);
         portrait = next;
         switching = true;
@@ -288,7 +284,23 @@ export default function DeskPortalLoader({
     document.addEventListener("visibilitychange", visibility);
     if (reduce.matches) quick();
     else {
-      source();
+      video.poster =
+        "/loader/desk-" + (portrait ? "mobile" : "desktop") + "-poster.webp";
+      function selectSource(timeout = false) {
+        if (startup.signal.aborted || video.src) return;
+        const slow = slowDisplay();
+        if (slow === undefined && !timeout) {
+          requestAnimationFrame(() => selectSource());
+          return;
+        }
+        compact = slow ?? false;
+        source();
+      }
+      const delay = window.setTimeout(() => selectSource(true), 155);
+      startup.signal.addEventListener("abort", () => clearTimeout(delay), {
+        once: true,
+      });
+      selectSource();
       measure();
       paint();
       // Warm the first decoded frame and font metrics behind the poster. Give
@@ -318,13 +330,13 @@ export default function DeskPortalLoader({
       function settle(now: number) {
         if (done || switching || playing || fallback || startup.signal.aborted)
           return;
-        stable = now - last < 34 ? stable + 1 : 0;
+        stable = now - last < 52 ? stable + 1 : 0;
         last = now;
         // Exercise the narrow opening as well as the fully open mask.
         if (warm.isConnected && stable > 0 && stable < 4) {
           paint(0.64 + stable * 0.02);
         }
-        if (stable >= 6) {
+        if (stable >= (compact ? 4 : 6)) {
           startup.abort();
           play();
         } else raf = requestAnimationFrame(settle);
@@ -332,9 +344,10 @@ export default function DeskPortalLoader({
       timer = window.setTimeout(() => {
         if (done || switching || playing || fallback) return;
         startup.abort();
+        if (!video.src) source();
         cancelAnimationFrame(raf);
         play();
-      }, 1200);
+      }, 1700);
       Promise.allSettled([document.fonts.ready, warm.decode(), buffered]).then(
         () => {
           if (startup.signal.aborted) return;

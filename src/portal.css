@@ -1,28 +1,190 @@
-.key-depth{height:100%}
-.portal[open]{background:transparent;overflow:hidden;border:0;padding:0}
-.portal::backdrop{background:transparent}
-.desk-plate,.glass,.crt{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.desk-plate video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;image-rendering:auto;background:#130e09}
-.glass{width:1000px;height:750px;transform-origin:0 0;will-change:transform,opacity}
-.in-flight{overflow:clip}
-.in-glass,.grid-extension{transform-origin:0 0;will-change:transform}
-.in-flight .grid-extension{position:fixed;inset:0 auto auto 0;width:100%;height:100%;left:0;top:0;pointer-events:none}
-.in-flight .grid-extension:before{inset:-40svh -24vw;opacity:1;background-image:inherit;background-color:inherit;background-size:inherit;background-position:24vw 40svh}
-@media(orientation:portrait){.in-flight .grid-extension:before{inset:-15svh -130vw;background-position:130vw 15svh}}
-.in-flight .hero{z-index:1}
-.shine,.beam{position:absolute}.beam{left:50%;top:50%;will-change:transform,opacity}
-.shine{inset:0;background:linear-gradient(121deg,#f4e3d134,transparent 25%,transparent 75%,#d7cbeb1f),radial-gradient(ellipse at 26% 12%,#b9dbff1f,transparent 48%),repeating-linear-gradient(0deg,#0b0c2209 0 1px,transparent 2px 5px);box-shadow:inset 0 0 74px 20px #00133890}
-.beam{width:934px;height:5px;margin:-2.5px -467px;background:white;box-shadow:0 0 17px 5px #7acaff,0 0 39px 8px #2656fa}
-.portal .crt{display:none}
-.portal[data-fallback] .desk-plate,.portal[data-fallback] .glass{display:none}
-.portal[data-fallback] .crt{display:block;background:#101728;border-block:2px solid #cdf;box-shadow:0 0 15px #7ab6ff}
-.portal .skip{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:24px;display:flex;align-items:center;gap:10px;border:1px solid #fff8;border-radius:30px;min-height:44px;padding:0 16px;background:#110f16a6;color:white;font:600 12px var(--mono);outline-offset:2px}
-.skip span{font-size:10px;border:1px solid #fff9;border-radius:4px;padding:2px 4px}
-.portal .skip:focus:not(:hover){outline:none}
-.portal .power{position:absolute;inset:0;margin:auto;width:max-content;height:60px}
-@media(max-width:650px){.skip span{display:none}.portal .skip{right:14px}}
-
+.key-depth {
+  height: 100%;
+}
+.portal[open] {
+  background: transparent;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+}
+.portal::backdrop {
+  background: transparent;
+}
+.desk-plate,
+.glass,
+.crt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.desk-plate video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  background: #130e09;
+}
+.glass {
+  width: 1000px;
+  height: 750px;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.in-flight {
+  overflow: clip;
+}
+.in-glass,
+.grid-extension {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.in-flight .grid-extension {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.in-flight .grid-extension:before {
+  content: "";
+  position: absolute;
+  inset: -40svh -24vw;
+  opacity: 1;
+  background-image: inherit;
+  background-color: inherit;
+  background-size: inherit;
+  background-position: 24vw 40svh;
+}
+@media (orientation: portrait) {
+  .in-flight .grid-extension:before {
+    inset: -15svh -130vw;
+    background-position: 130vw 15svh;
+  }
+}
+.in-flight .hero {
+  z-index: 1;
+  overflow: visible;
+}
+/* Continue the strips to the curved edges of the CRT during the zoom. */
+.in-flight .banners div {
+  width: 360%;
+  left: -130%;
+}
+header.in-glass:before {
+  inset-inline: -130vw;
+  background-position: 130vw 0;
+}
+@media (orientation: landscape) {
+  .in-flight .banners div {
+    width: 150%;
+    left: -25%;
+  }
+  header.in-glass:before {
+    inset-inline: -25vw;
+    background-position: 25vw 0;
+  }
+}
+.shine,
+.beam {
+  position: absolute;
+}
+.beam {
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+.shine {
+  inset: 0;
+  background:
+    linear-gradient(
+      121deg,
+      #f4e3d134,
+      transparent 25%,
+      transparent 75%,
+      #d7cbeb1f
+    ),
+    radial-gradient(ellipse at 26% 12%, #b9dbff1f, transparent 48%),
+    repeating-linear-gradient(0deg, #0b0c2209 0 1px, transparent 2px 5px);
+  box-shadow: inset 0 0 74px 20px #00133890;
+}
+.beam {
+  width: 934px;
+  height: 5px;
+  margin: -2.5px -467px;
+  background: white;
+  box-shadow:
+    0 0 17px 5px #7acaff,
+    0 0 39px 8px #2656fa;
+}
+.portal .crt {
+  display: none;
+}
+.portal[data-fallback] .desk-plate,
+.portal[data-fallback] .glass {
+  display: none;
+}
+.portal[data-fallback] .crt {
+  display: block;
+  background: #101728;
+  border-block: 2px solid #cdf;
+  box-shadow: 0 0 15px #7ab6ff;
+}
+.portal .skip {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #fff8;
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #110f16a6;
+  color: white;
+  font: 600 12px var(--mono);
+  outline-offset: 2px;
+}
+.skip span {
+  font-size: 10px;
+  border: 1px solid #fff9;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+.portal .skip:focus:not(:hover) {
+  outline: none;
+}
+.portal .power {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: 60px;
+}
+@media (max-width: 650px) {
+  .skip span {
+    display: none;
+  }
+  .portal .skip {
+    right: 14px;
+  }
+}
 
 /* Leave the layers beneath the poster eligible for rasterization. */
-.desk-warmup{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.999;pointer-events:none}
-.in-flight .drop{will-change:transform,opacity}
+.desk-warmup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.999;
+  pointer-events: none;
+}
+.in-flight :is(.drop, .date, .location, .actions) {
+  will-change: transform, opacity;
+}

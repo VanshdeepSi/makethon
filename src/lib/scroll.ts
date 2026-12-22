@@ -31,42 +31,83 @@ export function initScroll() {
   reset();
   reduce.addEventListener("change", reset);
   gsap.ticker.add(tick);
-  const main=document.getElementById("smooth-content")!
- const regions=Array.from(main.querySelectorAll<HTMLElement>(":scope > [data-surface]"))
- function snapshot(){return regions.map(el=>el.offsetTop)}
- let starts=snapshot(),width=innerWidth,height=innerHeight,id=0,oldY=scrollY
- // Retain the last geometry from before the viewport changed. Use layout
- // offsets so temporary entrance transforms never influence this anchor.
- function remember(){
-   if(width===innerWidth&&height===innerHeight) oldY=scrollY
- }
- function refresh(){
-   cancelAnimationFrame(id)
-   id=requestAnimationFrame(()=>{
-    const next=snapshot()
-    const moved=width!==innerWidth || Math.abs(height-innerHeight)>125
-    if(moved&&!main.classList.contains("in-flight")){
-      const i=Math.max(0,starts.findLastIndex(v=>v<=oldY+1))
-      const ratio=(oldY-starts[i])/Math.max(1,(starts[i+1]??(starts[i]+regions[i].clientHeight))-starts[i])
-      const top=next[i]+ratio*((next[i+1]??(next[i]+regions[i].clientHeight))-next[i])
-      lenis?.resize()
-      if(lenis)lenis.scrollTo(top,{immediate:true,force:true})
-      else window.scrollTo(0,top)
-    }
-    width=innerWidth;height=innerHeight;starts=next;oldY=scrollY
-    lenis?.resize()
-    ScrollTrigger.refresh()
-   })
- }
- const auditing=new URLSearchParams(location.search).has("motion-audit")
- function report(){main.dataset.triggers=String(ScrollTrigger.getAll().length)}
- if(auditing)ScrollTrigger.addEventListener("refresh",report)
- const layout=new ResizeObserver(refresh)
- layout.observe(main)
- addEventListener("resize",refresh)
- addEventListener("scroll",remember,{passive:true})
+  const main = document.getElementById("smooth-content")!;
+  const regions = Array.from(
+    main.querySelectorAll<HTMLElement>(":scope > [data-surface]"),
+  );
+  const scenes = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) =>
+        entry.target.classList.toggle("in-view", entry.isIntersecting),
+      );
+    },
+    { rootMargin: "60px 0px" },
+  );
+  main
+    .querySelectorAll(".hero,#tracks,.launch")
+    .forEach((scene) => scenes.observe(scene));
+  function snapshot() {
+    return regions.map((el) => el.offsetTop);
+  }
+  let starts = snapshot(),
+    width = innerWidth,
+    height = innerHeight,
+    id = 0,
+    oldY = scrollY;
+  // Retain the last geometry from before the viewport changed. Use layout
+  // offsets so temporary entrance transforms never influence this anchor.
+  function remember() {
+    if (width === innerWidth && height === innerHeight) oldY = scrollY;
+  }
+  function refresh() {
+    cancelAnimationFrame(id);
+    id = requestAnimationFrame(() => {
+      const next = snapshot();
+      const moved =
+        width !== innerWidth || Math.abs(height - innerHeight) > 125;
+      if (moved && !main.classList.contains("in-flight")) {
+        const i = Math.max(
+          0,
+          starts.findLastIndex((v) => v <= oldY + 1),
+        );
+        const ratio =
+          (oldY - starts[i]) /
+          Math.max(
+            1,
+            (starts[i + 1] ?? starts[i] + regions[i].clientHeight) - starts[i],
+          );
+        const top =
+          next[i] +
+          ratio *
+            ((next[i + 1] ?? next[i] + regions[i].clientHeight) - next[i]);
+        lenis?.resize();
+        if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+        else window.scrollTo(0, top);
+      }
+      width = innerWidth;
+      height = innerHeight;
+      starts = next;
+      oldY = scrollY;
+      lenis?.resize();
+      ScrollTrigger.refresh();
+    });
+  }
+  const auditing = new URLSearchParams(location.search).has("motion-audit");
+  function report() {
+    main.dataset.triggers = String(ScrollTrigger.getAll().length);
+  }
+  if (auditing) ScrollTrigger.addEventListener("refresh", report);
+  const layout = new ResizeObserver(refresh);
+  layout.observe(main);
+  addEventListener("resize", refresh);
+  addEventListener("scroll", remember, { passive: true });
   return () => {
-    if(auditing)ScrollTrigger.removeEventListener("refresh",report);layout.disconnect();cancelAnimationFrame(id);removeEventListener("resize",refresh);removeEventListener("scroll",remember)
+    scenes.disconnect();
+    if (auditing) ScrollTrigger.removeEventListener("refresh", report);
+    layout.disconnect();
+    cancelAnimationFrame(id);
+    removeEventListener("resize", refresh);
+    removeEventListener("scroll", remember);
     gsap.ticker.remove(tick);
     reduce.removeEventListener("change", reset);
     lenis?.destroy();
@@ -85,25 +126,37 @@ export function lock() {
     }
   };
 }
+export function scrubPage(fraction: number) {
+  if (locks) return;
+  const top = fraction * (document.documentElement.scrollHeight - innerHeight);
+  if (lenis) lenis.scrollTo(top, { immediate: true });
+  else window.scrollTo(0, top);
+}
 export function go(name: string, done?: () => void) {
   const el = document.getElementById(anchor(name))!;
-  if (lenis && !lenis.isStopped && Math.abs(el.getBoundingClientRect().top) > 1)
-    lenis.scrollTo(el, { duration: 0.95, onComplete: () => done?.() });
+  // Closing a modal can restore native scroll before Lenis sees that position.
+  const top = el.getBoundingClientRect().top + scrollY;
+  if (lenis && !lenis.isStopped && Math.abs(top - scrollY) > 1)
+    lenis.scrollTo(top, { duration: 0.95, onComplete: () => done?.() });
   else {
-    window.scrollTo(0, el.getBoundingClientRect().top + scrollY);
+    window.scrollTo(0, top);
     done?.();
   }
 }
 export function useMotion(
   ref: RefObject<HTMLElement | null>,
-  setup: (compact:boolean) => void,
+  setup: (compact: boolean) => void | (() => void),
 ) {
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add(
-      {motion:"(prefers-reduced-motion: no-preference)",compact:"(max-width: 1023px)",phone:"(max-width: 639px)"},
+      {
+        motion: "(prefers-reduced-motion: no-preference)",
+        compact: "(max-width: 1023px)",
+        phone: "(max-width: 639px)",
+      },
       (ctx) => {
-        if(ctx.conditions?.motion)setup(!!ctx.conditions.compact);
+        if (ctx.conditions?.motion) return setup(!!ctx.conditions.compact);
       },
       ref,
     );

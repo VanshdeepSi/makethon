@@ -20,8 +20,7 @@ export default function BlueprintCanvas({
 }: {
   burst: RefObject<Burst>;
 }) {
-  const ref = useRef<HTMLCanvasElement>(null),
-    coords = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!,
       particles: Particle[] = [];
@@ -30,15 +29,31 @@ export default function BlueprintCanvas({
       y = -200,
       last = 0;
     function move(e: PointerEvent) {
-      if (scrollY > canvas.clientHeight) return;
+      if (
+        reduce.matches ||
+        canvas.closest("[inert]") ||
+        scrollY > canvas.clientHeight
+      )
+        return;
       dirty = true;
+      const cy = e.clientY - canvas.getBoundingClientRect().top;
+      if (
+        x >= 0 &&
+        Math.hypot(x - e.clientX, y - cy) > 8 &&
+        e.pointerType === "mouse"
+      ) {
+        particles.push({
+          x,
+          y,
+          vx: Math.random() - 0.5,
+          vy: -0.5,
+          color: Math.random() > 0.45 ? "#1f3df0" : "#ffd500",
+          born: performance.now(),
+          life: 280,
+        });
+      }
       x = e.clientX;
-      y = e.clientY - canvas.getBoundingClientRect().top;
-      coords.current!.textContent =
-        "X: " +
-        String(Math.round(x)).padStart(4, "0") +
-        " // Y: " +
-        String(Math.round(y)).padStart(4, "0");
+      y = cy;
     }
     burst.current = (cx, cy, colors, count) => {
       if (reduce.matches) return;
@@ -64,11 +79,12 @@ export default function BlueprintCanvas({
         dirty = false;
         const dt = Math.min(2, (t - last) / 16.67);
         last = t;
-        for (let i = 0; i < w; i += 80)
-          for (let j = 0; j < h; j += 80) {
-            const a = Math.max(0, 1 - Math.hypot(x - i, y - j) / 180);
-            ctx.fillStyle = "rgba(255,255,255," + (0.34 + 0.65 * a) + ")";
-            const r = 3 + Math.round(a * 6);
+        for (let i = 0; i < w; i += 40)
+          for (let j = 0; j < h; j += 40) {
+            const a = 1 - Math.hypot(x - i, y - j) / 130;
+            if (a <= 0) continue;
+            ctx.fillStyle = "rgba(31,61,240," + 0.55 * a + ")";
+            const r = 2 + Math.round(a * 6);
             ctx.fillRect(i - r, j, 2 * r + 1, 1);
             ctx.fillRect(i, j - r, 1, 2 * r + 1);
           }
@@ -82,7 +98,9 @@ export default function BlueprintCanvas({
           p.y += p.vy * dt;
           p.vy += dt * 0.26;
           ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, 7, 7);
+          const size =
+            p.life === 280 ? Math.ceil(6 * (1 - (t - p.born) / p.life)) : 7;
+          ctx.fillRect(p.x, p.y, size, size);
         }
       },
       () => dirty || particles.length > 0,
@@ -93,14 +111,10 @@ export default function BlueprintCanvas({
     };
   }, [burst]);
   return (
-    <>
-      <canvas
-        ref={ref}
-        className="absolute inset-0 w-full h-full pointer-events-none z-10"
-      />
-      <small className="coordinates" ref={coords}>
-        X: 0000 // Y: 0000
-      </small>
-    </>
+    <canvas
+      aria-hidden="true"
+      ref={ref}
+      className="absolute inset-0 w-full h-full pointer-events-none z-10"
+    />
   );
 }

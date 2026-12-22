@@ -6,13 +6,63 @@ import { contact } from "../../lib/event";
 import { Emblem } from "../layout/Navbar";
 export default function SponsorsSection() {
   const ref = useRef<HTMLElement>(null);
-  useMotion(ref, () => {
-    gsap.timeline({scrollTrigger:{trigger:".matrix",start:"top 90%",end:"top 43%",scrub:.12}})
- .from(".matrix",{clipPath:"inset(0 100% 0 0)",duration:.55})
- .from(".matrix a > *",{clipPath:"inset(50% 0)",stagger:.08,duration:.32,ease:"power2.out"},.33);
+  useMotion(ref, (compact) => {
+    gsap.from(".tile-wave i", {
+      scaleY: 0.01,
+      transformOrigin: "bottom",
+      stagger: { amount: 0.48, from: "center" },
+      ease: "steps(5)",
+      duration: 0.54,
+      scrollTrigger: {
+        trigger: ref.current,
+        start: "top 95%",
+        end: "top 42%",
+        scrub: 0.18,
+      },
+    });
+    gsap.from(".matrix a", {
+      y: compact ? 36 : 65,
+      rotationX: -70,
+      transformPerspective: 540,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".matrix",
+        start: "top 92%",
+        end: "top 35%",
+        scrub: 0.14,
+      },
+    });
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: ".matrix",
+          start: "top 90%",
+          end: "top 43%",
+          scrub: 0.12,
+        },
+      })
+      .from(".matrix", { clipPath: "inset(0 100% 0 0)", duration: 0.55 })
+      .from(
+        ".matrix a > *",
+        {
+          clipPath: "inset(50% 0)",
+          stagger: 0.08,
+          duration: 0.32,
+          ease: "power2.out",
+        },
+        0.33,
+      );
   });
   return (
     <section id="sponsors" ref={ref} data-surface="dark" className="midnight">
+      <div className="tile-wave" aria-hidden="true">
+        {Array.from({ length: 40 }, (_, i) => (
+          <i
+            key={i}
+            style={{ height: 17 + ((i * i * 13 + i * 19) % 37) * 2 + "%" }}
+          />
+        ))}
+      </div>
       <div className="wrap">
         <h2>Sponsors & partners</h2>
         <div className="matrix">

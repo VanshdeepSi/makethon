@@ -2,27 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Measure the display while the app loads, before the intro needs a source.
+      window.introFrames = [];
+      requestAnimationFrame(function sample(now) {
+        if (window.introFrames.push(now) < 7) requestAnimationFrame(sample);
+      });
+    </script>
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#1644F5" />
+    <meta name="theme-color" content="#f4f5f9" />
     <meta
       name="description"
       content="Join MLSC TIET for MAKEATHON 9.0, a 36-hour hackathon in Patiala on 30–31 January 2027."
     />
     <link rel="preload" href="/mlsc.webp" as="image" />
-<link rel="preload" href="/mlh.svg" as="image" />
-<link rel="preload" as="image" href="/loader/desk-desktop-poster.webp" media="(orientation:landscape)" />
-<link rel="preload" as="image" href="/loader/desk-mobile-poster.webp" media="(orientation:portrait)" />
-<style>html{background:#1d1712}#root:empty{position:fixed;inset:0;background:center/cover url("/loader/desk-desktop-poster.webp")}@media (orientation:portrait){#root:empty{background-image:url("/loader/desk-mobile-poster.webp")}}</style>
-<title>MAKEATHON 9.0 — MLSC TIET × MLH</title>
+    <link rel="preload" href="/mlh.svg" as="image" />
     <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='28' height='28' rx='5'/%3E%3Crect x='1' y='1' width='27' height='27' rx='5' stroke='black' stroke-width='2' fill='white'/%3E%3Cpath fill='%231644F5' fill-rule='evenodd' d='M7 5H22V23H10V19H17V16H7ZM12 9V12H17V9Z'/%3E%3C/svg%3E"
+      rel="preload"
+      as="image"
+      href="/loader/desk-desktop-poster.webp"
+      media="(orientation:landscape)"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="/loader/desk-mobile-poster.webp"
+      media="(orientation:portrait)"
+    />
+    <style>
+      html {
+        background: #1d1712;
+      }
+      #root:empty {
+        position: fixed;
+        inset: 0;
+        background: center/cover url("/loader/desk-desktop-poster.webp");
+      }
+      @media (orientation: portrait) {
+        #root:empty {
+          background-image: url("/loader/desk-mobile-poster.webp");
+        }
+      }
+    </style>
+    <title>MAKEATHON 9.0 — MLSC TIET × MLH</title>
+    <link rel="icon" href="/smile.svg" type="image/svg+xml" />
   </head>
-  <body style="margin: 0; background: #1644f5">
+  <body style="margin: 0; background: #f4f5f9">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

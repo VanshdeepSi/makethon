@@ -32,17 +32,17 @@ export default function Navbar({
       ...document.querySelectorAll<HTMLElement>("main > [data-surface]"),
     ];
     function update(st: ScrollTrigger) {
-      meter.style.transform = "scaleX(" + st.progress + ")";
+      meter.style.clipPath = "inset(0 " + (1 - st.progress) * 100 + "% 0 0)";
       const active =
         regions.findLast((e) => e.getBoundingClientRect().top <= 80) ??
         regions[0];
       el.dataset.theme = active.dataset.surface;
-      links.forEach((a) =>
-        a.toggleAttribute(
-          "aria-current",
-          a.getAttribute("href") === "#" + active.id,
-        ),
-      );
+      links.forEach((a) => {
+        if (a.getAttribute("href") === "#" + active.id) {
+          if (!a.hasAttribute("aria-current"))
+            a.setAttribute("aria-current", "location");
+        } else a.removeAttribute("aria-current");
+      });
     }
     const st = ScrollTrigger.create({
       start: 0,
@@ -110,18 +110,20 @@ export default function Navbar({
   );
   return (
     <header ref={header} className="fixed top-0 inset-x-0 z-50" inert={intro}>
-      <i />
-      <button
-        className="brand"
-        onClick={() => go("Hero")}
-        aria-label="MAKEATHON 9.0 home"
-      >
-        <Emblem />
-        MAKEATHON <b>9.0</b>
-      </button>
+      <i aria-hidden="true" />
+      <div className="identity">
+        <button
+          className="brand"
+          onClick={() => go("Hero")}
+          aria-label="MAKEATHON 9.0 home"
+        >
+          <Emblem />
+          <span>MAKEATHON 9.0</span>
+        </button>
+        {!menu && controls}
+      </div>
       {links}
       <div className="toolbar">
-        {!menu && controls}
         <button className="switch" onClick={register}>
           REGISTER
         </button>

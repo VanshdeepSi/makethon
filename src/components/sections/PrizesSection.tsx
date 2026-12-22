@@ -138,7 +138,7 @@ export default function PrizesSection() {
   return (
     <section id="prizes" className="midnight" data-surface="dark" ref={ref}>
       <div className="wrap">
-        <small>HIGH SCORE VAULT　//　PROVISIONAL BREAKDOWN</small>
+        <small>PRIZE POOL　//　PROVISIONAL BREAKDOWN</small>
         <h2>₹5L+ in prizes</h2>
         <div className="prize-layout">
           <Trophy />

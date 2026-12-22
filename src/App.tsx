@@ -1,24 +1,22 @@
 import { useCallback, useLayoutEffect, useState } from "react";
 import { initScroll, go, lock } from "./lib/scroll";
 import Navbar from "./components/layout/Navbar";
+import ScrollDisk from "./components/navigation/ScrollDisk";
 import Footer from "./components/layout/Footer";
-import {
-  PacManDesktopRail,
-  PacManMobileDock,
-} from "./components/navigation/PacManScroller";
 import DeskPortalLoader from "./components/loader/DeskPortalLoader";
 import HeroSection from "./components/hero/HeroSection";
 import AboutSection from "./components/sections/AboutSection";
 import TracksSection from "./components/sections/TracksSection";
+import FileTransfer from "./components/transitions/FileTransfer";
+import Launch from "./components/transitions/Launch";
 import PrizesSection from "./components/sections/PrizesSection";
 import ScheduleSection from "./components/sections/ScheduleSection";
 import SponsorsSection from "./components/sections/SponsorsSection";
 import FaqSection from "./components/sections/FaqSection";
-import PacManWipe from "./components/transitions/PacManWipe";
-import GhostChaseDivider from "./components/transitions/GhostChaseDivider";
 import HackerPassModal from "./components/modals/HackerPassModal";
 export default function App() {
-  const [intro, setIntro] = useState(true), [modal, setModal] = useState(false);
+  const [intro, setIntro] = useState(true),
+    [passTrack, setPassTrack] = useState<string | null>(null);
   useLayoutEffect(initScroll, []);
   useLayoutEffect(() => {
     if (intro) {
@@ -26,26 +24,21 @@ export default function App() {
       return lock();
     }
   }, [intro]);
-  const finish = useCallback(() => { setIntro(false);
-  }, []);
+  const finish = useCallback(() => setIntro(false), []);
   function replay() {
-    go("Hero", () => {
-      
-      setIntro(true);
-    });
+    go("Hero", () => setIntro(true));
   }
-  const register = () => setModal(true);
+  const register = () => setPassTrack("");
   return (
     <>
       <Navbar {...{ register, replay, intro }} />
-      <PacManDesktopRail />
-      <PacManMobileDock />
+      <ScrollDisk intro={intro} />
       <main id="smooth-content" inert={intro}>
         <HeroSection {...{ register }} />
-        <PacManWipe />
         <AboutSection />
-        <TracksSection />
-        <GhostChaseDivider />
+        <FileTransfer />
+        <TracksSection register={setPassTrack} />
+        <Launch />
         <PrizesSection />
         <ScheduleSection />
         <SponsorsSection />
@@ -53,7 +46,9 @@ export default function App() {
         <Footer {...{ register, replay }} />
       </main>
       {intro && <DeskPortalLoader complete={finish} />}
-      {modal && <HackerPassModal close={() => setModal(false)} />}
+      {passTrack !== null && (
+        <HackerPassModal track={passTrack} close={() => setPassTrack(null)} />
+      )}
     </>
   );
 }

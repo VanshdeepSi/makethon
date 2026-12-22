@@ -7,10 +7,10 @@ type Details = { name: string; college: string; track: string; github: string };
 function draw(canvas: HTMLCanvasElement, details: Details, id: string) {
   const { name, college, track, github } = details;
   const ctx = canvas.getContext("2d")!;
-  const blue = "#1644F5",
-    black = "#09090B",
+  const blue = "#1f3df0",
+    black = "#020205",
     white = "#ffffff",
-    gold = "#FFC627";
+    gold = "#ffd500";
   function rect(color: string, x: number, y: number, w: number, h: number) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -37,6 +37,9 @@ function draw(canvas: HTMLCanvasElement, details: Details, id: string) {
   ctx.strokeStyle = white;
   ctx.lineWidth = 3;
   ctx.strokeRect(38, 38, 1524, 884);
+  for (let x = 40; x < 1560; x += 20) {
+    rect(x % 40 ? white : "#0b1030", x, 40, 20, 18);
+  }
   rect(black, 90, 96, 158, 158);
   rect(white, 80, 84, 156, 156);
   label("9", 115, 210, 84, blue, "Press Start 2P");
@@ -79,14 +82,14 @@ function draw(canvas: HTMLCanvasElement, details: Details, id: string) {
           unit,
         );
 }
-export default function HackerPassModal({ close }: { close: () => void }) {
+export default function HackerPassModal({ close, track }: { close: () => void; track: string }) {
   const dialog = useRef<HTMLDialogElement>(null),
     preview = useRef<HTMLCanvasElement>(null);
   const [details, set] = useState<Details>({
     name: "",
     college: "",
     github: "",
-    track: tracks[0].name,
+    track: track || tracks[0].name,
   });
   const [id] = useState(
     () =>

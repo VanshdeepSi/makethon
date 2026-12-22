@@ -37,6 +37,7 @@ function monitor() {
         sample.events.push([type, performance.now(), video.currentTime]);
         if (target || type !== "loadstart") return;
         target = video;
+        sample.source = video.currentSrc;
         const track = (time, meta) => {
           const quality = video.getVideoPlaybackQuality();
           sample.decoded.push([
@@ -105,7 +106,15 @@ try {
     for (const mode of ["cold", "warm"]) {
       if (mode === "cold") await page.goto(url);
       else await page.reload();
-      await page.waitForTimeout(5500);
+      await page
+        .locator(".portal")
+        .waitFor({ state: "detached", timeout: 7500 });
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
       const result = await page.evaluate(() => window.playbackStats);
       await writeFile(
         new URL(
@@ -153,6 +162,7 @@ try {
         JSON.stringify({
           width,
           mode,
+          source: result.source,
           events,
           first,
           last,

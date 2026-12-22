@@ -48,3 +48,4 @@ for (const [i, file] of paths.entries()) {
     throw Error("Invalid output " + file);
   console.log(file, format, streams[0], { poster });
 }
+await import("./compact-media.mjs");
