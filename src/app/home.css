@@ -65,7 +65,7 @@
 .reward-display img { display: block; image-rendering: pixelated; object-fit: contain; width: 100%; height: clamp(115px,12vw,180px); background: #1d203d; border-bottom: 4px solid #48536e; }
 .reward-display > div { padding: 14px 18px 22px; }
 .reward-display h2 { font-size: 15px; }
-.reward-display strong { display: block; font: 400 clamp(26px,3.5vw,48px)/1.6 var(--font-pixel); color: #ffda7a; text-shadow: 0 3px #8a5538; }
+.reward-display strong { display: block; font: 400 clamp(26px,3.5vw,48px)/1.6 var(--font-rupee),var(--font-pixel); color: #ffda7a; text-shadow: 0 3px #8a5538; }
 .reward-list ul { padding: 0; list-style: none; margin-block: 10px 16px; }
 .reward-list li a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 2px dashed #515b78; color: #e4e8f8; text-decoration: none; }
 .reward-list small { display: block; line-height: 1.1; }

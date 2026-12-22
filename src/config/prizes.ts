@@ -37,7 +37,14 @@ const cashAwards = [
   { place: 3, title: "Second runner-up", amount: 20_000 },
 ] as const;
 
-export const cashPool = rupees(cashAwards.reduce((total, award) => total + award.amount, 0));
+const specialAwards = [
+  { title: "Innovation Award", amount: 10_000 },
+  { title: "Best Hack Award", amount: 10_000 },
+];
+
+export const cashPool = rupees(
+  [...cashAwards, ...specialAwards].reduce((total, award) => total + award.amount, 0),
+);
 
 export const prizeGroups: PrizeGroup[] = [
   {
@@ -48,6 +55,7 @@ export const prizeGroups: PrizeGroup[] = [
     logo: "/brand/mlsc-logo.png",
     tagline: "Cash prizes, open to every team, whatever you build.",
     podium: cashAwards.map(({ place, title, amount }) => ({ place, title, display: rupees(amount) })),
+    awards: specialAwards.map(({ title, amount }) => ({ title, reward: rupees(amount) })),
   },
   {
     id: "adaption",

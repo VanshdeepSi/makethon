@@ -40,7 +40,7 @@
 .vault-marquee { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #262743; border: 4px solid #717899; box-shadow: 5px 5px #101223; }
 .vault-marquee > div { padding: clamp(20px,4vw,56px); }
 .vault-marquee h1 { font-size: clamp(20px,2.6vw,38px); }
-.vault-total { display: block; font: 400 clamp(28px,4.5vw,66px)/1.5 var(--font-pixel); color: #ffdb76; text-shadow: 0 4px #965a42; margin-top: 12px; }
+.vault-total { display: block; font: 400 clamp(28px,4.5vw,66px)/1.5 var(--font-rupee),var(--font-pixel); color: #ffdb76; text-shadow: 0 4px #965a42; margin-top: 12px; }
 .vault-marquee img,.expo-banner img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 .award-index { display: grid; grid-template-columns: repeat(4,1fr); background: #111526; gap: 3px; margin: 10px 0 32px; }
 .award-index a { padding: 9px 15px; background: #323c57; text-decoration: none; display: flex; justify-content: space-between; gap: 5px; flex-wrap: wrap; color: #ffe199; }
@@ -62,7 +62,7 @@
 .medal-stage li:last-child img { filter: sepia(.6) brightness(.8); }
 .medal-stage img { height: 48px; margin-bottom: 6px; }
 .medal-stage li:first-child img { height: 68px; width: 68px; }
-.medal-stage strong { width: 100%; display: grid; align-content: start; margin-top: 10px; padding-top: 12px; min-height: 58px; background: #414b65; border-top: 5px solid currentColor; font: 400 clamp(13px,2vw,24px)/1.3 var(--font-pixel); }
+.medal-stage strong { width: 100%; display: grid; align-content: start; margin-top: 10px; padding-top: 12px; min-height: 58px; background: #414b65; border-top: 5px solid currentColor; font: 400 clamp(13px,2vw,24px)/1.3 var(--font-rupee),var(--font-pixel); }
 .medal-stage li:first-child strong { min-height: 78px; background: #584849; }
 .medal-stage li:last-child strong { min-height: 48px; background: #504149; }
 .award-case .prize-ledger { margin-block: 16px; }
