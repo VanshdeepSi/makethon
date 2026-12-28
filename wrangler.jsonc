@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mkconcept",
+  "name": "makethon",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": [
@@ -10,11 +10,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "mkconcept",
-      "database_id": "9d57d730-aaac-4ac5-9ff1-1509673cb571"
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
     }
-  ]
+  }
 }
