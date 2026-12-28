@@ -21,7 +21,7 @@ export default function Contact() {
             <a href={`mailto:${event.email}`}>{event.email}</a>
           </section>
           <section className="contact-address">
-            <Image src="/brand/mlsc-logo.png" alt="" width={68} height={59} />
+            <Image src="/brand/mlsc-logo.png" alt="" width={68} height={59} style={{ height: "auto" }} />
             <h2>Campus address</h2>
             <address><strong>{campus.name}</strong><br />{campus.address}, India</address>
             <ReachButton />

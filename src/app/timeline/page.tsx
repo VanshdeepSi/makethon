@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./timeline.css";
 import { event } from "@/config/event";
-import { timeline } from "@/config/timeline";
+import { WindingTimeline } from "@/components/arcade/WindingTimeline";
+import { TimelineStagesNav } from "@/components/arcade/TimelineStagesNav";
 
 export const metadata: Metadata = {
   title: "Timeline",
@@ -13,31 +14,18 @@ export default function Timeline() {
     <article className="game-room timeline-room">
       <div className="wrap">
         <header className="timeline-heading">
+          <p className="pixel-label vault-kicker">24-hour run · 30–31 Jan 2027</p>
           <h1>Timeline</h1>
-          <p>Four levels, from check-in to the closing ceremony.</p>
+          <p>Four levels, from check-in to the closing ceremony. Click any level to jump straight to it.</p>
         </header>
-        <ol className="level-map">
-          {timeline.map((stage, i) => (
-            <li key={stage.id} className={`level level-${stage.id}`}>
-              <div className="level-sky" aria-hidden="true"><i /></div>
-              <header>
-                <p className="pixel-label">Level {i + 1} · {stage.day}</p>
-                <h2>{stage.name}</h2>
-              </header>
-              <ol className="level-log">
-                {stage.entries.map(entry => (
-                  <li key={entry.time} className={entry.key ? "log-key" : undefined}>
-                    <span className="log-time">{entry.time}</span>
-                    <strong>{entry.title}</strong>
-                    {entry.note && <small>{entry.note}</small>}
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ))}
-        </ol>
-        <p className="room-fine">Meals are at the designated mess; everything else is in the hack space. Timings can change before the event.</p>
+
+        <TimelineStagesNav />
+
+        <p className="room-fine">
+          Meals are at the designated mess; everything else is in the hack space. Timings can change before the event.
+        </p>
       </div>
+      <WindingTimeline />
     </article>
   );
 }

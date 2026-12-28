@@ -3,17 +3,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { RotateCcw, Menu, X } from "lucide-react";
 import { event } from "@/config/event";
 import { MlhTrustBadge } from "./MlhTrustBadge";
+import { PacManCorridor } from "./arcade/PacManCorridor";
+import { useArcade } from "./arcade/ArcadeContext";
 
 const destinations = [
-  { name: "Home", href: "/" },
-  { name: "Tracks", href: "/tracks" },
-  { name: "Timeline", href: "/timeline" },
-  { name: "Prizes", href: "/prizes" },
-  { name: "Sponsors", href: "/sponsors" },
-  { name: "Travel", href: "/reach" },
+  { name: "Home", href: "/", sectionId: "hero-section" },
+  { name: "Tracks", href: "/tracks", sectionId: "tracks" },
+  { name: "Timeline", href: "/timeline", sectionId: "schedule" },
+  { name: "Prizes", href: "/prizes", sectionId: "prizes" },
+  { name: "Sponsors", href: "/sponsors", sectionId: "sponsors" },
+  { name: "Travel", href: "/reach", sectionId: "travel" },
 ] as const;
 
 export function SiteHeader() {
@@ -21,49 +24,70 @@ export function SiteHeader() {
   const dialog = useRef<HTMLDialogElement>(null);
   const mast = useRef<HTMLElement>(null);
   const requestedPath = useRef<string | null>(null);
+  const [activeHomeSection, setActiveHomeSection] = useState("hero-section");
+  const { intro, replayIntro } = useArcade();
+
   useLayoutEffect(() => {
     if (requestedPath.current === pathname) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       requestedPath.current = null;
     }
   }, [pathname]);
-  const progress = useRef<HTMLSpanElement>(null);
+
   useEffect(() => {
     let frame = 0;
-    let length = 0;
     function measure() {
       const y = window.scrollY;
       mast.current?.toggleAttribute("data-scrolled", y > 12);
       mast.current?.toggleAttribute("data-compact-badge", y > 80);
-      const fraction = length > 0 ? Math.min(1, Math.max(0, y / length)) : 0;
-      if (progress.current) progress.current.style.transform = `scaleX(${fraction})`;
+
+      if (pathname === "/") {
+        const markers: [string, string][] = [
+          ["hero-section", "hero-section"],
+          ["about", "hero-section"],
+          ["tracks", "tracks"],
+          ["prizes", "prizes"],
+          ["schedule", "schedule"],
+          ["apply", ""],
+          ["faq", ""],
+          ["finish", ""],
+        ];
+        let current = "hero-section";
+        for (const [id, navKey] of markers) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 180) current = navKey;
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          current = "";
+        }
+        setActiveHomeSection(current);
+      }
       frame = 0;
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
     }
-    function updateLength() {
-      length = document.documentElement.scrollHeight - window.innerHeight;
-      schedule();
-    }
-    const resize = new ResizeObserver(updateLength);
-    resize.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", updateLength);
-    updateLength();
+    measure();
     return () => {
-      resize.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", updateLength);
     };
   }, [pathname]);
 
-  function entry(item: typeof destinations[number], extended = false) {
+  function isActive(item: (typeof destinations)[number]) {
+    if (pathname === "/") return activeHomeSection === item.sectionId;
+    return pathname === item.href;
+  }
+
+  function entry(item: (typeof destinations)[number]) {
     return (
-      <Link key={item.href} href={item.href} className={extended ? "dock-extended" : undefined}
-        aria-current={pathname === item.href ? "page" : undefined} scroll={false}
-        onNavigate={navigation => {
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={isActive(item) ? "page" : undefined}
+        scroll={false}
+        onNavigate={(navigation) => {
           dialog.current?.close();
           if (pathname !== item.href) {
             requestedPath.current = item.href;
@@ -73,50 +97,139 @@ export function SiteHeader() {
             navigation.preventDefault();
             const oldURL = window.location.href;
             window.history.pushState(null, "", item.href);
-            window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }));
+            window.dispatchEvent(
+              new HashChangeEvent("hashchange", {
+                oldURL,
+                newURL: window.location.href,
+              }),
+            );
           }
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }}>
+          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        }}
+      >
         {item.name}
       </Link>
     );
   }
+
   return (
-    <header className="site-mast" ref={mast}>
-      <div className="mast-row wrap">
-        <Link className="mast-brand" href="/" aria-label={`${event.name} home, hosted by ${event.host}`}>
-          <Image src="/brand/mlsc-logo.png" width={56} height={49} alt="" />
-          <span className="mast-full">{event.host}<small>{pathname === "/" ? "presents" : event.name}</small></span>
-          <span className="mast-short">{event.hostShort}<small>{event.name}</small></span>
-        </Link>
-        <nav className="event-dock" aria-label="Main navigation">
-          {destinations.map((item, i) => entry(item, i > 2))}
-          <button className="dock-menu" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-controls="site-menu">
-            Menu
-          </button>
-          <a className="dock-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer">Apply</a>
+    <header className="site-mast arcade-nav" ref={mast} inert={intro || undefined}>
+      <PacManCorridor />
+      <div className="arcade-nav-row">
+        <div className="arcade-nav-left">
+          <Link
+            className="arcade-brand"
+            href="/"
+            aria-label={`${event.name} home, hosted by ${event.host}`}
+            scroll={false}
+            onNavigate={() => {
+              if (pathname === "/") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              } else {
+                requestedPath.current = "/";
+              }
+            }}
+          >
+            <Image
+              src="/brand/mlsc-logo.png"
+              width={36}
+              height={32}
+              style={{ height: "auto" }}
+              alt=""
+            />
+            <span className="brand-lockup">
+              <strong className="brand-org">
+                MLSC<span className="brand-org-ext"> TIET</span>
+              </strong>
+              <small className="brand-presents">PRESENTS</small>
+            </span>
+          </Link>
+          <span className="nav-brand-divider" aria-hidden="true" />
+        </div>
+
+        <nav className="arcade-nav-links" aria-label="Main navigation">
+          {destinations.map((item) => entry(item))}
         </nav>
+
+        <div className="arcade-nav-right">
+          <a
+            className="arcade-apply-btn"
+            href={event.devfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            APPLY
+          </a>
+          <button
+            type="button"
+            className="arcade-menu-btn"
+            onClick={() => dialog.current?.showModal()}
+            aria-haspopup="dialog"
+            aria-controls="site-menu"
+            aria-label="Open menu"
+          >
+            <Menu size={22} />
+          </button>
+        </div>
       </div>
-      <dialog ref={dialog} id="site-menu" className="site-menu" aria-labelledby="menu-title"
-        onClick={e => {
+
+      <dialog
+        ref={dialog}
+        id="site-menu"
+        className="site-menu arcade-drawer"
+        aria-labelledby="menu-title"
+        onClick={(e) => {
           if (e.target !== e.currentTarget) return;
           const box = e.currentTarget.getBoundingClientRect();
-          if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) {
+          if (
+            e.clientX < box.left ||
+            e.clientX > box.right ||
+            e.clientY < box.top ||
+            e.clientY > box.bottom
+          ) {
             e.currentTarget.close();
           }
-        }}>
+        }}
+      >
         <div className="menu-heading">
-          <h2 id="menu-title">Menu</h2>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close menu">Close</button>
+          <h2 id="menu-title">MAKEATHON 9.0</h2>
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            aria-label="Close menu"
+          >
+            <X size={22} />
+          </button>
         </div>
         <nav aria-label="More destinations">
-          {destinations.map(item => entry(item))}
-          <Link href="/#about" onClick={() => dialog.current?.close()}>About the event</Link>
+          {destinations.map((item) => entry(item))}
+          <Link href="/#about" onClick={() => dialog.current?.close()}>
+            About the event
+          </Link>
         </nav>
-        <a className="menu-apply" href={event.devfolioUrl} target="_blank" rel="noreferrer"
-          onClick={() => dialog.current?.close()}>Apply on Devfolio</a>
+        <div className="menu-arcade-row is-single">
+          <button
+            type="button"
+            className="menu-replay-btn"
+            onClick={() => {
+              dialog.current?.close();
+              replayIntro();
+            }}
+          >
+            <RotateCcw size={15} />
+            <span>Replay 3D intro</span>
+          </button>
+        </div>
+        <a
+          className="menu-apply"
+          href={event.devfolioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => dialog.current?.close()}
+        >
+          Apply on Devfolio
+        </a>
       </dialog>
-      <span className="reading-progress" ref={progress} aria-hidden="true" />
       <MlhTrustBadge />
     </header>
   );

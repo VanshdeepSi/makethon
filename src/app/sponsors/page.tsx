@@ -2,7 +2,8 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { event } from "@/config/event";
 import { ThaparLink } from "@/components/ThaparLink";
-import { audience, currentSponsors, pastSpeakers, socialReach } from "@/config/sponsors";
+import { SponsorsTelemetry } from "@/components/arcade/SponsorsTelemetry";
+import { currentSponsors, pastSpeakers } from "@/config/sponsors";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -12,7 +13,6 @@ export const metadata: Metadata = {
 const mailto = (subject: string) =>
   `mailto:${event.sponsorEmail}?subject=${encodeURIComponent(subject)}`;
 
-// Past sponsors of MLSC events, as listed on mlsctiet.com.
 const pastSponsors = [
   ["GitHub", "github.svg", "https://github.com"],
   ["Postman", "postman.svg", "https://www.postman.com"],
@@ -32,45 +32,108 @@ const pastSponsors = [
   ["Tim Hortons", "tim-hortons.svg", "https://www.timhortons.com"],
 ] as const;
 
+function tierAccent(tier: string) {
+  const t = tier.toLowerCase();
+  if (t.includes("power")) return "cab-gold";
+  if (t.includes("event")) return "cab-cyan";
+  if (t.includes("platform")) return "cab-cobalt";
+  if (t.includes("hydration")) return "cab-mint";
+  if (t.includes("media")) return "cab-pink";
+  return "cab-violet";
+}
+
 export default function Sponsors() {
   const contact = mailto(`Sponsoring ${event.name}`);
   return (
     <article className="game-room expo-room">
-      <header className="expo-sky">
+      <header className="expo-sky sp-expo-hero">
         <div className="wrap expo-banner">
-          <div><h1>Sponsor arcade</h1><p>Meet the partners behind {event.name}.</p>
-            <a href={contact}>Sponsor the event ↗</a></div>
-          <Image src="/pixel/rooms/expo.png" width={360} height={116} alt="" unoptimized />
+          <div>
+            <p className="pixel-label vault-kicker">Arcade Row · Partners</p>
+            <h1>Sponsor arcade</h1>
+            <p>Meet the partners behind {event.name}.</p>
+            <a href={contact} className="drive-switch sp-cta-btn">
+              Sponsor the event ↗
+            </a>
+          </div>
+          <div className="sp-expo-art">
+            <Image src="/pixel/rooms/expo.png" width={360} height={116} alt="" unoptimized />
+            <span className="sp-glow-a" aria-hidden="true" />
+            <span className="sp-glow-b" aria-hidden="true" />
+          </div>
         </div>
       </header>
+
       <div className="wrap">
-        <section aria-label="Current sponsors" className="booth-street">
-          {currentSponsors.flatMap(({ tier, sponsors }) => sponsors.map(s => (
-            <a className="expo-booth" key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
-              <span className="booth-sign">{tier}</span>
-              <span className="booth-window"><Image src={s.logo} alt={s.name} width={170} height={62} unoptimized /></span>
-              <span className="booth-counter" aria-hidden="true">{s.name} ↗</span>
-            </a>
-          )))}
+        <section aria-label="Current sponsors" className="booth-street sp-cabinets">
+          {currentSponsors.flatMap(({ tier, sponsors }) =>
+            sponsors.map((s) => (
+              <a
+                className={`expo-booth sp-cabinet ${tierAccent(tier)}`}
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="booth-sign">{tier}</span>
+                <span className="booth-window">
+                  <Image src={s.logo} alt={s.name} width={170} height={62} unoptimized />
+                </span>
+                <span className="booth-counter" aria-hidden="true">
+                  {s.name} ↗
+                </span>
+              </a>
+            )),
+          )}
         </section>
-        <section className="expo-program">
-          <header><h2>Inside Makeathon</h2><p>{event.host} brings student developers and designers to <ThaparLink />, {event.city}, on {event.dateLabel} for {event.durationLabel} of workshops, mentorship and overnight building in teams of 2 to 4.</p></header>
-          <div><h3>The audience</h3><dl className="expo-stats">{audience.map(([value,label]) =>
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-            <p>Across engineering, management and science at TIET.</p>
-            <h3>Our social media community</h3>
-            <ul className="expo-socials">{socialReach.map(s => <li key={s.id}><a href={s.href}>{s.name} · {s.reach} ↗</a></li>)}</ul>
+
+        <section className="expo-program sp-program-grid">
+          <header>
+            <p className="pixel-label vault-kicker">Host briefing</p>
+            <h2>Inside Makeathon</h2>
+            <p>
+              {event.host} brings student developers and designers to <ThaparLink />,{" "}
+              {event.city}, on {event.dateLabel} for {event.durationLabel} of workshops,
+              mentorship and overnight building in teams of 2 to 4.
+            </p>
+          </header>
+          <SponsorsTelemetry />
+        </section>
+
+        <section className="expo-archive">
+          <h2>From past MLSC events</h2>
+          <div className="sp-past-marquee" aria-label="Past sponsors">
+            <p className="pixel-label">Past sponsors</p>
+            <ul className="archive-marks sp-past-grid">
+              {pastSponsors.map(([name, file, href]) => (
+                <li key={name}>
+                  <a href={href} target="_blank" rel="noreferrer">
+                    <Image src={`/sponsors/${file}`} alt={name} width={112} height={52} unoptimized />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="sp-speakers-wrap">
+            <p className="pixel-label">Past speakers</p>
+            <ul className="archive-speakers sp-speakers-grid">
+              {pastSpeakers.map(([name, affiliation, photo]) => (
+                <li key={name} className="sp-speaker-tile">
+                  <Image src={`/speakers/${photo}`} alt="" width={68} height={68} />
+                  <div>
+                    <strong>{name}</strong>
+                    <small>{affiliation}</small>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
-        <section className="expo-archive"><h2>From past MLSC events</h2>
-          <details open><summary>Past sponsors</summary>
-            <ul className="archive-marks">{pastSponsors.map(([name,file,href]) => <li key={name}><a href={href} target="_blank" rel="noreferrer"><Image src={`/sponsors/${file}`} alt={name} width={112} height={52} unoptimized /></a></li>)}</ul>
-          </details>
-          <details open><summary>Past speakers</summary>
-            <ul className="archive-speakers">{pastSpeakers.map(([name,affiliation,photo]) => <li key={name}><Image src={`/speakers/${photo}`} alt="" width={64} height={64} /><div>{name}<small>{affiliation}</small></div></li>)}</ul>
-          </details>
-        </section>
-        <p className="expo-contact" id="sponsorship-contacts">Sponsorship enquiries <a href={contact}>{event.sponsorEmail} ↗</a></p>
+
+        <p className="expo-contact" id="sponsorship-contacts">
+          Sponsorship enquiries <a href={contact}>{event.sponsorEmail} ↗</a>
+        </p>
       </div>
     </article>
   );

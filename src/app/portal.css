@@ -1,0 +1,337 @@
+/* Ported verbatim from Makeathon prototype src/portal.css, harmonized with dark navy arcade ground. */
+
+/* Blocking frame-0 boot cover rendered on initial SSR of "/" so the live hero never flashes before showModal(). */
+.crt-boot-cover {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  background: #130e09 center / cover no-repeat url("/loader/desk-desktop-poster.webp");
+  pointer-events: auto;
+}
+@media (orientation: portrait) {
+  .crt-boot-cover {
+    background-image: url("/loader/desk-mobile-poster.webp");
+  }
+}
+
+.portal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: white;
+  margin: 0;
+  z-index: 9990;
+}
+.portal[open] {
+  background: transparent;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+}
+.portal::backdrop {
+  background: transparent;
+}
+.desk-plate,
+.glass,
+.crt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.desk-plate video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  background: #130e09;
+}
+.glass {
+  width: 1000px;
+  height: 750px;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.in-flight {
+  overflow: clip;
+}
+.in-glass,
+.grid-extension {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.crt-grid-ext {
+  background: linear-gradient(180deg, #0d1228 0%, #141c3c 55%, #1b2035 100%);
+  background-image:
+    linear-gradient(#2563eb24 1px, transparent 1px),
+    linear-gradient(90deg, #2563eb24 1px, transparent 1px),
+    linear-gradient(180deg, #0d1228 0%, #141c3c 55%, #1b2035 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+}
+.in-flight .grid-extension {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.in-flight .grid-extension::before {
+  content: "";
+  position: absolute;
+  inset: -40svh -24vw;
+  opacity: 1;
+  background-image: inherit;
+  background-color: inherit;
+  background-size: inherit;
+  background-position: 24vw 40svh;
+}
+
+/* Strictly clip the CRT hero preview to exact 100vw × 100svh on landscape desktop. */
+main#main.in-flight .room-transition {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+main#main.in-flight > .room-transition > :not(#hero-section) {
+  visibility: hidden;
+}
+main#main.in-flight .frontpage,
+main#main.in-flight #hero-section {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
+}
+.in-flight .site-mast {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #0c122a;
+}
+.in-flight .site-mast::before {
+  opacity: 0 !important;
+}
+
+/* Full-bleed mobile CRT display extensions: ZERO vertical pillarbox cutouts on 4:3 CRT glass! */
+@media (orientation: portrait) {
+  body:has(main#main.in-flight),
+  main#main.in-flight {
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  main#main.in-flight .grid-extension::before {
+    inset: -20svh -180vw;
+    background:
+      radial-gradient(ellipse 40% 35% at 50% 30%, #2a43a855 0%, transparent 72%),
+      linear-gradient(180deg, #1a1d44 0%, #22295a 50%, #2b3674 68%, #131525 100%);
+  }
+  header.site-mast.in-glass {
+    overflow: visible !important;
+    background: transparent !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+  }
+  header.site-mast.in-glass .pac-corridor {
+    overflow: visible !important;
+    background: transparent !important;
+    border-block-color: transparent !important;
+    box-shadow: none !important;
+  }
+  header.site-mast.in-glass .pac-corridor::before {
+    content: "";
+    position: absolute;
+    inset: 0 -180vw;
+    background: #040712;
+    border-block: 2px solid #2563eb;
+    z-index: -1;
+    pointer-events: none;
+  }
+  header.site-mast.in-glass .arcade-nav-row {
+    position: relative;
+    overflow: visible !important;
+  }
+  header.site-mast.in-glass .arcade-nav-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 -180vw;
+    background: #0c122a;
+    border-bottom: 3px solid #2563eb;
+    z-index: -1;
+    pointer-events: none;
+  }
+  main#main.in-flight #hero-section {
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  main#main.in-flight #hero-section .build-room {
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  main#main.in-flight #hero-section .build-room::before {
+    display: none !important;
+  }
+  main#main.in-flight #hero-section .room-projection {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  main#main.in-flight #hero-section .room-art {
+    overflow: visible !important;
+    background: none !important;
+    mask-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  /* Seamless 4-row deep overlapping auditorium stretching edge-to-edge inside 4:3 CRT glass! */
+  main#main.in-flight #hero-section .room-art::before {
+    left: -180vw !important;
+    right: -180vw !important;
+    bottom: clamp(166px, 21svh, 198px) !important;
+    height: 176px !important;
+    background: url("/pixel/lab/room-still.webp") calc(50% - 140px) calc(100% + 26px) / 740px auto repeat-x !important;
+    image-rendering: pixelated;
+    mask-image: linear-gradient(180deg, transparent 0 10%, #000 22% 100%) !important;
+  }
+  main#main.in-flight #hero-section .room-art::after {
+    left: -180vw !important;
+    right: -180vw !important;
+    bottom: 0 !important;
+    height: clamp(174px, 21.5svh, 204px) !important;
+    background: url("/pixel/lab/room-still.webp") calc(50% + 140px) bottom / 980px auto repeat-x !important;
+    image-rendering: pixelated;
+    mask-image: linear-gradient(180deg, transparent 0 2%, #000 6% 100%) !important;
+  }
+}
+
+.shine,
+.beam {
+  position: absolute;
+}
+.beam {
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+.shine {
+  inset: 0;
+  background:
+    linear-gradient(
+      121deg,
+      #f4e3d134,
+      transparent 25%,
+      transparent 75%,
+      #d7cbeb1f
+    ),
+    radial-gradient(ellipse at 26% 12%, #b9dbff1f, transparent 48%),
+    repeating-linear-gradient(0deg, #0b0c2209 0 1px, transparent 2px 5px);
+  box-shadow: inset 0 0 74px 20px #00133890;
+}
+.beam {
+  width: 934px;
+  height: 5px;
+  margin: -2.5px -467px;
+  background: white;
+  box-shadow:
+    0 0 17px 5px #7acaff,
+    0 0 39px 8px #2563eb;
+}
+.portal .crt {
+  display: none;
+}
+.portal[data-fallback] .desk-plate,
+.portal[data-fallback] .glass {
+  display: none;
+}
+.portal[data-fallback] .crt {
+  display: block;
+  background: #101733;
+  border-block: 2px solid #93eadb;
+  box-shadow: 0 0 18px #2563eb;
+}
+.portal .skip-intro {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #fff0d1b8;
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #090d21cc;
+  color: #fff0d1;
+  box-shadow: 3px 3px 0 #090d21;
+  font: 400 11px/1 var(--font-pixel), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  outline-offset: 2px;
+}
+.portal .skip-intro:hover {
+  background: #2563eb;
+  border-color: #FACC15;
+  color: #fff;
+}
+.skip-intro span {
+  font: 400 15px/1 var(--font-sans), monospace;
+  border: 1px solid #fff0d188;
+  padding: 2px 6px;
+}
+.portal .skip-intro:focus:not(:hover) {
+  outline: none;
+}
+.portal .power {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: 58px;
+  padding: 0 24px;
+  background: #2563eb;
+  color: #fff0d1;
+  border: 3px solid #FACC15;
+  box-shadow: 5px 5px 0 #090d21;
+  font: 400 12px/1.4 var(--font-pixel), monospace;
+  cursor: pointer;
+}
+.portal .power:hover {
+  background: #FACC15;
+  color: #090d21;
+}
+@media (max-width: 650px) {
+  .skip-intro span {
+    display: none;
+  }
+  .portal .skip-intro {
+    right: 14px;
+    font-size: 9px;
+    padding: 0 12px;
+  }
+}
+.desk-warmup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.999;
+  pointer-events: none;
+}
+.in-flight :is(.room-format, .room-projection h1, .room-where, .front-actions) {
+  will-change: transform, opacity;
+}

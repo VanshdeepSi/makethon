@@ -54,8 +54,6 @@ body { font: 400 23px/1.25 var(--font-sans),monospace; }
 @media (prefers-reduced-motion: no-preference) {
   .game-room h1 { animation: cartridge-load .18s ease-out; }
   @keyframes cartridge-load { from { opacity: .6; transform: translateY(9px); } to { opacity: 1; transform: none; } }
-  .room-projection h1 { animation: screen-on .58s steps(9,end) both; }
-  @keyframes screen-on { from { clip-path: inset(48% 0); } to { clip-path: inset(0); } }
   .hp-track:hover .track-icon,.track-index a:hover img { animation: sprite-hop .42s steps(5,end); }
   @keyframes sprite-hop { 45% { transform: translateY(-6px); } }
 }

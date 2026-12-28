@@ -4,7 +4,7 @@ import type { Track } from "@/config/tracks";
 
 export function GroupMark({ group, size = 44 }: { group: PrizeGroup; size?: number }) {
   return group.logo ? (
-    <Image src={group.logo} alt="" width={size} height={Math.round(size * 0.87)} className="group-logo" />
+    <Image src={group.logo} alt="" width={size} height={Math.round(size * 0.87)} style={{ height: "auto" }} className="group-logo" />
   ) : (
     <span className="group-mono" style={{ width: size, height: size }} aria-hidden="true">
       {group.monogram}

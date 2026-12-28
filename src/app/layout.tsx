@@ -3,9 +3,11 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./arcade.css";
 import "./rooms.css";
+import "./portal.css";
+import "./upgrades.css";
+import "./refinements.css";
 import { event } from "@/config/event";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteShell } from "@/components/arcade/SiteShell";
 
 // A grid-drawn text face pairs with the event’s block lettering.
 const sans = localFont({ src: "./fonts/vt323.ttf", variable: "--font-sans", weight: "400" });
@@ -33,18 +35,34 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#101733" };
+export const viewport: Viewport = { themeColor: "#090d21" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html data-scroll-behavior="smooth" lang="en" className={`${sans.variable} ${pixel.variable} ${rupee.variable}`}>
+    <html
+      data-scroll-behavior="smooth"
+      lang="en"
+      className={`${sans.variable} ${pixel.variable} ${rupee.variable}`}
+    >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/loader/desk-desktop-poster.webp"
+          media="(orientation: landscape)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/loader/desk-mobile-poster.webp"
+          media="(orientation: portrait)"
+        />
+      </head>
       <body id="top">
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
