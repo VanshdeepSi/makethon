@@ -1,18 +1,20 @@
 "use client";
 
-// Ported verbatim from Makeathon prototype src/components/loader/DeskPortalLoader.tsx.
-// Refactored only imports, dark navy grid extension, and official Makeathon hero targets.
+// Optimized 3D CRT desk portal loader (~3.1s total at 1.15× synced playback)
+// featuring a diegetic 90s TIET + MLSC BIOS POST splash with the real official
+// Thapar Institute (TIET) logo, full readable POST pause, zero mid-line cutoff,
+// uniform portrait framing with zero black bottom bar, and seamless crossfade.
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { reduce } from "@/lib/scroll";
 import { projection, ease, glassMask, frameDuration } from "./projection";
 
-// Sample real paint intervals. A single slow frame during bootstrap should
-// never put a fast display on the lower decode budget.
+const PLAYBACK_RATE = 1.15;
+
+// Sample real paint intervals so low-refresh / busy GPUs pick compact video cleanly.
 function slowDisplay(): boolean | undefined {
   const times =
     (window as Window & { introFrames?: number[] }).introFrames ?? [];
-  // Discard long pauses from script compilation and initial GPU setup.
   const gaps = times
     .slice(1)
     .map((v, i) => v - times[i])
@@ -21,6 +23,13 @@ function slowDisplay(): boolean | undefined {
   if (gaps.length < 3) return;
   return gaps[Math.floor(gaps.length / 2)] > 26;
 }
+
+const BIOS_LINES = [
+  "TIET-BIOS v9.0 // THAPAR INSTITUTE, PATIALA",
+  "ORG    : MICROSOFT LEARN STUDENT CHAPTER",
+  "EVENT  : MAKEATHON 9.0 [24H // ₹1,20,000] ... OK",
+  "STATUS : BOOTING MAKEATHON_9.SYS ...",
+];
 
 export default function DeskPortalLoader({
   complete,
@@ -41,13 +50,22 @@ export default function DeskPortalLoader({
       video = dialog.querySelector("video")!,
       glass = q(".glass"),
       beam = q(".beam"),
+      bios = q(".bios-screen"),
+      biosFlash = q(".bios-flash"),
       skipButton = q(".skip-intro");
+    const biosLineEls = Array.from(
+      bios.querySelectorAll<HTMLElement>(".bios-line"),
+    );
     const hero = document.getElementById("hero-section");
     const header = document.querySelector<HTMLElement>("header.site-mast");
     if (!hero || !header) {
       complete();
       return;
     }
+    // Pin scroll to y=0 before locking hero inside CRT glass so refreshing mid-page
+    // never renders the fixed navbar over MAKEATHON 9.0.
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+
     const main = document.getElementById("main") ?? hero.parentElement!;
     const nodes = [hero, header];
     let compact = false;
@@ -62,10 +80,10 @@ export default function DeskPortalLoader({
       lastMedia = -1;
     let playing = false,
       suspended = false;
-    const initialW = dialog.clientWidth || window.innerWidth;
-    const initialH = dialog.clientHeight || window.innerHeight;
-    portrait = initialW < initialH;
-    let project = projection(initialW, initialH, portrait);
+    let vw = dialog.clientWidth || window.innerWidth;
+    let vh = dialog.clientHeight || window.innerHeight;
+    portrait = vw < vh;
+    let project = projection(vw, vh, portrait);
     const startup = new AbortController();
     glass.style.clipPath = glassMask;
     const grid = document.createElement("div");
@@ -75,7 +93,7 @@ export default function DeskPortalLoader({
     main.classList.add("in-flight");
     for (const node of nodes) node.classList.add("in-glass");
 
-    // Helper: hide mismatched video frame during orientation switch (DevTools mobile inspect toggle)
+    // Hide mismatched video frame during orientation switch (DevTools mobile inspect toggle)
     const posterMask = document.createElement("img");
     posterMask.alt = "";
     posterMask.className = "desk-warmup";
@@ -92,7 +110,8 @@ export default function DeskPortalLoader({
       video.style.visibility = show ? "hidden" : "visible";
     }
 
-    // Animate ONLY the official above-the-fold Makeathon 9.0 hero elements inside the CRT glass
+    // Hero powers up inside CRT glass right after complete BIOS POST pause (t = 1.48s -> 2.02s).
+    // Rise gently from y: 10 (never negative yPercent) so wordmark never crowds the navbar.
     const wordmarkTarget = hero.querySelectorAll(".room-projection h1");
     const formatTarget = hero.querySelectorAll(".room-format");
     const metaTargets = hero.querySelectorAll(".room-where, .front-actions");
@@ -101,27 +120,27 @@ export default function DeskPortalLoader({
       tl.from(
         wordmarkTarget,
         {
-          yPercent: -24,
-          scale: 0.92,
+          y: 12,
+          scale: 0.94,
           opacity: 0,
-          duration: 0.36,
-          ease: "back.out(1.65)",
+          duration: 0.34,
+          ease: "back.out(1.5)",
         },
-        0.85,
+        1.46,
       );
     }
     if (formatTarget.length) {
       tl.from(
         formatTarget,
-        { scale: 1.25, opacity: 0, duration: 0.24, ease: "back.out(2)" },
-        1.14,
+        { scale: 1.14, opacity: 0, duration: 0.22, ease: "back.out(2)" },
+        1.58,
       );
     }
     if (metaTargets.length) {
       tl.from(
         metaTargets,
-        { y: 14, opacity: 0, stagger: 0.055, duration: 0.22 },
-        1.25,
+        { y: 10, opacity: 0, stagger: 0.05, duration: 0.2 },
+        1.66,
       );
     }
 
@@ -142,6 +161,7 @@ export default function DeskPortalLoader({
         killFrames();
         video.pause();
         tl.progress(1);
+        bios.style.opacity = "0";
         complete();
         return;
       }
@@ -150,9 +170,10 @@ export default function DeskPortalLoader({
       killFrames();
       video.pause();
       tl.progress(1);
-      // Lock live hero & header cleanly to 1:1 viewport parity before fading the portal out
+      bios.style.opacity = "0";
       for (const node of nodes) {
         node.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+        node.style.willChange = "auto";
       }
       grid.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
       dialog.style.transition = "opacity 180ms ease-out";
@@ -164,20 +185,56 @@ export default function DeskPortalLoader({
       }, 190);
     }
     skip.current = () => finish(true);
+
     function measure() {
-      const vw = dialog.clientWidth || window.innerWidth;
-      const vh = dialog.clientHeight || window.innerHeight;
+      vw = dialog.clientWidth || window.innerWidth;
+      vh = dialog.clientHeight || window.innerHeight;
       project = projection(vw, vh, portrait);
     }
-    function paint(time = t) {
-      const vw = dialog.clientWidth || window.innerWidth;
-      const vh = dialog.clientHeight || window.innerHeight;
-      const { x, y, g, s, px, py, open, expand } = project(time);
 
-      // Anchor glass aperture first, then derive the exact live-hero centering
-      // from the measured CRT glass box so every viewport size (including DevTools
-      // mobile inspect) zooms dead-center without sliding the monitor off-screen.
-      const fire = ease(time, 0.44, 0.59);
+    function paintBios(time: number) {
+      // Video time 0.24 -> 1.48s: brisk full typing (0.32 -> 1.00), then ~330ms readable
+      // pause with all 4 lines 100% complete (1.00 -> 1.38) before phosphor flash!
+      const showIn = ease(time, 0.24, 0.34);
+      const fadeOut = 1 - ease(time, 1.38, 1.48);
+      const vis = showIn * fadeOut;
+      bios.style.opacity = vis > 0.002 ? vis.toFixed(3) : "0";
+
+      const lineWindows: [number, number][] = [
+        [0.32, 0.5],
+        [0.48, 0.66],
+        [0.62, 0.86],
+        [0.82, 1.0],
+      ];
+      for (let i = 0; i < biosLineEls.length; i++) {
+        const [a, b] = lineWindows[i];
+        const p = Math.max(0, Math.min(1, (time - a) / (b - a)));
+        const full = BIOS_LINES[i];
+        const chars = Math.ceil(p * full.length);
+        const el = biosLineEls[i];
+        const cursor =
+          i === biosLineEls.length - 1 && p >= 1 && Math.floor(time * 8) % 2 === 0
+            ? " _"
+            : "";
+        el.textContent = p <= 0 ? "" : full.slice(0, chars) + cursor;
+        el.style.opacity = p > 0 ? "1" : "0";
+      }
+
+      // Crisp ~140ms white/cyan phosphor flash transitioning BIOS -> live hero (t = 1.38..1.54)
+      const flash =
+        time >= 1.38 && time <= 1.54
+          ? Math.sin(((time - 1.38) / 0.16) * Math.PI) * 0.88
+          : 0;
+      biosFlash.style.opacity = flash > 0.005 ? flash.toFixed(3) : "0";
+    }
+
+    function paint(time = t) {
+      const { x, y, g, s, z, px, py, open, expand } = project(time);
+
+      // Apply uniform crop zoom to .desk-plate (eliminates mobile under-desk black void)
+      plate.style.transform = z !== 1 ? `scale(${z})` : "";
+
+      const fire = ease(time, 0.2, 0.34);
       const glassScale = g / 1000;
       glass.style.transform =
         "translate3d(" +
@@ -187,19 +244,19 @@ export default function DeskPortalLoader({
         "px,0) scale(" +
         glassScale +
         ")";
-      const gRect = glass.getBoundingClientRect();
-      const glassCenterX = gRect.width > 0 ? gRect.left + gRect.width / 2 : x;
-      const glassCenterY = gRect.height > 0 ? gRect.top + gRect.height / 2 : y;
+      const gw = g;
+      const gh = g * 0.75;
       const targetScale =
-        gRect.width > 0 && gRect.height > 0
-          ? Math.max(vw / gRect.width, vh / gRect.height)
-          : 1;
+        gw > 0 && gh > 0 ? Math.max(vw / gw, vh / gh) : 1;
       const fitScale = Math.min(1, s);
-      // Blend toward exact viewport fill (0, 0, vw, vh) as glass approaches full bleed
-      const settle = targetScale <= 1.02 ? 1 : Math.max(0, Math.min(1, (1.12 - targetScale) / 0.12));
+      // Butter-smooth dead-center settle into exact (0, 0, vw, vh) parity
+      const settle =
+        targetScale <= 1.02
+          ? 1
+          : Math.max(0, Math.min(1, (1.14 - targetScale) / 0.14));
       const finalS = fitScale + (1 - fitScale) * settle;
-      const cx = glassCenterX + (vw / 2 - glassCenterX) * settle;
-      const cy = glassCenterY + (vh / 2 - glassCenterY) * settle;
+      const cx = x + (vw / 2 - x) * settle;
+      const cy = y + (vh / 2 - y) * settle;
       const tx = cx - (finalS * vw) / 2;
       const ty = cy - (finalS * vh) / 2;
       const view =
@@ -213,14 +270,20 @@ export default function DeskPortalLoader({
       for (const node of nodes) node.style.transform = view;
       grid.style.transform = view;
       plate.style.clipPath = open;
+
+      // Glass stays crisp through BIOS + hero power-up, then dissolves smoothly during zoom
       glass.style.opacity = String(
-        ease(time, 0.42, 0.53) * (1 - ease(time, 2.7, 3.26)),
+        ease(time, 0.2, 0.32) * (1 - ease(time, 2.75, 3.28)),
       );
-      beam.style.opacity = String(fire * (1 - ease(time, 0.63, 0.8)));
+      beam.style.opacity = String(fire * (1 - ease(time, 0.36, 0.5)));
       beam.style.transform = "scale(" + fire + "," + (1 + expand * 4) + ")";
-      skipButton.style.opacity = String(1 - ease(time, 2.5, 2.92));
-      if (time < 1.7 || tl.progress() !== 1) tl.time(time);
+      skipButton.style.opacity = String(1 - ease(time, 2.6, 2.95));
+
+      paintBios(time);
+
+      if (time < 2.15 || tl.progress() !== 1) tl.time(time);
     }
+
     function onFrame(_: number, meta: VideoFrameCallbackMetadata) {
       if (done || switching || fallback || !playing) return;
       lastMedia = meta.mediaTime;
@@ -232,19 +295,19 @@ export default function DeskPortalLoader({
       const clock = video.currentTime;
       const dt = (now - previousPaint) / 1000;
       previousPaint = now;
-      const prediction = t + dt;
+      const prediction = t + dt * PLAYBACK_RATE;
       const tracking =
         dt > 0 &&
         dt < 0.05 &&
-        Math.abs(clock - prediction) < 0.025 &&
+        Math.abs(clock - prediction) < 0.035 &&
         !video.paused &&
         video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA;
       const smooth = tracking
         ? clock + (prediction - clock) * Math.exp(-dt / 0.08)
         : clock;
       const limit =
-        lastMedia >= 0 && clock - lastMedia < 0.12
-          ? lastMedia + 1.25 * frameDuration * (compact ? 2 : 1)
+        lastMedia >= 0 && clock - lastMedia < 0.14
+          ? lastMedia + 1.35 * frameDuration * PLAYBACK_RATE * (compact ? 2 : 1)
           : smooth;
       const next = Math.max(t, Math.min(smooth, limit));
 
@@ -268,7 +331,7 @@ export default function DeskPortalLoader({
       const startTime = performance.now();
       const show = (now: number) => {
         if (done) return;
-        const v = ease(now - startTime, 30, reduce.matches ? 290 : 650);
+        const v = ease(now - startTime, 25, reduce.matches ? 260 : 540);
         q(".crt").style.transform = "scaleY(" + (1 - v) + ")";
         if (v >= 1) finish();
         else raf = requestAnimationFrame(show);
@@ -279,10 +342,11 @@ export default function DeskPortalLoader({
       if (done || fallback || switching || playing) return;
       playing = true;
       setBlocked(false);
+      video.playbackRate = PLAYBACK_RATE;
       clearTimeout(timer);
       timer = window.setTimeout(
         () => finish(false),
-        Math.max(0, 3600 - video.currentTime * 1000) + 1550,
+        Math.max(0, (3600 - video.currentTime * 1000) / PLAYBACK_RATE) + 1200,
       );
       lastMedia = -1;
       decoded = video.requestVideoFrameCallback?.(onFrame) ?? 0;
@@ -296,7 +360,8 @@ export default function DeskPortalLoader({
         return;
       }
       clearTimeout(timer);
-      timer = window.setTimeout(quick, 5500);
+      timer = window.setTimeout(quick, 4200);
+      video.playbackRate = PLAYBACK_RATE;
       video
         .play()
         .then(start)
@@ -312,6 +377,7 @@ export default function DeskPortalLoader({
     power.current = play;
     function ready() {
       if (!switching) return;
+      video.playbackRate = PLAYBACK_RATE;
       if (t > 0) video.currentTime = t;
       else resume();
     }
@@ -326,13 +392,14 @@ export default function DeskPortalLoader({
       const base = "desk-" + (portrait ? "mobile" : "desktop");
       video.poster = "/loader/" + base + "-poster.webp";
       video.src = "/loader/" + (compact ? "compact/" : "") + base + ".mp4";
+      video.playbackRate = PLAYBACK_RATE;
     }
 
     function resize() {
       if (fallback || done) return;
-      const vw = dialog.clientWidth || window.innerWidth;
-      const vh = dialog.clientHeight || window.innerHeight;
-      const next = vw < vh;
+      const nextW = dialog.clientWidth || window.innerWidth;
+      const nextH = dialog.clientHeight || window.innerHeight;
+      const next = nextW < nextH;
       if (!video.src) {
         portrait = next;
         video.poster =
@@ -346,7 +413,7 @@ export default function DeskPortalLoader({
         video.pause();
         syncOrientationPoster(true);
         source();
-        timer = window.setTimeout(quick, 4500);
+        timer = window.setTimeout(quick, 4000);
       } else if (
         video.videoWidth > 0 &&
         (video.videoWidth < video.videoHeight) !== portrait
@@ -395,13 +462,13 @@ export default function DeskPortalLoader({
         compact = slow ?? false;
         source();
       }
-      const delay = window.setTimeout(() => selectSource(true), 155);
+      const delay = window.setTimeout(() => selectSource(true), 100);
       startup.signal.addEventListener("abort", () => clearTimeout(delay), {
         once: true,
       });
       selectSource();
       measure();
-      paint();
+      paint(0.38);
       onPainted?.();
 
       const warm = new Image();
@@ -431,10 +498,7 @@ export default function DeskPortalLoader({
           return;
         stable = now - last < 52 ? stable + 1 : 0;
         last = now;
-        if (warm.isConnected && stable > 0 && stable < 4) {
-          paint(0.64 + stable * 0.02);
-        }
-        if (stable >= (compact ? 4 : 6)) {
+        if (stable >= 3) {
           startup.abort();
           play();
         } else raf = requestAnimationFrame(settle);
@@ -445,14 +509,13 @@ export default function DeskPortalLoader({
         if (!video.src) source();
         cancelAnimationFrame(raf);
         play();
-      }, 1700);
+      }, 900);
       Promise.allSettled([document.fonts.ready, warm.decode(), buffered]).then(
         () => {
           if (startup.signal.aborted) return;
           if (warm.naturalWidth && warm.complete) {
-            glass.parentElement?.insertBefore(warm, glass.nextSibling);
-            paint(1.32);
-            beam.style.opacity = "0.8";
+            plate.appendChild(warm);
+            paint(0.45);
           }
           raf = requestAnimationFrame(settle);
         },
@@ -475,9 +538,11 @@ export default function DeskPortalLoader({
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", visibility);
       posterMask.remove();
+      plate.style.removeProperty("transform");
       tl.revert();
       for (const node of nodes) {
         node.style.removeProperty("transform");
+        node.style.removeProperty("will-change");
         node.classList.remove("in-glass");
       }
       grid.remove();
@@ -500,6 +565,47 @@ export default function DeskPortalLoader({
         <video muted playsInline preload="auto" />
       </div>
       <div className="glass">
+        <div className="bios-screen" aria-hidden="true">
+          <div className="bios-header">
+            <div className="bios-emblems">
+              <span className="bios-tiet-badge">
+                {/* eslint-disable-next-line @next/next/no-img-element -- Official local TIET logo */}
+                <img
+                  src="/images/tiet-logo.png"
+                  alt="Thapar Institute of Engineering and Technology"
+                  width={429}
+                  height={588}
+                  className="bios-tiet-img"
+                />
+              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element -- Official local MLSC logo */}
+              <img
+                src="/brand/mlsc-logo.png"
+                alt=""
+                width={44}
+                height={40}
+                className="bios-mlsc-crest"
+              />
+            </div>
+            <div className="bios-title-col">
+              <strong>THAPAR INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</strong>
+              <span>PATIALA, PUNJAB · MLSC</span>
+            </div>
+          </div>
+          <div className="bios-rule" />
+          <div className="bios-log">
+            {BIOS_LINES.map((line, i) => (
+              <p key={i} className={`bios-line ${i === 3 ? "is-boot" : ""}`}>
+                {line}
+              </p>
+            ))}
+          </div>
+          <div className="bios-foot">
+            <span>MEM TEST: 1024KB OK</span>
+            <span>PRESS [ESC] TO SKIP</span>
+          </div>
+        </div>
+        <div className="bios-flash" aria-hidden="true" />
         <div className="shine" />
         <div className="beam" />
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TrophyCanvas } from "@/components/arcade/TrophyCanvas";
 import { PrizesInteractive } from "@/components/arcade/PrizesInteractive";
+import { MobileBackHome } from "@/components/arcade/MobileBackHome";
 import { event } from "@/config/event";
 import { cashPool } from "@/config/prizes";
 
@@ -13,6 +14,7 @@ export default function Prizes() {
   return (
     <article className="game-room vault-room">
       <div className="wrap">
+        <MobileBackHome />
         <header className="vault-marquee vault-marquee-3d">
           <div>
             <p className="pixel-label vault-kicker">Prize pool · Official breakdown</p>

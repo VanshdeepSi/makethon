@@ -3,6 +3,7 @@ import Image from "next/image";
 import { event } from "@/config/event";
 import { campus } from "@/config/reach";
 import { ReachButton } from "@/components/ThaparLink";
+import { MobileBackHome } from "@/components/arcade/MobileBackHome";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -13,6 +14,7 @@ export default function Contact() {
   return (
     <article className="game-room contact-room">
       <div className="wrap">
+        <MobileBackHome />
         <h1>Contact us</h1>
         <div className="contact-card">
           <section className="contact-inbox">

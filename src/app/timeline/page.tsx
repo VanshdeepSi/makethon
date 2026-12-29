@@ -3,6 +3,7 @@ import "./timeline.css";
 import { event } from "@/config/event";
 import { WindingTimeline } from "@/components/arcade/WindingTimeline";
 import { TimelineStagesNav } from "@/components/arcade/TimelineStagesNav";
+import { MobileBackHome } from "@/components/arcade/MobileBackHome";
 
 export const metadata: Metadata = {
   title: "Timeline",
@@ -14,6 +15,7 @@ export default function Timeline() {
     <article className="game-room timeline-room">
       <div className="wrap">
         <header className="timeline-heading">
+          <MobileBackHome />
           <p className="pixel-label vault-kicker">24-hour run · 30–31 Jan 2027</p>
           <h1>Timeline</h1>
           <p>Four levels, from check-in to the closing ceremony. Click any level to jump straight to it.</p>

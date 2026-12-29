@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { event } from "@/config/event";
 import { ThaparLink } from "@/components/ThaparLink";
 import { SponsorsTelemetry } from "@/components/arcade/SponsorsTelemetry";
+import { MobileBackHome } from "@/components/arcade/MobileBackHome";
 import { currentSponsors, pastSpeakers } from "@/config/sponsors";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function Sponsors() {
       <header className="expo-sky sp-expo-hero">
         <div className="wrap expo-banner">
           <div>
+            <MobileBackHome />
             <p className="pixel-label vault-kicker">Arcade Row · Partners</p>
             <h1>Sponsor arcade</h1>
             <p>Meet the partners behind {event.name}.</p>

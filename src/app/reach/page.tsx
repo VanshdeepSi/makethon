@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { event } from "@/config/event";
 import { ReachMap } from "@/components/ReachMap";
 import { RoutePlanner } from "@/components/RoutePlanner";
+import { MobileBackHome } from "@/components/arcade/MobileBackHome";
 import { campus } from "@/config/reach";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function Reach() {
   return (
     <article className="game-room station-room reach-v2">
       <div className="wrap">
+        <MobileBackHome />
         <header className="station-ticket tr-ticket-v2">
           <div className="ticket-face tr-ticket-face">
             <p className="pixel-label">Destination</p>

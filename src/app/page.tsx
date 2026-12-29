@@ -17,6 +17,7 @@ import { HomePrizesSection } from "@/components/arcade/HomePrizesSection";
 import { WindingTimeline } from "@/components/arcade/WindingTimeline";
 import { PixelDivider } from "@/components/transitions/PixelDivider";
 import { FaqAccordion } from "@/components/arcade/FaqAccordion";
+import { HomePartnersStrip } from "@/components/arcade/HomePartnersStrip";
 
 const applySteps = [
   { when: "Open Devfolio", what: `Go to the ${event.name} page on Devfolio and sign in.` },
@@ -129,18 +130,21 @@ export default function Home() {
           <FaqAccordion />
         </section>
 
-        <aside className="expo-invite">
-          <Link href="/sponsors" className="wrap">
-            <Image src="/pixel/rooms/expo.png" alt="" width={360} height={116} unoptimized />
-            <div>
-              <h2>Sponsor Makeathon</h2>
-              <p>
-                Workshops, sponsor-led challenges and opportunities to meet student builders.
-              </p>
-              <span>Visit the sponsor arcade →</span>
-            </div>
-          </Link>
-        </aside>
+        <section id="sponsors" className="home-sponsors-band" aria-label="Official partners and sponsorship">
+          <HomePartnersStrip />
+          <aside className="expo-invite">
+            <Link href="/sponsors" className="wrap">
+              <Image src="/pixel/rooms/expo.png" alt="" width={360} height={116} unoptimized />
+              <div>
+                <h2>Sponsor Makeathon</h2>
+                <p>
+                  Workshops, sponsor-led challenges and opportunities to meet student builders.
+                </p>
+                <span>Visit the sponsor arcade →</span>
+              </div>
+            </Link>
+          </aside>
+        </section>
       </div>
     </>
   );

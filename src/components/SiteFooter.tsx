@@ -5,15 +5,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import gsap from "gsap";
-import { RotateCcw, ArrowRight } from "lucide-react";
+import { RotateCcw, ArrowRight, MapPin } from "lucide-react";
 import { event } from "@/config/event";
 import { mlhLinks } from "@/config/registration";
 import { SocialLinks } from "./SocialLinks";
-import { ThaparLink } from "./ThaparLink";
 import { ArcadeWordmark } from "./arcade/ArcadeWordmark";
 import { useArcade } from "./arcade/ArcadeContext";
 import { useMotion } from "@/lib/scroll";
 import { PixelDivider } from "./transitions/PixelDivider";
+
+const footerRoutes = [
+  { label: "Home", href: "/" },
+  { label: "Tracks", href: "/tracks" },
+  { label: "Prizes", href: "/prizes" },
+  { label: "Timeline", href: "/timeline" },
+  { label: "Sponsors", href: "/sponsors" },
+  { label: "Travel", href: "/reach" },
+] as const;
+
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Thapar+Institute+of+Engineering+and+Technology,+Patiala";
+const APPLE_MAPS_URL =
+  "https://maps.apple.com/?q=Thapar+Institute+of+Engineering+and+Technology,+Patiala&ll=30.3564,76.3647";
+
+function isAppleMapsPlatform() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isMacSafari =
+    /Macintosh|Mac OS X/.test(ua) &&
+    /Safari\//.test(ua) &&
+    !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+  return isIOS || isMacSafari;
+}
 
 // Crisp OG stepped pixel skyline horizon transitioning from bright cobalt CTA into midnight footer.
 function OgSkylineDivider() {
@@ -41,41 +67,21 @@ function OgSkylineDivider() {
   );
 }
 
-// Subtle OG miniature arcade status bar paired above the 2x2 spec table.
-function OgStatusStrip() {
-  return (
-    <div className="og-status-strip" aria-hidden="true">
-      <div className="og-status-left">
-        <span className="og-led" />
-        <span>SYS: ONLINE // BUILD 9.0</span>
-      </div>
-      <div className="og-mini-monitors">
-        {[0, 1, 2].map((i) => (
-          <svg key={i} viewBox="0 0 18 15" width="22" height="18" shapeRendering="crispEdges">
-            <rect x="0" y="0" width="18" height="11" fill="#2563EB" />
-            <rect x="2" y="2" width="14" height="7" fill="#091026" />
-            <rect
-              x="4"
-              y="4"
-              width={i === 1 ? "10" : "6"}
-              height="2"
-              fill={i === 2 ? "#FACC15" : "#38BDF8"}
-            />
-            <rect x="6" y="11" width="6" height="2" fill="#465281" />
-            <rect x="4" y="13" width="10" height="2" fill="#2563EB" />
-          </svg>
-        ))}
-        <span className="og-status-tag">PATIALA · IN</span>
-      </div>
-    </div>
-  );
-}
-
 export function SiteFooter() {
   const pathname = usePathname();
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { replayIntro } = useArcade();
   const isHome = pathname === "/";
+
+  function handleMapsClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    if (isAppleMapsPlatform()) {
+      e.preventDefault();
+      window.open(APPLE_MAPS_URL, "_blank", "noopener,noreferrer");
+    }
+  }
 
   useMotion(ref, () => {
     const scope = ref.current!;
@@ -86,23 +92,18 @@ export function SiteFooter() {
           scrollTrigger: {
             trigger: signoff,
             start: "top 97%",
-            end: "clamp(top 55%)",
+            end: "clamp(top 65%)",
             scrub: 0.15,
           },
         })
         .from(scope.querySelectorAll(".arcade-wm-slot, .arcade-wm-stamp"), {
-          yPercent: 55,
-          scale: 0.45,
+          yPercent: 45,
+          scale: 0.52,
           opacity: 0,
-          duration: 0.36,
+          duration: 0.34,
           ease: "back.out(1.5)",
-          stagger: 0.03,
-        })
-        .from(
-          scope.querySelector(".title-block"),
-          { scaleX: 0.15, transformOrigin: "left", duration: 0.3 },
-          0.14,
-        );
+          stagger: 0.028,
+        });
     }
 
     const confettiPieces = scope.querySelectorAll(".confetti i");
@@ -129,10 +130,15 @@ export function SiteFooter() {
   });
 
   return (
-    <footer ref={ref} id="finish" className="hybrid-footer">
+    <div ref={ref} id="finish" className="hybrid-footer">
       {isHome && (
-        <div className="cobalt-cta-band" aria-labelledby="finale-title">
-          <PixelDivider fill="#1f3df0" accent="#FACC15" gold="#38BDF8" className="footer-wave" />
+        <section className="cobalt-cta-band" aria-labelledby="finale-title">
+          <PixelDivider
+            fill="#1f3df0"
+            accent="#FACC15"
+            gold="#38BDF8"
+            className="footer-wave"
+          />
           <div className="wrap confetti-finale-top">
             <div className="confetti" aria-hidden="true">
               {Array.from({ length: 28 }, (_, i) => (
@@ -148,7 +154,9 @@ export function SiteFooter() {
             </div>
             <p className="finale-kicker">30–31 JAN 2027 · THAPAR INSTITUTE</p>
             <h2 id="finale-title">Ready to build?</h2>
-            <p className="finale-sub">Free team registration for 2–4 students on Devfolio.</p>
+            <p className="finale-sub">
+              Free team registration for 2–4 students on Devfolio.
+            </p>
             <a
               className="finale-btn"
               href={event.devfolioUrl}
@@ -158,14 +166,19 @@ export function SiteFooter() {
               Apply on Devfolio <ArrowRight size={18} />
             </a>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className={`og-footer-base ${!isHome ? "is-subpage-footer" : ""}`}>
+      <footer className={`og-footer-base compact-footer ${!isHome ? "is-subpage-footer" : ""}`}>
         {isHome ? (
           <OgSkylineDivider />
         ) : (
-          <PixelDivider fill="#091026" accent="#2563EB" gold="#FACC15" className="footer-wave" />
+          <PixelDivider
+            fill="#091026"
+            accent="#2563EB"
+            gold="#FACC15"
+            className="footer-wave"
+          />
         )}
 
         <div className="wrap og-footer-inner">
@@ -175,39 +188,64 @@ export function SiteFooter() {
             </Link>
           </div>
 
-          <OgStatusStrip />
+          <nav className="footer-route-bar" aria-label="Footer navigation">
+            {footerRoutes.map((route) => {
+              const active = pathname === route.href;
+              return (
+                <Link
+                  key={route.href}
+                  href={route.href}
+                  className={`frb-tile ${active ? "is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => {
+                    if (active) {
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  <span className="frb-dot" aria-hidden="true" />
+                  <span>{route.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-          <div className="title-block og-title-block">
-            <span className="pip tl" aria-hidden="true" />
-            <span className="pip tr" aria-hidden="true" />
-            <span className="pip bl" aria-hidden="true" />
-            <span className="pip br" aria-hidden="true" />
-            <div>PROJECT: MAKEATHON 9.0</div>
-            <div>ORGANIZER: MLSC TIET</div>
-            <div>VENUE: THAPAR INSTITUTE, PATIALA</div>
-            <a
-              href="https://maps.google.com/?q=30.3564,76.3647"
-              target="_blank"
-              rel="noreferrer"
-            >
-              COORDS: 30.3564° N, 76.3647° E
-            </a>
-          </div>
-
-          <div className="cobalt-footer-columns og-footer-columns">
+          <div className="cobalt-footer-columns og-footer-columns footer-col-grid">
             <div className="footer-host">
-              <Image
-                src="/brand/mlsc-logo.png"
-                width={40}
-                height={36}
-                style={{ height: "auto" }}
-                alt=""
-              />
-              <div>
+              <div className="footer-logo-pair">
+                <Image
+                  src="/brand/mlsc-logo.png"
+                  width={38}
+                  height={34}
+                  style={{ height: "auto" }}
+                  alt="MLSC"
+                />
+                <span className="footer-tiet-badge">
+                  <Image
+                    src="/images/tiet-logo.png"
+                    alt="Thapar Institute of Engineering and Technology"
+                    width={429}
+                    height={588}
+                    className="footer-tiet-img"
+                  />
+                </span>
+              </div>
+              <div className="footer-host-copy">
                 <strong>{event.host}</strong>
-                <p>
-                  <ThaparLink />, {event.city}.
-                </p>
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleMapsClick}
+                  className="footer-maps-link"
+                  title="Open Thapar Institute in Maps"
+                >
+                  <MapPin size={14} className="footer-maps-pin" aria-hidden="true" />
+                  <span>
+                    Thapar Institute of Engineering &amp; Technology,{" "}
+                    <span className="footer-maps-nowrap">Patiala&nbsp;↗</span>
+                  </span>
+                </a>
                 <a
                   className="chapter-site"
                   href="https://mlsctiet.com"
@@ -219,16 +257,16 @@ export function SiteFooter() {
               </div>
             </div>
 
-            <nav aria-label="Event information">
-              <h3>Event info</h3>
-              <Link href="/reach">Getting to campus</Link>
+            <nav aria-label="Event information" className="footer-col-pair">
+              <h3>Resources</h3>
               <Link href="/#faq">Frequently asked questions</Link>
               <a href={mlhLinks.codeOfConduct} target="_blank" rel="noreferrer">
                 MLH Code of Conduct ↗
               </a>
+              <Link href="/reach">Getting to campus</Link>
             </nav>
 
-            <div>
+            <div className="footer-col-pair">
               <h3>Get in touch</h3>
               <Link href="/contact">Contact us</Link>
               <a href={`mailto:${event.email}`}>{event.email}</a>
@@ -245,8 +283,8 @@ export function SiteFooter() {
                   <Image
                     src="/brand/devfolio-white.png"
                     alt="DEVFOLIO LOGO"
-                    width={104}
-                    height={22}
+                    width={96}
+                    height={20}
                     style={{ height: "auto" }}
                   />
                 </a>
@@ -257,8 +295,8 @@ export function SiteFooter() {
                   <Image
                     src="/sponsors/mlh.svg"
                     alt="Major League Hacking"
-                    width={70}
-                    height={29}
+                    width={64}
+                    height={26}
                     style={{ height: "auto" }}
                   />
                 </a>
@@ -271,7 +309,7 @@ export function SiteFooter() {
                 className="replay-intro-btn"
                 onClick={replayIntro}
               >
-                <RotateCcw size={15} aria-hidden="true" />
+                <RotateCcw size={14} aria-hidden="true" />
                 <span>REPLAY 3D INTRO</span>
               </button>
               <a href="#top" className="return-top">
@@ -280,7 +318,7 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

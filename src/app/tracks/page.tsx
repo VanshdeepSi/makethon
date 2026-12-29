@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TrackLibrary } from "@/components/TrackLibrary";
+import { MobileBackHome } from "@/components/arcade/MobileBackHome";
 import { event } from "@/config/event";
 import { mainTracks, mlhTracks, tracksAreSample } from "@/config/tracks";
 
@@ -13,6 +14,7 @@ export default function Tracks() {
     <article className="game-room library-room">
       <div className="wrap">
         <header className="library-heading">
+          <MobileBackHome />
           <h1>Track library</h1>
           <p>Choose a cartridge to explore a track.</p>
         </header>

@@ -50,12 +50,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           as="image"
           href="/loader/desk-desktop-poster.webp"
           media="(orientation: landscape)"
+          fetchPriority="high"
         />
         <link
           rel="preload"
           as="image"
           href="/loader/desk-mobile-poster.webp"
           media="(orientation: portrait)"
+          fetchPriority="high"
         />
       </head>
       <body id="top">

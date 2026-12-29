@@ -56,6 +56,12 @@ export function projection(width: number, height: number, portrait: boolean) {
     width / (portrait ? 1440 : 1920),
     height / (portrait ? 3000 : 1080),
   );
+  // On portrait phones, the baked under-desk black void begins at y=2445/3000.
+  // Scale the entire loader coordinate system uniformly so the wooden desk runs
+  // flush to the bottom pixel on tall screens while keeping the CRT glass locked.
+  const z = portrait
+    ? Math.max(1.56, Math.min(1.78, height / 2 / (935 * cover)))
+    : 1;
   const fit = Math.max(width, height / 0.75);
   const column = portrait ? 1 : 0;
   const outer = "M-2 -2H" + (width + 2) + "V" + (height + 2) + "H-2Z";
@@ -70,19 +76,23 @@ export function projection(width: number, height: number, portrait: boolean) {
       b = camera.views[index + 1] ?? a;
     const sample = (k: number) => a[k] + (b[k] - a[k]) * (position - index);
     const offset = (1 - sample(2)) * cover;
-    const x = width / 2 - 6 * offset,
-      y = height / 2 - 37 * offset;
-    const g = sample(column) * cover;
-    // Ease the last stretch into a 1:1 scale, even when a narrower
-    // viewport crops the bezel sooner than the original camera gate.
-    const ratio = Math.min(1, g / (1.1 * fit));
+    // Unscaled desk-plate coordinates (aperture rim matches video pixels 1:1)
+    const lx = width / 2 - 6 * offset,
+      ly = height / 2 - 37 * offset;
+    const lg = sample(column) * cover;
+    // Screen-space glass center and width after uniform portrait crop zoom z
+    const x = width / 2 + (lx - width / 2) * z;
+    const y = height / 2 + (ly - height / 2) * z;
+    const g = lg * z;
+    // Fit hero strictly 1:1 inside the CRT aperture (zero 10% blue-grid shrink gap)
+    const ratio = Math.min(1, g / fit);
     const u = (ratio - 0.84) / 0.16;
     const s = ratio < 0.84 ? ratio : 1 - 0.16 * (1 - u) ** 2 * (1 + u);
     const px = x - (s * width) / 2,
       py = y - (s * height) / 2;
-    const expand = ease(t, 0.63, 0.85);
+    const expand = ease(t, 0.56, 0.76);
     const open =
-      'path(evenodd,"' + outer + rim(x, y, g, g * 0.75 * expand) + '")';
-    return { x, y, g, px, py, s, open, expand };
+      'path(evenodd,"' + outer + rim(lx, ly, lg, lg * 0.75 * expand) + '")';
+    return { x, y, g, px, py, s, z, open, expand };
   };
 }

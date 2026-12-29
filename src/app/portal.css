@@ -7,12 +7,21 @@
   width: 100vw;
   height: 100dvh;
   z-index: 9999;
-  background: #130e09 center / cover no-repeat url("/loader/desk-desktop-poster.webp");
+  overflow: hidden;
+  background: #130e09;
   pointer-events: auto;
 }
+.crt-boot-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #130e09 center / cover no-repeat url("/loader/desk-desktop-poster.webp");
+  transform-origin: 50% 50%;
+}
 @media (orientation: portrait) {
-  .crt-boot-cover {
+  .crt-boot-cover::before {
     background-image: url("/loader/desk-mobile-poster.webp");
+    transform: scale(1.62);
   }
 }
 
@@ -44,6 +53,10 @@
   overflow: hidden;
   pointer-events: none;
 }
+.desk-plate {
+  transform-origin: 50% 50%;
+  will-change: transform, clip-path;
+}
 .desk-plate video {
   display: block;
   width: 100%;
@@ -68,12 +81,7 @@
   will-change: transform;
 }
 .crt-grid-ext {
-  background: linear-gradient(180deg, #0d1228 0%, #141c3c 55%, #1b2035 100%);
-  background-image:
-    linear-gradient(#2563eb24 1px, transparent 1px),
-    linear-gradient(90deg, #2563eb24 1px, transparent 1px),
-    linear-gradient(180deg, #0d1228 0%, #141c3c 55%, #1b2035 100%);
-  background-size: 40px 40px, 40px 40px, 100% 100%;
+  background: linear-gradient(180deg, #0c122a 0%, #1a1d44 35%, #22295a 62%, #131525 100%);
 }
 .in-flight .grid-extension {
   position: fixed;
@@ -88,12 +96,10 @@
 .in-flight .grid-extension::before {
   content: "";
   position: absolute;
-  inset: -40svh -24vw;
+  inset: -45svh -30vw;
   opacity: 1;
-  background-image: inherit;
-  background-color: inherit;
-  background-size: inherit;
-  background-position: 24vw 40svh;
+  background:
+    linear-gradient(180deg, #0c122a 0 32%, #1a1d44 36%, #1f2552 60%, #131525 74% 100%);
 }
 
 /* Strictly clip the CRT hero preview to exact 100vw × 100svh on landscape desktop. */
@@ -112,7 +118,18 @@ main#main.in-flight #hero-section {
   width: 100vw;
   height: 100svh;
   max-height: 100svh;
-  overflow: hidden;
+  overflow: visible;
+}
+main#main.in-flight #hero-section::after {
+  content: "";
+  position: absolute;
+  left: -40vw;
+  right: -40vw;
+  top: calc(100% - 2px);
+  height: 45svh;
+  background: #131525;
+  pointer-events: none;
+  z-index: -1;
 }
 .in-flight .site-mast {
   position: fixed;
@@ -121,6 +138,16 @@ main#main.in-flight #hero-section {
   right: 0;
   z-index: 40;
   background: #0c122a;
+}
+.in-flight .site-mast::after {
+  content: "";
+  position: absolute;
+  left: -40vw;
+  right: -40vw;
+  bottom: 100%;
+  height: 45svh;
+  background: #040712;
+  pointer-events: none;
 }
 .in-flight .site-mast::before {
   opacity: 0 !important;
@@ -144,6 +171,10 @@ main#main.in-flight #hero-section {
     background: transparent !important;
     border-bottom-color: transparent !important;
     box-shadow: none !important;
+  }
+  header.site-mast.in-glass::after {
+    left: -180vw;
+    right: -180vw;
   }
   header.site-mast.in-glass .pac-corridor {
     overflow: visible !important;
@@ -218,13 +249,148 @@ main#main.in-flight #hero-section {
 }
 
 .shine,
-.beam {
+.beam,
+.bios-screen,
+.bios-flash {
   position: absolute;
+}
+.bios-screen {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 76px 76px 68px;
+  background:
+    repeating-linear-gradient(0deg, #00000038 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at 50% 42%, #0c2345 0%, #050b18 70%, #02050c 100%);
+  color: #7dd3fc;
+  font-family: var(--font-sans), monospace;
+  text-shadow: 0 0 10px #38bdf877;
+  opacity: 0;
+  will-change: opacity;
+  z-index: 2;
+}
+.bios-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.bios-emblems {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+.bios-tiet-badge {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 82px;
+  padding: 6px 8px;
+  background: #fffdf8;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 14px #38bdf877;
+  flex: none;
+}
+.bios-tiet-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.bios-mlsc-crest {
+  width: 70px;
+  height: auto;
+  filter: drop-shadow(0 0 12px #38bdf888);
+}
+.bios-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bios-title-col strong {
+  font: 400 21px/1.28 var(--font-pixel), monospace;
+  color: #facc15;
+  text-shadow: 0 0 12px #facc1588;
+}
+.bios-title-col span {
+  font-size: 32px;
+  line-height: 1.05;
+  color: #bae6fd;
+  letter-spacing: 0.06em;
+}
+.bios-rule {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #38bdf8 0 18px, transparent 18px 26px);
+  opacity: 0.85;
+  margin: 16px 0;
+}
+.bios-log {
+  display: grid;
+  gap: 18px;
+  margin-block: auto;
+  min-height: 230px;
+}
+.bios-line {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.22;
+  color: #e0f2fe;
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  opacity: 0;
+}
+.bios-line.is-boot {
+  color: #4ade80;
+  text-shadow: 0 0 14px #22c55eaa;
+}
+.bios-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 2px dashed #38bdf866;
+  font-size: 28px;
+  color: #93eadb;
+}
+@media (orientation: portrait) {
+  .bios-screen {
+    padding: 74px 60px 66px;
+  }
+  .bios-tiet-badge {
+    width: 78px;
+    height: 94px;
+    padding: 6px 8px;
+  }
+  .bios-mlsc-crest {
+    width: 82px;
+  }
+  .bios-title-col strong {
+    font-size: 24px;
+  }
+  .bios-title-col span {
+    font-size: 36px;
+  }
+  .bios-line {
+    font-size: 35px;
+    line-height: 1.2;
+  }
+  .bios-foot {
+    font-size: 31px;
+  }
+}
+.bios-flash {
+  inset: 0;
+  background: radial-gradient(circle, #ffffff 0%, #7dd3fc 65%, #2563eb 100%);
+  opacity: 0;
+  will-change: opacity;
+  z-index: 4;
 }
 .beam {
   left: 50%;
   top: 50%;
   will-change: transform, opacity;
+  z-index: 3;
 }
 .shine {
   inset: 0;

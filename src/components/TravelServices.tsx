@@ -74,6 +74,10 @@ function DayTrack({
   );
 }
 
+function stationCode(from: string) {
+  return from.match(/\(([^)]+)\)/)?.[1] ?? from;
+}
+
 function TrainBoard({ trains }: { trains: TrainService[] }) {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   return (
@@ -138,6 +142,43 @@ function TrainBoard({ trains }: { trains: TrainService[] }) {
           ))}
         </tbody>
       </table>
+
+      {/* Dedicated zero-overflow mobile transit cards (< 768px) */}
+      <ul className="tr-mobile-trains" aria-label="Direct trains to Patiala (PTA)">
+        {trains.map((t) => {
+          const code = stationCode(t.from);
+          return (
+            <li key={`m-${t.number}-${t.departure}`} className="tr-m-card">
+              <a
+                href={`https://www.ixigo.com/trains/${t.number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tr-m-link"
+              >
+                <div className="tr-m-top">
+                  <div className="tr-m-title">
+                    <span className="tr-t-no">{t.number}</span>
+                    <span className="tr-t-name">{t.name}</span>
+                  </div>
+                  <span className="tr-m-dur">{t.duration}</span>
+                </div>
+                <div className="tr-m-bot">
+                  <span className="tr-m-times">
+                    <b>{t.departure}</b>
+                    <small>{code}</small>
+                    <span className="tr-m-arrow" aria-hidden="true">→</span>
+                    <b>{t.arrival}</b>
+                    <small>PTA</small>
+                  </span>
+                  <span className={t.days === "Daily" ? "tr-m-days" : "tr-m-days is-limited"}>
+                    {t.days === "Every day except Wednesday" ? "Excl. Wed" : t.days}
+                  </span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
